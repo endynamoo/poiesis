@@ -173,7 +173,7 @@ class SiteTests(unittest.TestCase):
         """The style demo has to be the same beat rendered again, and it moves."""
         source = INDEX.read_text(encoding="utf-8")
         start = source.index('<figure class="styles')
-        end = source.index('<section class="making"', start)   # the block ends before the next section
+        end = source.index('<section', start)   # the block ends before the next section
         block = source[start:end]
         self.assertIn("</figure>", block, "style grid never closes")
 
@@ -231,6 +231,36 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("github.com/endynamoo/opsis", source,
                          "Opsis is private - that link 404s for visitors")
         self.assertIn("github.com/endynamoo/rhapsode", source, "Rhapsode link is missing")
+        self.assertIn("github.com/endynamoo/tsushimavr", source, "TsushimaVR link is missing")
+
+    def test_the_tsushimavr_section_keeps_its_status_honest(self):
+        """The VR mod is pre-alpha source, not a release, and the page says so.
+
+        The footage is the author's own recording, re-encoded small; the section
+        must not read as an official product or as something a player can install.
+        """
+        clip = ROOT / "assets" / "video" / "tsushimavr-demo.mp4"
+        poster = ROOT / "assets" / "img" / "tsushimavr-demo-poster.webp"
+        self.assertTrue(clip.is_file(), "the TsushimaVR footage is missing")
+        self.assertGreater(clip.stat().st_size, 100_000, "tsushimavr-demo.mp4 looks truncated")
+        self.assertLess(clip.stat().st_size, 1_000_000, "a six-second clip should stay light")
+        self.assertTrue(poster.is_file(), "the TsushimaVR footage has no poster")
+
+        source = INDEX.read_text(encoding="utf-8")
+        start = source.index('<section class="project project--tsushimavr"')
+        end = source.index("</section>", start)
+        block = source[start:end]
+        self.assertIn('poster="assets/img/tsushimavr-demo-poster.webp"', block)
+        self.assertIn("assets/video/tsushimavr-demo.mp4", block)
+        self.assertIn("github.com/endynamoo/tsushimavr", block, "no link to the source")
+        # the status opens the caption and is stated in the copy, not only in a pill
+        self.assertRegex(block, r"<b>Pre-alpha footage\.</b>", "pre-alpha status not stated")
+        self.assertIn("not a release", block, "the copy does not say it is not a release")
+        self.assertIn("not affiliated", block, "the copy does not disclaim affiliation")
+        # the footage is played on request, never looped behind the reader's back
+        video = re.search(r"<video[^>]*>", block).group(0)
+        self.assertNotIn("autoplay", video)
+        self.assertNotIn(" loop", video)
 
     def test_html_is_utf8_and_not_double_encoded(self):
         """A PowerShell read/write cycle double-encodes every em dash in this file."""

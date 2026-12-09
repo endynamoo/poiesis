@@ -91,10 +91,9 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Added**
 
+- **TsushimaVR, the third project.** A section for the VR conversion mod for *Ghost of Tsushima: Director's Cut* on PC, with a nav link, a line in the hero and OpenXR and D3D12 in the stack strip. It says plainly that the mod is pre-alpha source for contributors, not a release: what works on the development setup (head tracking, stereo 3D, Jin's own arms), what does not (combat, menus, packaging), and the one setup it was checked on, 2026-11-29. The footage is the author's own six-second recording from the mod's repository, re-encoded to a 305 KB mp4 with a 16 KB poster; it plays only when asked, like the other takes. The page states that the mod is unofficial and not affiliated with the game's makers, and uses none of their logos or art.
 - **Pages builds and deploys in two jobs.** The current action majors alone did not stop the failure: on a third push the deploy step asked for the artifact about two seconds after the upload and still got "No artifacts named github-pages were found", with the artifact present ten seconds later. The deploy now runs in its own job that starts after the upload completes, which is the gap the official Pages template relies on.
-- **The translation take.** A 25-second recording of the app reading a Spanish translation of an English page: the voice is `ef_dora`, the bar under the page carries each translated sentence, and the lit word is the Spanish word being spoken. Recorded by `tools/make_translation_clip.py`, which boots the app against a throwaway data directory and captures the audio the same way the Rhapsode take's is captured.
-- **Translation samples, under the Rhapsode take.** The sentence the demo speaks, in Spanish, French, Japanese and Chinese — produced on this machine by the translator Rhapsode installs itself (Qwen2.5-7B-Instruct q4 through llama.cpp), 2.5–3.3 s a line. The caption names the model, says where it ran, notes that macOS uses Apple's framework instead, and explains why Hindi is absent: it looped on every local model measured here, so the app routes it to a server the reader runs.
 
-*...and 34 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 36 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->

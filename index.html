@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=17">
+<link rel="stylesheet" href="assets/css/site.css?v=18">
 </head>
 <body>
 <a class="skip" href="#rhapsode">Skip to the work</a>
@@ -29,6 +29,7 @@
   <nav class="nav__links" aria-label="Sections">
     <a href="#rhapsode">Rhapsode</a>
     <a href="#opsis">Opsis</a>
+    <a href="#tsushimavr">TsushimaVR</a>
     <a href="#making">Making</a>
   </nav>
   <a class="nav__cta" href="https://github.com/endynamoo" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
@@ -65,6 +66,7 @@
       <ul class="hero__meta reveal">
         <li>Rhapsode <span>v0.3.6&#8209;beta</span></li>
         <li>Opsis <span>v0.1.1&#8209;pre&#8209;alpha</span></li>
+        <li>TsushimaVR <span>pre&#8209;alpha</span></li>
         <li>MIT <span>free forever</span></li>
       </ul>
     </div>
@@ -88,6 +90,8 @@
       <span>PyInstaller</span><i>·</i>
       <span>Inno Setup</span><i>·</i>
       <span>GitHub Actions</span><i>·</i>
+      <span>OpenXR</span><i>·</i>
+      <span>D3D12</span><i>·</i>
       <span class="strip__dup" aria-hidden="true">Kokoro&#8209;82M</span><i aria-hidden="true">·</i>
       <span class="strip__dup" aria-hidden="true">FLUX.2 klein</span><i aria-hidden="true">·</i>
       <span class="strip__dup" aria-hidden="true">Wan2.2</span><i aria-hidden="true">·</i>
@@ -97,6 +101,8 @@
       <span class="strip__dup" aria-hidden="true">PyInstaller</span><i aria-hidden="true">·</i>
       <span class="strip__dup" aria-hidden="true">Inno Setup</span><i aria-hidden="true">·</i>
       <span class="strip__dup" aria-hidden="true">GitHub Actions</span><i aria-hidden="true">·</i>
+      <span class="strip__dup" aria-hidden="true">OpenXR</span><i aria-hidden="true">·</i>
+      <span class="strip__dup" aria-hidden="true">D3D12</span><i aria-hidden="true">·</i>
     </div>
   </section>
 
@@ -471,11 +477,83 @@
     </figure>
   </div>
 
+  <!-- 5 · TsushimaVR ---------------------------------------------------- -->
+  <!-- the footage is the author's own recording (assets/gameplay.gif in the
+       tsushimavr repository), re-encoded to mp4; every claim below is from that
+       repository's README. Pre-alpha, so it says so. -->
+  <section class="project project--tsushimavr" id="tsushimavr" aria-labelledby="tsushimavr-title">
+    <div class="wrap project__grid">
+
+      <div class="project__copy">
+        <p class="index reveal"><span>03</span> TsushimaVR</p>
+        <h2 id="tsushimavr-title" class="display h2 reveal">
+          Look down.<br>Jin's own arms follow your hands.
+        </h2>
+        <p class="body reveal">
+          A VR conversion mod for <i>Ghost of Tsushima: Director's Cut</i> on PC — built around
+          tracked hands and a real body, not a camera bolted onto a flat game. Head tracking goes
+          through the engine's own camera functions, so the game's camera state is never written;
+          Jin's arms follow the controllers, and on foot his whole body turns to face your view.
+        </p>
+        <p class="body reveal">
+          It is pre&#8209;alpha source for contributors, not a release, and not ready for players.
+          First&#8209;person VR, stereo 3D and Jin's real arms work on the development setup;
+          combat, menus and packaging do not. The sword and the bow are early prototypes, and
+          there is no build to install yet.
+        </p>
+
+        <dl class="specs reveal">
+          <div><dt>Status</dt><dd>Pre&#8209;alpha · not a user release</dd></div>
+          <div><dt>Checked on</dt><dd>2026&#8209;11&#8209;29 · Virtual Desktop OpenXR at 72&nbsp;Hz · RX&nbsp;9070&nbsp;XT · other headsets untested</dd></div>
+          <div><dt>Stereo</dt><dd>Eyes on consecutive frames · 20&#8209;s test at 2560×1440: 151&nbsp;fps, 71.5 pairs/s</dd></div>
+          <div><dt>Built on</dt><dd>C++ · D3D12 hooks · OpenXR · 13 offline self&#8209;tests</dd></div>
+        </dl>
+
+        <a class="arrow-link reveal" href="https://github.com/endynamoo/tsushimavr" target="_blank" rel="noopener">
+          TsushimaVR on GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <p class="project__note reveal">An unofficial, non&#8209;commercial community mod, MIT
+           licensed. No game assets are shipped — you need your own copy of the game — and it is
+           not affiliated with Sucker Punch, Nixxes, Sony or PlayStation.</p>
+      </div>
+
+      <figure class="demo demo--tsushimavr reveal" aria-labelledby="tsushimavr-demo-title">
+        <div class="demo__slate">
+          <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Pre-alpha footage</p>
+          <p class="demo__meta" id="tsushimavr-demo-title">TsushimaVR · one eye · 0:06</p>
+        </div>
+
+        <div class="demo__frame">
+          <video class="demo__video" id="tsushimavr-demo" controls muted preload="none" playsinline
+                 width="384" height="400"
+                 poster="assets/img/tsushimavr-demo-poster.webp"
+                 aria-describedby="tsushimavr-demo-desc">
+            <source src="assets/video/tsushimavr-demo.mp4" type="video/mp4">
+            <p>Your browser cannot play this file. <a href="assets/video/tsushimavr-demo.mp4">Download the footage</a> (305&nbsp;KB).</p>
+          </video>
+          <span class="demo__scrim" aria-hidden="true"></span>
+          <button class="demo__play" type="button" id="tsushimavr-demo-play">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+            <span>Watch the footage</span>
+          </button>
+        </div>
+
+        <figcaption class="demo__caption" id="tsushimavr-demo-desc">
+          <b>Pre-alpha footage.</b> Looking around and down at Jin's tracked hands and body, in
+          first person. Recorded from the game window on 2026&#8209;11&#8209;29 at normal speed: two
+          short clips from one session, brightened and corrected to the headset's shape. One eye's
+          view per frame, and the frame rate is far lower than in the headset. No sound.
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
   <!-- 5 · the making ------------------------------------------------------ -->
   <section class="making" id="making" aria-labelledby="making-title">
     <div class="wrap">
       <div class="making__head">
-        <p class="index reveal"><span>03</span> The making</p>
+        <p class="index reveal"><span>04</span> The making</p>
         <h2 id="making-title" class="display h2 reveal">Four things I'd want to see<br>if someone showed me an AI product.</h2>
         <p class="body making__by reveal">
           Started at <a href="https://github.com/endynamoo" target="_blank" rel="noopener">endynamoo</a>
