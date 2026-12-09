@@ -234,30 +234,36 @@ class SiteTests(unittest.TestCase):
         self.assertIn("github.com/endynamoo/tsushimavr", source, "TsushimaVR link is missing")
 
     def test_the_tsushimavr_section_keeps_its_status_honest(self):
-        """The VR mod is pre-alpha source, not a release, and the page says so.
+        """The VR mod is a rolling alpha, not a finished release, and the page says so.
 
-        The footage is the author's own recording, re-encoded small; the section
-        must not read as an official product or as something a player can install.
+        The footage is the mod's own trailer cut, re-encoded small; the section must not
+        read as an official product. The version and its date travel together, because
+        the version moves daily and a bare number goes stale without saying when.
         """
-        clip = ROOT / "assets" / "video" / "tsushimavr-demo.mp4"
-        poster = ROOT / "assets" / "img" / "tsushimavr-demo-poster.webp"
+        clip = ROOT / "assets" / "video" / "tsushimavr-trailer.mp4"
+        poster = ROOT / "assets" / "img" / "tsushimavr-trailer-poster.webp"
         self.assertTrue(clip.is_file(), "the TsushimaVR footage is missing")
-        self.assertGreater(clip.stat().st_size, 100_000, "tsushimavr-demo.mp4 looks truncated")
-        self.assertLess(clip.stat().st_size, 1_000_000, "a six-second clip should stay light")
+        self.assertGreater(clip.stat().st_size, 100_000, "tsushimavr-trailer.mp4 looks truncated")
+        self.assertLess(clip.stat().st_size, 1_500_000, "a seven-second clip should stay light")
         self.assertTrue(poster.is_file(), "the TsushimaVR footage has no poster")
+        for old in ("tsushimavr-demo.mp4", "tsushimavr-demo-poster.webp"):
+            self.assertFalse(list(ROOT.glob(f"assets/**/{old}")), f"{old} is stale; remove it")
 
         source = INDEX.read_text(encoding="utf-8")
         start = source.index('<section class="project project--tsushimavr"')
         end = source.index("</section>", start)
         block = source[start:end]
-        self.assertIn('poster="assets/img/tsushimavr-demo-poster.webp"', block)
-        self.assertIn("assets/video/tsushimavr-demo.mp4", block)
+        self.assertIn('poster="assets/img/tsushimavr-trailer-poster.webp"', block)
+        self.assertIn("assets/video/tsushimavr-trailer.mp4", block)
         self.assertIn("github.com/endynamoo/tsushimavr", block, "no link to the source")
         # the status opens the caption and is stated in the copy, not only in a pill
-        self.assertRegex(block, r"<b>Pre-alpha footage\.</b>", "pre-alpha status not stated")
-        self.assertIn("not a release", block, "the copy does not say it is not a release")
+        self.assertRegex(block, r"<b>Alpha footage\.</b>", "alpha status not stated")
+        self.assertIn("rolling alpha", block.lower(), "the copy does not say it is an alpha")
+        self.assertRegex(block, r"v0\.1\.\d+ on 2026&#8209;\d\d&#8209;\d\d",
+                         "the version is given without the date it was true on")
+        self.assertIn("not a finished release", block)
         self.assertIn("not affiliated", block, "the copy does not disclaim affiliation")
-        # the footage is played on request, never looped behind the reader's back
+        self.assertNotIn("pre&#8209;alpha", block, "the old pre-alpha status is back")
         video = re.search(r"<video[^>]*>", block).group(0)
         self.assertNotIn("autoplay", video)
         self.assertNotIn(" loop", video)

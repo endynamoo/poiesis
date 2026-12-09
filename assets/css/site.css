@@ -456,7 +456,7 @@ code { font-family: var(--mono); font-size: .88em; color: var(--paper-70); }
   margin: 1.4rem 0 0; max-width: 44ch;
   font-size: .86rem; line-height: 1.6; color: var(--paper-45);
 }
-.demo--tsushimavr { width: min(100%, 30rem); margin: 0 auto; }
+.demo--tsushimavr { width: min(100%, 35rem); margin: 0 auto; }
 .demo--tsushimavr .demo__caption b { color: var(--paper); font-weight: 600; }
 .demo--tsushimavr .demo__frame { border-radius: 12px; }
 
