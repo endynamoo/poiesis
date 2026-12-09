@@ -6,6 +6,17 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ## [Unreleased]
 
+### Changed
+
+- **TsushimaVR is described as it is today.** The section was written from a checkout weeks
+  behind the mod's repository, so it called a downloadable rolling alpha "pre-alpha source,
+  not a release" and said combat did not work. It now says what the README says on
+  2026-12-08: v0.1.445 with a launcher, combat and weapon physics confirmed in the headset,
+  the pre-beta on 2026-12-11 and the beta on 2026-12-18, over 150 self-tests in every build,
+  and that it is still not a finished release. The version carries its date, because it moves
+  daily. The footage is now the mod's own seven-second trailer cut (0.9 MB, 27 KB poster), with
+  a link to the full trailer with sound; the old clip is removed.
+
 ### Added
 
 - **TsushimaVR, the third project.** A section for the VR conversion mod for *Ghost of

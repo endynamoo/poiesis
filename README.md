@@ -89,11 +89,14 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 ### Unreleased
 
+**Changed**
+
+- **TsushimaVR is described as it is today.** The section was written from a checkout weeks behind the mod's repository, so it called a downloadable rolling alpha "pre-alpha source, not a release" and said combat did not work. It now says what the README says on 2026-12-08: v0.1.445 with a launcher, combat and weapon physics confirmed in the headset, the pre-beta on 2026-12-11 and the beta on 2026-12-18, over 150 self-tests in every build, and that it is still not a finished release. The version carries its date, because it moves daily. The footage is now the mod's own seven-second trailer cut (0.9 MB, 27 KB poster), with a link to the full trailer with sound; the old clip is removed.
+
 **Added**
 
 - **TsushimaVR, the third project.** A section for the VR conversion mod for *Ghost of Tsushima: Director's Cut* on PC, with a nav link, a line in the hero and OpenXR and D3D12 in the stack strip. It says plainly that the mod is pre-alpha source for contributors, not a release: what works on the development setup (head tracking, stereo 3D, Jin's own arms), what does not (combat, menus, packaging), and the one setup it was checked on, 2026-11-29. The footage is the author's own six-second recording from the mod's repository, re-encoded to a 305 KB mp4 with a 16 KB poster; it plays only when asked, like the other takes. The page states that the mod is unofficial and not affiliated with the game's makers, and uses none of their logos or art.
-- **Pages builds and deploys in two jobs.** The current action majors alone did not stop the failure: on a third push the deploy step asked for the artifact about two seconds after the upload and still got "No artifacts named github-pages were found", with the artifact present ten seconds later. The deploy now runs in its own job that starts after the upload completes, which is the gap the official Pages template relies on.
 
-*...and 36 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 37 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->

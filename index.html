@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=18">
+<link rel="stylesheet" href="assets/css/site.css?v=19">
 </head>
 <body>
 <a class="skip" href="#rhapsode">Skip to the work</a>
@@ -66,7 +66,7 @@
       <ul class="hero__meta reveal">
         <li>Rhapsode <span>v0.3.6&#8209;beta</span></li>
         <li>Opsis <span>v0.1.1&#8209;pre&#8209;alpha</span></li>
-        <li>TsushimaVR <span>pre&#8209;alpha</span></li>
+        <li>TsushimaVR <span>v0.1.445&#8209;alpha</span></li>
         <li>MIT <span>free forever</span></li>
       </ul>
     </div>
@@ -478,58 +478,62 @@
   </div>
 
   <!-- 5 · TsushimaVR ---------------------------------------------------- -->
-  <!-- the footage is the author's own recording (assets/gameplay.gif in the
+  <!-- the footage is the mod's own trailer cut (assets/trailer.gif in the
        tsushimavr repository), re-encoded to mp4; every claim below is from that
-       repository's README. Pre-alpha, so it says so. -->
+       repository's README as of 2026-12-08. A rolling alpha, so it says so, with
+       the version and date, because both move daily. -->
   <section class="project project--tsushimavr" id="tsushimavr" aria-labelledby="tsushimavr-title">
     <div class="wrap project__grid">
 
       <div class="project__copy">
         <p class="index reveal"><span>03</span> TsushimaVR</p>
         <h2 id="tsushimavr-title" class="display h2 reveal">
-          Look down.<br>Jin's own arms follow your hands.
+          Draw the katana.<br>Every cut is your own swing.
         </h2>
         <p class="body reveal">
-          A VR conversion mod for <i>Ghost of Tsushima: Director's Cut</i> on PC — built around
-          tracked hands and a real body, not a camera bolted onto a flat game. Head tracking goes
-          through the engine's own camera functions, so the game's camera state is never written;
-          Jin's arms follow the controllers, and on foot his whole body turns to face your view.
+          A VR&#8209;first total conversion built on <i>Ghost of Tsushima: Director's Cut</i> on PC.
+          You play in first person in a headset, Jin's body follows yours, and you fight with your
+          own hands: draw, swing, block, parry, throw and pull back the katana and the tanto,
+          punch and block with your forearms, shoot the bow and throw gadgets.
         </p>
         <p class="body reveal">
-          It is pre&#8209;alpha source for contributors, not a release, and not ready for players.
-          First&#8209;person VR, stereo 3D and Jin's real arms work on the development setup;
-          combat, menus and packaging do not. The sword and the bow are early prototypes, and
-          there is no build to install yet.
+          It is a rolling alpha that anyone can download and play, with a launcher that installs,
+          updates and checks the setup. Combat and weapon physics are confirmed in the headset:
+          enemies block, sidestep and parry, and damage follows how hard and where you swing.
+          The newest builds are experimental, and the intro mission still has to be played flat.
+          The beta turns it into its own game: new enemies from Legends, hand&#8209;sign spells,
+          and no story mode. It gets a new name at its stable release.
         </p>
 
         <dl class="specs reveal">
-          <div><dt>Status</dt><dd>Pre&#8209;alpha · not a user release</dd></div>
-          <div><dt>Checked on</dt><dd>2026&#8209;11&#8209;29 · Virtual Desktop OpenXR at 72&nbsp;Hz · RX&nbsp;9070&nbsp;XT · other headsets untested</dd></div>
-          <div><dt>Stereo</dt><dd>Eyes on consecutive frames · 20&#8209;s test at 2560×1440: 151&nbsp;fps, 71.5 pairs/s</dd></div>
-          <div><dt>Built on</dt><dd>C++ · D3D12 hooks · OpenXR · 13 offline self&#8209;tests</dd></div>
+          <div><dt>Status</dt><dd>Rolling alpha · v0.1.445 on 2026&#8209;12&#8209;08 · pre&#8209;beta 2026&#8209;12&#8209;11 · beta 2026&#8209;12&#8209;18</dd></div>
+          <div><dt>You need</dt><dd>The game on PC · an OpenXR headset with motion controllers · a GPU that can render the game twice</dd></div>
+          <div><dt>Built on</dt><dd>C++ · D3D12 hooks · OpenXR · over 150 self&#8209;tests in every build</dd></div>
+          <div><dt>Made in</dt><dd>116 working hours, first open alpha 2026&#8209;12&#8209;05</dd></div>
         </dl>
 
         <a class="arrow-link reveal" href="https://github.com/endynamoo/tsushimavr" target="_blank" rel="noopener">
           TsushimaVR on GitHub <span aria-hidden="true">↗</span>
         </a>
         <p class="project__note reveal">An unofficial, non&#8209;commercial community mod, MIT
-           licensed. No game assets are shipped — you need your own copy of the game — and it is
-           not affiliated with Sucker Punch, Nixxes, Sony or PlayStation.</p>
+           licensed, and not a finished release. No game assets are shipped — you need your own
+           copy of the game — and it is not affiliated with Sucker Punch, Nixxes, Sony or
+           PlayStation.</p>
       </div>
 
       <figure class="demo demo--tsushimavr reveal" aria-labelledby="tsushimavr-demo-title">
         <div class="demo__slate">
-          <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Pre-alpha footage</p>
-          <p class="demo__meta" id="tsushimavr-demo-title">TsushimaVR · one eye · 0:06</p>
+          <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Alpha footage</p>
+          <p class="demo__meta" id="tsushimavr-demo-title">TsushimaVR · trailer cut · 0:07</p>
         </div>
 
         <div class="demo__frame">
           <video class="demo__video" id="tsushimavr-demo" controls muted preload="none" playsinline
-                 width="384" height="400"
-                 poster="assets/img/tsushimavr-demo-poster.webp"
+                 width="560" height="316"
+                 poster="assets/img/tsushimavr-trailer-poster.webp"
                  aria-describedby="tsushimavr-demo-desc">
-            <source src="assets/video/tsushimavr-demo.mp4" type="video/mp4">
-            <p>Your browser cannot play this file. <a href="assets/video/tsushimavr-demo.mp4">Download the footage</a> (305&nbsp;KB).</p>
+            <source src="assets/video/tsushimavr-trailer.mp4" type="video/mp4">
+            <p>Your browser cannot play this file. <a href="assets/video/tsushimavr-trailer.mp4">Download the footage</a> (0.9&nbsp;MB).</p>
           </video>
           <span class="demo__scrim" aria-hidden="true"></span>
           <button class="demo__play" type="button" id="tsushimavr-demo-play">
@@ -539,10 +543,10 @@
         </div>
 
         <figcaption class="demo__caption" id="tsushimavr-demo-desc">
-          <b>Pre-alpha footage.</b> Looking around and down at Jin's tracked hands and body, in
-          first person. Recorded from the game window on 2026&#8209;11&#8209;29 at normal speed: two
-          short clips from one session, brightened and corrected to the headset's shape. One eye's
-          view per frame, and the frame rate is far lower than in the headset. No sound.
+          <b>Alpha footage.</b> The mod's own seven&#8209;second trailer cut: the beach charge on
+          horseback with Jin's hands on the reins, finishers and the end card. No sound here; the
+          <a href="https://github.com/endynamoo/tsushimavr/releases/download/v0.1.263/TsushimaVR-trailer.mp4" target="_blank" rel="noopener">full
+          47&#8209;second trailer with sound</a> is on the mod's first release.
         </figcaption>
       </figure>
 
