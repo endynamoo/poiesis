@@ -5,8 +5,9 @@ were given is the other half.
 
 ## What this is
 
-The portfolio site for **Rhapsode** and **Opsis**: one static page, no framework, no build
-step, no runtime dependency. It is served straight from the repository root by GitHub Pages.
+The portfolio site for **Rhapsode**, **Opsis** and **TsushimaVR**: one static page, no
+framework, no build step, no runtime dependency. It is served straight from the repository
+root by GitHub Pages.
 
 **The repository is public and the site is live** at <https://endynamoo.github.io/poiesis/>.
 Pages is configured with `build_type=workflow` and `.github/workflows/pages.yml` deploys on every

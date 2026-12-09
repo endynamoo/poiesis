@@ -442,6 +442,24 @@ code { font-family: var(--mono); font-size: .88em; color: var(--paper-70); }
 .demo--opsis .demo__caption b { color: var(--paper); font-weight: 600; }
 .demo--opsis .demo__frame { border-radius: 12px; }
 
+/* TsushimaVR: the footage is the author's own 384×400 recording, one eye per
+   frame, so it sits in the copy's grid at no more than 1.25× its size instead
+   of being stretched to the page. Cold rather than violet behind it, so the
+   third project reads as its own room; the status pill keeps the alpha violet. */
+.project--tsushimavr {
+  background:
+    radial-gradient(64% 58% at 78% 48%, rgba(95, 216, 245, .07), transparent 66%),
+    var(--ink);
+  border-top: 1px solid var(--paper-10);
+}
+.project__note {
+  margin: 1.4rem 0 0; max-width: 44ch;
+  font-size: .86rem; line-height: 1.6; color: var(--paper-45);
+}
+.demo--tsushimavr { width: min(100%, 30rem); margin: 0 auto; }
+.demo--tsushimavr .demo__caption b { color: var(--paper); font-weight: 600; }
+.demo--tsushimavr .demo__frame { border-radius: 12px; }
+
 /* the look is a field: one scene, four styles ---------------------------- */
 .styles {
   width: min(var(--wrap), 100% - var(--gutter) * 2);
