@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>endynamoo — Poiesis · dream software, built with Claude</title>
-<meta name="description" content="Rhapsode reads books aloud and paints them. Opsis turns a book into a film. TsushimaVR puts the katana in your hands. Software I wished existed, built end to end with Claude and Claude Code.">
+<meta name="description" content="Rhapsode reads books aloud and paints them. Opsis turns a book into a film. Genkō: Fallen Tsushima, formerly TsushimaVR, puts the katana in your hands. Software I wished existed, built end to end with Claude and Claude Code.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07070d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20">
+<link rel="stylesheet" href="assets/css/site.css?v=21">
 </head>
 <body>
 <a class="skip" href="#rhapsode">Skip to the work</a>
@@ -29,7 +29,7 @@
   <nav class="nav__links" aria-label="Sections">
     <a href="#rhapsode">Rhapsode</a>
     <a href="#opsis">Opsis</a>
-    <a href="#tsushimavr">TsushimaVR</a>
+    <a href="#tsushimavr">Genkō</a>
     <a href="#making">Making</a>
   </nav>
   <a class="nav__cta" href="https://github.com/endynamoo" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
@@ -54,63 +54,53 @@
         conversion you fight in with your own hands. Built end to end with Claude and
         Claude&nbsp;Code: the design, the agents, the interface, the installer, the tests.
       </p>
-      <p class="hero__by reveal">
-        <span class="hero__by-lead">To empower.</span>
-        Built in the open at <a href="https://github.com/endynamoo" target="_blank" rel="noopener">endynamoo</a>
-        — it's our software, not mine, and it stays free forever.
-      </p>
       <div class="hero__actions reveal">
         <a class="btn btn--accent" href="#rhapsode">See the work <span aria-hidden="true">↓</span></a>
         <a class="btn btn--ghost" href="#making">How it's built</a>
       </div>
-      <ul class="hero__meta reveal">
-        <li>Rhapsode <span>v0.3.6&#8209;beta</span></li>
-        <li>Opsis <span>v0.1.1&#8209;pre&#8209;alpha</span></li>
-        <li>TsushimaVR <span>v0.1.445&#8209;alpha</span></li>
-        <li>MIT <span>free forever</span></li>
-      </ul>
+      <p class="hero__by reveal">
+        <span class="hero__by-lead">To empower.</span>
+        Built in the open at <a href="https://github.com/endynamoo" target="_blank" rel="noopener">endynamoo</a>
+        and MIT licensed — it's our software, not mine, and it stays free forever.
+      </p>
     </div>
 
-    <div class="hero__foot">
-      <span>Scroll</span>
-      <span class="hero__foot-line" aria-hidden="true"></span>
-      <span>three projects, one crew</span>
-    </div>
+    <!-- the three projects, as a contents line: where each one is and how far along -->
+    <nav class="hero__index" aria-label="The work">
+      <ol>
+        <li><a href="#rhapsode">
+          <span class="hero__n">01</span>
+          <span class="hero__name">Rhapsode</span>
+          <span class="hero__what">reads books aloud and paints them</span>
+          <span class="hero__ver">v0.3.6&#8209;beta</span>
+        </a></li>
+        <li><a href="#opsis">
+          <span class="hero__n">02</span>
+          <span class="hero__name">Opsis</span>
+          <span class="hero__what">turns a book into a film</span>
+          <span class="hero__ver">v0.1.1&#8209;pre&#8209;alpha</span>
+        </a></li>
+        <li><a href="#tsushimavr">
+          <span class="hero__n">03</span>
+          <span class="hero__name">Genkō</span>
+          <span class="hero__what">puts the katana in your hands</span>
+          <span class="hero__ver">v0.4.0&#8209;beta</span>
+        </a></li>
+      </ol>
+    </nav>
   </section>
 
-  <!-- 2 · the ingredients ------------------------------------------------- -->
-  <section class="strip" aria-label="Stack">
-    <div class="strip__track">
-      <span>Claude&nbsp;Code</span><i>·</i>
-      <span>Claude Opus&nbsp;5.5</span><i>·</i>
-      <span>LangGraph</span><i>·</i>
-      <span>MCP</span><i>·</i>
-      <span>Kokoro&#8209;82M</span><i>·</i>
-      <span>FLUX.2 klein</span><i>·</i>
-      <span>Wan2.2</span><i>·</i>
-      <span>ROCm</span><i>·</i>
-      <span>FastAPI</span><i>·</i>
-      <span>pywebview</span><i>·</i>
-      <span>PyInstaller</span><i>·</i>
-      <span>Inno Setup</span><i>·</i>
-      <span>GitHub Actions</span><i>·</i>
-      <span>OpenXR</span><i>·</i>
-      <span>D3D12</span><i>·</i>
-      <span class="strip__dup" aria-hidden="true">Claude&nbsp;Code</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">Claude Opus&nbsp;5.5</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">LangGraph</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">MCP</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">Kokoro&#8209;82M</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">FLUX.2 klein</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">Wan2.2</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">ROCm</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">FastAPI</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">pywebview</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">PyInstaller</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">Inno Setup</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">GitHub Actions</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">OpenXR</span><i aria-hidden="true">·</i>
-      <span class="strip__dup" aria-hidden="true">D3D12</span><i aria-hidden="true">·</i>
+  <!-- 2 · the crew and the tools ------------------------------------------ -->
+  <section class="stack" aria-labelledby="stack-title">
+    <div class="wrap stack__inner">
+      <h2 id="stack-title" class="stack__title">The crew <span>and the tools</span></h2>
+      <dl class="stack__list">
+        <div><dt>The crew</dt><dd><span>Claude&nbsp;Code</span><span>Claude Opus&nbsp;5.5</span></dd></div>
+        <div><dt>Agents</dt><dd><span>LangGraph</span><span>MCP</span></dd></div>
+        <div><dt>On the machine</dt><dd><span>Kokoro&#8209;82M</span><span>FLUX.2 klein</span><span>Wan2.2</span><span>ROCm</span></dd></div>
+        <div><dt>Shipping</dt><dd><span>FastAPI</span><span>pywebview</span><span>PyInstaller</span><span>Inno Setup</span><span>GitHub Actions</span></dd></div>
+        <div><dt>In the headset</dt><dd><span>OpenXR</span><span>D3D12</span></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -123,23 +113,11 @@
         <h2 id="rhapsode-title" class="display h2 reveal">
           It reads to you.<br>Then it paints what you heard.
         </h2>
-        <p class="body reveal">
+        <p class="body body--lead reveal">
           Drop in a book, a PDF, a scanned page, a screenshot or a URL. Rhapsode speaks it in a
           local voice and lights each word as it is said — the highlight follows Kokoro's
           <em>phoneme timings</em>, not a guess, so the words and the voice never drift apart. It
           paints a manga still for every beat, and a chapter can be cut into a 1080p film.
-        </p>
-        <p class="body reveal">
-          OCR is on&#8209;device on all three platforms, and so is translation — through Apple's
-          own framework on macOS, or a local model you already run anywhere else. Search finds a
-          passage across the whole library by words or by meaning, and opening a book pre-reads
-          the first sentences so the first press of play is instant.
-        </p>
-        <p class="body reveal">
-          Ask the <em>Librarian</em> about your books and Claude answers from their text, every
-          claim cited to the sentence it came from. It saves notes and flashcards only after you
-          approve them, hands translations to a Translator and a Reviewer, and serves the library
-          to Claude Desktop and Claude&nbsp;Code over MCP. Local or cloud is the reader's choice.
         </p>
 
         <dl class="specs reveal">
@@ -155,30 +133,33 @@
         </a>
       </div>
 
-      <!-- reader mock: built in CSS so it stays crisp at any DPI -->
-      <div class="reader reveal" aria-hidden="true">
-        <div class="reader__chrome">
-          <span class="reader__dots"><i></i><i></i><i></i></span>
-          <span class="reader__title">Rhapsode</span>
-          <span class="reader__chip">Sepia</span>
-        </div>
+      <div class="project__aside">
+        <!-- reader mock: built in CSS so it stays crisp at any DPI -->
+        <div class="reader reveal" aria-hidden="true">
+          <div class="reader__chrome">
+            <span class="reader__dots"><i></i><i></i><i></i></span>
+            <span class="reader__title">Rhapsode</span>
+            <span class="reader__chip">Sepia</span>
+          </div>
 
-        <div class="reader__head">
-          <p class="reader__book">MEDITATIONS · BOOK II</p>
-          <p class="reader__chapter">i. Of the morning</p>
-        </div>
+          <div class="reader__head">
+            <p class="reader__book">MEDITATIONS · BOOK II</p>
+            <p class="reader__chapter">i. Of the morning</p>
+          </div>
 
-        <p class="reader__prose" id="prose">Begin the morning by saying to thyself, I shall meet with the busy&#8209;body, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.</p>
+          <p class="reader__prose" id="prose">Begin the morning by saying to thyself, I shall meet with the busy&#8209;body, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.</p>
 
-        <div class="reader__player">
-          <button class="reader__play" type="button" id="hear" aria-label="Play the voice" aria-pressed="false">
-            <svg class="reader__icon reader__icon--play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>
-            <svg class="reader__icon reader__icon--pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>
-          </button>
-          <canvas class="reader__wave" id="wave" aria-hidden="true"></canvas>
-          <span class="reader__time" id="clock">0:00<span> / 0:13</span></span>
+          <div class="reader__player">
+            <button class="reader__play" type="button" id="hear" aria-label="Play the voice" aria-pressed="false">
+              <svg class="reader__icon reader__icon--play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>
+              <svg class="reader__icon reader__icon--pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>
+            </button>
+            <canvas class="reader__wave" id="wave" aria-hidden="true"></canvas>
+            <span class="reader__time" id="clock">0:00<span> / 0:13</span></span>
+          </div>
+          <audio id="voice" src="assets/audio/reader.mp3" preload="auto"></audio>
         </div>
-        <audio id="voice" src="assets/audio/reader.mp3" preload="auto"></audio>
+        <p class="reader__note reveal">Press play: Kokoro&#8209;82M reading this passage, each word lit on its own phoneme timing.</p>
       </div>
 
       <!-- Kokoro-82M speaking this passage, rendered by tools/make_reader_audio.py.
@@ -189,156 +170,180 @@
 
     </div>
 
-    <!-- the app itself: one unedited take, recorded by Rhapsode's scripts/record_demo.py -->
-    <figure class="demo reveal" aria-labelledby="demo-title">
-      <div class="demo__slate">
-        <p class="demo__rec"><i aria-hidden="true"></i> Unedited take</p>
-        <p class="demo__meta" id="demo-title">Rhapsode · library, voice, search, chapter film · 1:05</p>
-      </div>
+    <div class="wrap chapters">
 
-      <div class="demo__frame">
-        <video class="demo__video" id="demo" controls preload="none" playsinline
-               width="1280" height="871"
-               poster="assets/img/rhapsode-demo-poster.webp"
-               aria-describedby="demo-desc">
-          <source src="assets/video/rhapsode-demo.mp4" type="video/mp4">
-          <p>Your browser cannot play this file. <a href="assets/video/rhapsode-demo.mp4">Download the demo</a> (2 MB).</p>
-        </video>
-        <span class="demo__scrim" aria-hidden="true"></span>
-        <button class="demo__play" type="button" id="demo-play">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
-          <span>Watch the demo</span>
-        </button>
-      </div>
-
-      <figcaption class="demo__caption" id="demo-desc">
-        Sixty-five seconds, no cuts, no compositing. A document goes in, the voice reads it while
-        the words light up, a search finds the phrase, and a chapter film is assembled from stills
-        drawn on this machine — then the settings that decide how much the machine is allowed to do
-        on its own.
-      </figcaption>
-
-      <details class="demo__transcript">
-        <summary>Transcript and what is on screen</summary>
-        <ol>
-          <li><b>0:00</b> — the library, two documents. <i>Add document</i> opens the picker.</li>
-          <li><b>0:10</b> — <i>The Lantern Keeper's Ledger</i> plays. Kokoro reads; the word being spoken is lit, the sentence sits above the controls.</li>
-          <li><b>0:31</b> — <i>Search library</i> for <b>lantern</b>: the hits are segments, marked with the words that matched.</li>
-          <li><b>0:45</b> — the chapter film: one still per beat, the narration underneath, scrubbable as a timeline.</li>
-          <li><b>0:58</b> — settings: default voice, reading font, text size, theme, stills engine, auto-generate, follow along.</li>
-        </ol>
-        <p>The spoken words are the book's own text — “The lantern keeper counted the ships that evening, as she had done every evening for eleven years.” — read by Kokoro-82M running locally.</p>
-      </details>
-    </figure>
-
-    <!-- the take: Rhapsode reading a Spanish translation, recorded by
-         tools/make_translation_clip.py. The four-language list under it is the same
-         translator's output, rendered by tools/make_translation_demo.py. -->
-    <figure class="demo demo--translation reveal" aria-labelledby="translation-title">
-      <div class="demo__slate">
-        <p class="demo__rec"><i aria-hidden="true"></i> Unedited take</p>
-        <p class="demo__meta" id="translation-title">Rhapsode · a Spanish voice reading a translated page · 0:25</p>
-      </div>
-
-      <div class="demo__frame">
-        <video class="demo__video" id="translation-demo" controls preload="none" playsinline
-               width="1280" height="872"
-               poster="assets/img/translation-demo-poster.webp"
-               aria-describedby="translation-desc">
-          <source src="assets/video/translation-demo.mp4" type="video/mp4">
-          <p>Your browser cannot play this file. <a href="assets/video/translation-demo.mp4">Download the take</a> (547&nbsp;KB).</p>
-        </video>
-        <span class="demo__scrim" aria-hidden="true"></span>
-        <button class="demo__play" type="button" id="translation-demo-play">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
-          <span>Watch it read</span>
-        </button>
-      </div>
-
-      <figcaption class="demo__caption" id="translation-desc">
-        The reading voice is Spanish, the book is English, and the switch called “translate to
-        voice language” is on — so each sentence is translated on this machine before Kokoro
-        speaks it. The bar under the page carries the translated sentence, and the word lighting
-        up is the Spanish word the voice is on. Nothing was uploaded: the translator is a 7B
-        model running in llama.cpp beside the app, and on macOS this step is Apple's own
-        framework instead.
-      </figcaption>
-
-      <details class="demo__transcript">
-        <summary>What is on screen, second by second</summary>
-        <ol>
-          <li><b>0:00</b> — the library, with one document in it.</li>
-          <li><b>0:02</b> — <i>The Lantern-Keeper's Ledger</i> opens in Book view, in English.</li>
-          <li><b>0:04</b> — play. Spanish voice <code>ef_dora</code>; the first sentence arrives translated as “El conservador de faroles contó las naves esa noche, como había hecho cada noche durante once años.”</li>
-          <li><b>0:14</b> — the next sentence: “La mantuvo como su abuela: una página para cada noche, el tiempo en la margen, las naves en el cuerpo…”</li>
-          <li><b>0:24</b> — stopped. Every line stayed on this machine.</li>
-        </ol>
-        <p>The sentence is translated first and spoken second: the delay you hear at 0:04 is the model, not the network. There is no network.</p>
-      </details>
-
-      <blockquote class="translation__source">
-        The lantern keeper counted the ships that evening, as she had done every evening
-        for eleven years.
-      </blockquote>
-
-      <dl class="translation__list">
-        <div>
-          <dt>Spanish <em>es</em></dt>
-          <dd lang="es">El conservador de faroles contó las naves esa noche, como había hecho cada noche durante once años.</dd>
+      <!-- the app itself: one unedited take, recorded by Rhapsode's scripts/record_demo.py -->
+      <figure class="demo reveal" aria-labelledby="demo-title">
+        <div class="demo__slate">
+          <p class="demo__rec"><i aria-hidden="true"></i> Unedited take</p>
+          <p class="demo__meta" id="demo-title">Rhapsode · library, voice, search, chapter film · 1:05</p>
         </div>
-        <div>
-          <dt>French <em>fr</em></dt>
-          <dd lang="fr">Le gardien de lanterne a compté les navires ce soir-là, comme il le faisait chaque soir pendant onze ans.</dd>
-        </div>
-        <div>
-          <dt>Japanese <em>ja</em></dt>
-          <dd lang="ja">提灯屋はその夜も、そして11年間毎晩のように船を数えました。</dd>
-        </div>
-        <div>
-          <dt>Chinese <em>zh</em></dt>
-          <dd lang="zh">那个灯笼看守人那天晚上数了船，就像过去十一年来每个夜晚所做的那样。</dd>
-        </div>
-      </dl>
 
-      <p class="translation__note">
-        The same sentence in four languages, from the same translator: no API key, no upload,
-        2.5–3.3&nbsp;s a line on the card that rendered this page. Hindi is deliberately absent —
-        on every local model we measured it looped, so Hindi is routed to a server you run rather
-        than read aloud as gibberish.
-      </p>
-    </figure>
+        <div class="demo__frame">
+          <video class="demo__video" id="demo" controls preload="none" playsinline
+                 width="1280" height="871"
+                 poster="assets/img/rhapsode-demo-poster.webp"
+                 aria-describedby="demo-desc">
+            <source src="assets/video/rhapsode-demo.mp4" type="video/mp4">
+            <p>Your browser cannot play this file. <a href="assets/video/rhapsode-demo.mp4">Download the demo</a> (2 MB).</p>
+          </video>
+          <span class="demo__scrim" aria-hidden="true"></span>
+          <button class="demo__play" type="button" id="demo-play">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+            <span>Watch the demo</span>
+          </button>
+        </div>
 
-    <!-- the Librarian, recorded headless by Rhapsode's scripts/record_librarian_demo.py
-         with Claude on a library of one public-domain book -->
-    <figure class="demo demo--librarian reveal" aria-labelledby="librarian-title">
-      <div class="demo__slate">
-        <p class="demo__rec"><i aria-hidden="true"></i> One real run</p>
-        <p class="demo__meta" id="librarian-title">Rhapsode · the Librarian, on Claude · 0:41</p>
+        <figcaption class="demo__caption" id="demo-desc">
+          Sixty-five seconds, no cuts, no compositing. A document goes in, the voice reads it while
+          the words light up, a search finds the phrase, and a chapter film is assembled from stills
+          drawn on this machine — then the settings that decide how much the machine is allowed to do
+          on its own.
+        </figcaption>
+
+        <details class="demo__transcript">
+          <summary>Transcript and what is on screen</summary>
+          <ol>
+            <li><b>0:00</b> — the library, two documents. <i>Add document</i> opens the picker.</li>
+            <li><b>0:10</b> — <i>The Lantern Keeper's Ledger</i> plays. Kokoro reads; the word being spoken is lit, the sentence sits above the controls.</li>
+            <li><b>0:31</b> — <i>Search library</i> for <b>lantern</b>: the hits are segments, marked with the words that matched.</li>
+            <li><b>0:45</b> — the chapter film: one still per beat, the narration underneath, scrubbable as a timeline.</li>
+            <li><b>0:58</b> — settings: default voice, reading font, text size, theme, stills engine, auto-generate, follow along.</li>
+          </ol>
+          <p>The spoken words are the book's own text — “The lantern keeper counted the ships that evening, as she had done every evening for eleven years.” — read by Kokoro-82M running locally.</p>
+        </details>
+      </figure>
+
+      <div class="chapter reveal">
+        <h3 class="chapter__title">The Librarian, on Claude</h3>
+        <p class="body">
+          Ask the <em>Librarian</em> about your books and Claude answers from their text, every
+          claim cited to the sentence it came from. It saves notes and flashcards only after you
+          approve them, hands translations to a Translator and a Reviewer, and serves the library
+          to Claude Desktop and Claude&nbsp;Code over MCP. Local or cloud is the reader's choice.
+        </p>
       </div>
 
-      <div class="demo__frame">
-        <video class="demo__video" id="librarian-demo" controls preload="none" playsinline
-               width="720" height="720"
-               poster="assets/img/librarian-demo-poster.webp"
-               aria-describedby="librarian-desc">
-          <source src="assets/video/librarian-demo.mp4" type="video/mp4">
-          <p>Your browser cannot play this file. <a href="assets/video/librarian-demo.mp4">Download the take</a> (443&nbsp;KB).</p>
-        </video>
-        <span class="demo__scrim" aria-hidden="true"></span>
-        <button class="demo__play" type="button" id="librarian-demo-play">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
-          <span>Watch it answer</span>
-        </button>
+      <!-- the Librarian, recorded headless by Rhapsode's scripts/record_librarian_demo.py
+           with Claude on a library of one public-domain book -->
+      <figure class="demo demo--librarian reveal" aria-labelledby="librarian-title">
+        <div class="demo__slate">
+          <p class="demo__rec"><i aria-hidden="true"></i> One real run</p>
+          <p class="demo__meta" id="librarian-title">Rhapsode · the Librarian, on Claude · 0:41</p>
+        </div>
+
+        <div class="demo__frame">
+          <video class="demo__video" id="librarian-demo" controls preload="none" playsinline
+                 width="720" height="720"
+                 poster="assets/img/librarian-demo-poster.webp"
+                 aria-describedby="librarian-desc">
+            <source src="assets/video/librarian-demo.mp4" type="video/mp4">
+            <p>Your browser cannot play this file. <a href="assets/video/librarian-demo.mp4">Download the take</a> (443&nbsp;KB).</p>
+          </video>
+          <span class="demo__scrim" aria-hidden="true"></span>
+          <button class="demo__play" type="button" id="librarian-demo-play">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+            <span>Watch it answer</span>
+          </button>
+        </div>
+
+        <figcaption class="demo__caption" id="librarian-desc">
+          Three real questions to Claude Opus&nbsp;5.5 about <i>The Time Machine</i>: a cited
+          answer; a note the Librarian proposes and saves only after Approve; a translation that
+          shows its cost before it runs, then comes back checked by the Reviewer. Screenshots of
+          one real run, each held long enough to read; nothing is staged. Recording it found a
+          real bug, fixed before this run.
+        </figcaption>
+      </figure>
+
+      <div class="chapter reveal">
+        <h3 class="chapter__title">On the device: OCR and translation</h3>
+        <p class="body">
+          OCR is on&#8209;device on all three platforms, and so is translation — through Apple's
+          own framework on macOS, or a local model you already run anywhere else. Search finds a
+          passage across the whole library by words or by meaning, and opening a book pre-reads
+          the first sentences so the first press of play is instant.
+        </p>
       </div>
 
-      <figcaption class="demo__caption" id="librarian-desc">
-        Three real questions to Claude Opus&nbsp;5.5 about <i>The Time Machine</i>: a cited
-        answer; a note the Librarian proposes and saves only after Approve; a translation that
-        shows its cost before it runs, then comes back checked by the Reviewer. Screenshots of
-        one real run, each held long enough to read; nothing is staged. Recording it found a
-        real bug, fixed before this run.
-      </figcaption>
-    </figure>
+      <!-- the take: Rhapsode reading a Spanish translation, recorded by
+           tools/make_translation_clip.py. The four-language list under it is the same
+           translator's output, rendered by tools/make_translation_demo.py. -->
+      <figure class="demo demo--translation reveal" aria-labelledby="translation-title">
+        <div class="demo__slate">
+          <p class="demo__rec"><i aria-hidden="true"></i> Unedited take</p>
+          <p class="demo__meta" id="translation-title">Rhapsode · a Spanish voice reading a translated page · 0:25</p>
+        </div>
+
+        <div class="demo__frame">
+          <video class="demo__video" id="translation-demo" controls preload="none" playsinline
+                 width="1280" height="872"
+                 poster="assets/img/translation-demo-poster.webp"
+                 aria-describedby="translation-desc">
+            <source src="assets/video/translation-demo.mp4" type="video/mp4">
+            <p>Your browser cannot play this file. <a href="assets/video/translation-demo.mp4">Download the take</a> (547&nbsp;KB).</p>
+          </video>
+          <span class="demo__scrim" aria-hidden="true"></span>
+          <button class="demo__play" type="button" id="translation-demo-play">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+            <span>Watch it read</span>
+          </button>
+        </div>
+
+        <figcaption class="demo__caption" id="translation-desc">
+          The reading voice is Spanish, the book is English, and the switch called “translate to
+          voice language” is on — so each sentence is translated on this machine before Kokoro
+          speaks it. The bar under the page carries the translated sentence, and the word lighting
+          up is the Spanish word the voice is on. Nothing was uploaded: the translator is a 7B
+          model running in llama.cpp beside the app, and on macOS this step is Apple's own
+          framework instead.
+        </figcaption>
+
+        <details class="demo__transcript">
+          <summary>What is on screen, second by second</summary>
+          <ol>
+            <li><b>0:00</b> — the library, with one document in it.</li>
+            <li><b>0:02</b> — <i>The Lantern-Keeper's Ledger</i> opens in Book view, in English.</li>
+            <li><b>0:04</b> — play. Spanish voice <code>ef_dora</code>; the first sentence arrives translated as “El conservador de faroles contó las naves esa noche, como había hecho cada noche durante once años.”</li>
+            <li><b>0:14</b> — the next sentence: “La mantuvo como su abuela: una página para cada noche, el tiempo en la margen, las naves en el cuerpo…”</li>
+            <li><b>0:24</b> — stopped. Every line stayed on this machine.</li>
+          </ol>
+          <p>The sentence is translated first and spoken second: the delay you hear at 0:04 is the model, not the network. There is no network.</p>
+        </details>
+
+        <blockquote class="translation__source">
+          The lantern keeper counted the ships that evening, as she had done every evening
+          for eleven years.
+        </blockquote>
+
+        <dl class="translation__list">
+          <div>
+            <dt>Spanish <em>es</em></dt>
+            <dd lang="es">El conservador de faroles contó las naves esa noche, como había hecho cada noche durante once años.</dd>
+          </div>
+          <div>
+            <dt>French <em>fr</em></dt>
+            <dd lang="fr">Le gardien de lanterne a compté les navires ce soir-là, comme il le faisait chaque soir pendant onze ans.</dd>
+          </div>
+          <div>
+            <dt>Japanese <em>ja</em></dt>
+            <dd lang="ja">提灯屋はその夜も、そして11年間毎晩のように船を数えました。</dd>
+          </div>
+          <div>
+            <dt>Chinese <em>zh</em></dt>
+            <dd lang="zh">那个灯笼看守人那天晚上数了船，就像过去十一年来每个夜晚所做的那样。</dd>
+          </div>
+        </dl>
+
+        <p class="translation__note">
+          The same sentence in four languages, from the same translator: no API key, no upload,
+          2.5–3.3&nbsp;s a line on the card that rendered this page. Hindi is deliberately absent —
+          on every local model we measured it looped, so Hindi is routed to a server you run rather
+          than read aloud as gibberish.
+        </p>
+      </figure>
+
+    </div>
   </section>
 
   <!-- 4 · Opsis ----------------------------------------------------------- -->
@@ -379,7 +384,7 @@
           <code>takes.json</code> says which one the film uses, and switching takes moves
           a pointer rather than a file.
         </p>
-        <ul class="chips">
+        <ul class="facts">
           <li>Beat&#8209;level editing</li>
           <li>Region re&#8209;render</li>
           <li>Worker outside the app</li>
@@ -389,7 +394,7 @@
           Follow the build on GitHub <span aria-hidden="true">↗</span>
         </a>
         <p class="opsis__note">Opsis is MIT like its sibling; its source opens with the beta. The
-           account above is where the announcement lands.</p>
+           account linked above is where the announcement lands.</p>
       </div>
 
       <!-- the storyboard, swipeable where the stage is not pinned -->
@@ -421,7 +426,7 @@
   <!-- real footage from the pipeline, cut down: 4 shots out of the 22 that made
        chapter one. Alpha, so it says so. Kept outside .opsis, whose 420vh track
        exists to hold the pinned stage. -->
-  <div class="wrap">
+  <div class="wrap chapters chapters--opsis">
     <figure class="demo demo--opsis reveal" aria-labelledby="opsis-demo-title">
       <div class="demo__slate">
         <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Alpha footage</p>
@@ -524,43 +529,45 @@
     </figure>
   </div>
 
-  <!-- 5 · TsushimaVR ---------------------------------------------------- -->
-  <!-- the footage is the mod's own trailer cut (assets/trailer.gif in the
-       tsushimavr repository), re-encoded to mp4; every claim below is from that
-       repository's README as of 2026-12-08. A rolling alpha, so it says so, with
-       the version and date, because both move daily. -->
+  <!-- 5 · Genkō: Fallen Tsushima, formerly TsushimaVR --------------------- -->
+  <!-- the footage is the mod's own alpha trailer cut (assets/trailer.gif in the
+       tsushimavr repository), re-encoded to mp4. Every claim below is from that
+       repository's README and its v0.4.0 release as of 2026-12-22 (the build stack
+       from its CONTRIBUTING.md). A rolling beta, so it says so, with the version
+       and its date, because both move. The repository keeps its old name. -->
   <section class="project project--tsushimavr" id="tsushimavr" aria-labelledby="tsushimavr-title">
     <div class="wrap project__grid">
 
       <div class="project__copy">
-        <p class="index reveal"><span>03</span> TsushimaVR</p>
+        <p class="index reveal"><span>03</span> Genkō: Fallen Tsushima</p>
         <h2 id="tsushimavr-title" class="display h2 reveal">
           Draw the katana.<br>Every cut is your own swing.
         </h2>
-        <p class="body reveal">
-          A VR&#8209;first total conversion built on <i>Ghost of Tsushima: Director's Cut</i> on PC.
-          You play in first person in a headset, Jin's body follows yours, and you fight with your
-          own hands: draw, swing, block, parry, throw and pull back the katana and the tanto,
-          punch and block with your forearms, shoot the bow and throw gadgets.
+        <p class="body body--lead reveal">
+          A VR&#8209;first total conversion for <i>Ghost of Tsushima: Director's Cut</i> on PC.
+          You play in first person in a headset, the body follows yours, and you fight with your
+          own hands: draw, swing, parry, throw and pull back the katana and the tanto, take the
+          enemies' own weapons, punch and parry with your forearms, shoot the bow, throw gadgets,
+          and cast jutsu with hand signs.
         </p>
         <p class="body reveal">
-          It is a rolling alpha that anyone can download and play, with a launcher that installs,
-          updates and checks the setup. Combat and weapon physics are confirmed in the headset:
-          enemies block, sidestep and parry, and damage follows how hard and where you swing.
-          The newest builds are experimental, and the intro mission still has to be played flat.
-          The beta turns it into its own game: new enemies from Legends, hand&#8209;sign spells,
-          and no story mode. It gets a new name at its stable release.
+          It is a rolling beta that anyone can download and play, through a launcher that updates
+          it and checks the game and the OpenXR runtime before you play. The beta, v0.4.0
+          <span lang="ja">九字</span> Kuji, landed on December&nbsp;18 and finished the Big Crunch:
+          no story mode, an overrun island to clear and free. Jutsu cast with your hands, the
+          woman samurai and enemies that defend like the game's are verified in the headset.
+          It was called TsushimaVR, and the repository still is: only the name changed.
         </p>
 
         <dl class="specs reveal">
-          <div><dt>Status</dt><dd>Rolling alpha · v0.1.445 on 2026&#8209;12&#8209;08 · pre&#8209;beta 2026&#8209;12&#8209;11 · beta 2026&#8209;12&#8209;18</dd></div>
+          <div><dt>Status</dt><dd>Rolling beta · v0.4.0 on 2026&#8209;12&#8209;18 · first open alpha 2026&#8209;12&#8209;05 · next, the Big Bang update in 1 to 2 months</dd></div>
           <div><dt>You need</dt><dd>The game on PC · an OpenXR headset with motion controllers · a GPU that can render the game twice</dd></div>
-          <div><dt>Built on</dt><dd>C++ · D3D12 hooks · OpenXR · over 150 self&#8209;tests in every build</dd></div>
-          <div><dt>Made in</dt><dd>116 working hours, first open alpha 2026&#8209;12&#8209;05</dd></div>
+          <div><dt>Built on</dt><dd>C++23 · D3D12 hooks · OpenXR · every self&#8209;test run before a release is packaged</dd></div>
+          <div><dt>Made in</dt><dd>190 working hours</dd></div>
         </dl>
 
         <a class="arrow-link reveal" href="https://github.com/endynamoo/tsushimavr" target="_blank" rel="noopener">
-          TsushimaVR on GitHub <span aria-hidden="true">↗</span>
+          Genkō on GitHub <span aria-hidden="true">↗</span>
         </a>
         <p class="project__note reveal">An unofficial, non&#8209;commercial community mod, MIT
            licensed, and not a finished release. No game assets are shipped — you need your own
@@ -568,39 +575,42 @@
            PlayStation.</p>
       </div>
 
-      <figure class="demo demo--tsushimavr reveal" aria-labelledby="tsushimavr-demo-title">
-        <div class="demo__slate">
-          <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Alpha footage</p>
-          <p class="demo__meta" id="tsushimavr-demo-title">TsushimaVR · trailer cut · 0:07</p>
-        </div>
+      <div class="project__aside">
+        <figure class="demo demo--tsushimavr reveal" aria-labelledby="tsushimavr-demo-title">
+          <div class="demo__slate">
+            <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Alpha footage</p>
+            <p class="demo__meta" id="tsushimavr-demo-title">TsushimaVR · trailer cut · 0:07</p>
+          </div>
 
-        <div class="demo__frame">
-          <video class="demo__video" id="tsushimavr-demo" controls muted preload="none" playsinline
-                 width="560" height="316"
-                 poster="assets/img/tsushimavr-trailer-poster.webp"
-                 aria-describedby="tsushimavr-demo-desc">
-            <source src="assets/video/tsushimavr-trailer.mp4" type="video/mp4">
-            <p>Your browser cannot play this file. <a href="assets/video/tsushimavr-trailer.mp4">Download the footage</a> (0.9&nbsp;MB).</p>
-          </video>
-          <span class="demo__scrim" aria-hidden="true"></span>
-          <button class="demo__play" type="button" id="tsushimavr-demo-play">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
-            <span>Watch the footage</span>
-          </button>
-        </div>
+          <div class="demo__frame">
+            <video class="demo__video" id="tsushimavr-demo" controls muted preload="none" playsinline
+                   width="560" height="316"
+                   poster="assets/img/tsushimavr-trailer-poster.webp"
+                   aria-describedby="tsushimavr-demo-desc">
+              <source src="assets/video/tsushimavr-trailer.mp4" type="video/mp4">
+              <p>Your browser cannot play this file. <a href="assets/video/tsushimavr-trailer.mp4">Download the footage</a> (0.9&nbsp;MB).</p>
+            </video>
+            <span class="demo__scrim" aria-hidden="true"></span>
+            <button class="demo__play" type="button" id="tsushimavr-demo-play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+              <span>Watch the footage</span>
+            </button>
+          </div>
 
-        <figcaption class="demo__caption" id="tsushimavr-demo-desc">
-          <b>Alpha footage.</b> The mod's own seven&#8209;second trailer cut: the beach charge on
-          horseback with Jin's hands on the reins, finishers and the end card. No sound here; the
-          <a href="https://github.com/endynamoo/tsushimavr/releases/download/v0.1.263/TsushimaVR-trailer.mp4" target="_blank" rel="noopener">full
-          47&#8209;second trailer with sound</a> is on the mod's first release.
-        </figcaption>
-      </figure>
+          <figcaption class="demo__caption" id="tsushimavr-demo-desc">
+            <b>Alpha footage.</b> The mod's own seven&#8209;second trailer cut, from the alpha,
+            when it was still TsushimaVR: the beach charge on horseback with Jin's hands on the
+            reins, finishers and the end card. No sound here; the
+            <a href="https://github.com/endynamoo/tsushimavr/releases/download/v0.1.263/TsushimaVR-trailer.mp4" target="_blank" rel="noopener">full
+            47&#8209;second trailer with sound</a> is on the mod's first release.
+          </figcaption>
+        </figure>
+      </div>
 
     </div>
   </section>
 
-  <!-- 5 · the making ------------------------------------------------------ -->
+  <!-- 6 · the making ------------------------------------------------------ -->
   <section class="making" id="making" aria-labelledby="making-title">
     <div class="wrap">
       <div class="making__head">
@@ -615,31 +625,33 @@
         </p>
       </div>
 
+      <!-- each receipt leads with its measured figure, in text ink; the words under
+           it are the claim the figure backs -->
       <ol class="receipts">
         <li class="receipt reveal">
-          <span class="receipt__n">01</span>
-          <h3>Claude writes, the tests decide</h3>
+          <p class="receipt__fig" aria-hidden="true"><span>568</span><i>→</i><span>870</span><small>tests</small></p>
+          <h3><span class="receipt__n">01</span> Claude writes, the tests decide</h3>
           <p>Rhapsode's Librarian went from a design doc to fourteen merged pull requests in two
              days. The suite grew from 568 to 870 tests, and nothing merged without green CI on
              Windows and Linux.</p>
         </li>
         <li class="receipt reveal">
-          <span class="receipt__n">02</span>
-          <h3>Agents with brakes</h3>
+          <p class="receipt__fig receipt__fig--word" aria-hidden="true"><span class="receipt__key">Approve</span><small>before any write</small></p>
+          <h3><span class="receipt__n">02</span> Agents with brakes</h3>
           <p>A write the Librarian proposes waits for a person's click. Every citation is checked
              against the passages it actually read, and a book that hides instructions is quoted,
              never obeyed.</p>
         </li>
         <li class="receipt reveal">
-          <span class="receipt__n">03</span>
-          <h3>A second agent reviews the first</h3>
+          <p class="receipt__fig" aria-hidden="true"><span>3</span><small>independent reviews</small></p>
+          <h3><span class="receipt__n">03</span> A second agent reviews the first</h3>
           <p>Three independent reviews by separate Claude agents, handed the code and the
              guarantees to break. Every finding was reproduced by a failing test before it
              was fixed.</p>
         </li>
         <li class="receipt reveal">
-          <span class="receipt__n">04</span>
-          <h3>Measured, not vibed</h3>
+          <p class="receipt__fig" aria-hidden="true"><span>15%</span><i>→</i><span>100%</span><small>same 13 questions</small></p>
+          <h3><span class="receipt__n">04</span> Measured, not vibed</h3>
           <p>On the same 13 questions a 7B local model answered 15% correctly and Claude
              Opus&nbsp;5.5 answered 100%, both with zero invented citations. That gap is why
              I build with Claude.</p>
@@ -648,7 +660,7 @@
     </div>
   </section>
 
-  <!-- 6 · close ----------------------------------------------------------- -->
+  <!-- 7 · close ----------------------------------------------------------- -->
   <section class="close" aria-labelledby="close-title">
     <div class="wrap close__inner">
       <h2 id="close-title" class="display close__title reveal">
@@ -680,6 +692,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=13" defer></script>
+<script src="assets/js/site.js?v=14" defer></script>
 </body>
 </html>

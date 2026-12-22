@@ -8,6 +8,27 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **The page is redesigned on one grid.** Every section and every recording now hangs from
+  the same left edge, and every take is set the same way: its slate, the footage, and the
+  caption and transcript beside it on a wide window. The type scale is larger and steadier,
+  Rhapsode's reader stays beside its copy as it scrolls, and Rhapsode's takes follow in
+  chapters, with the Librarian on Claude second rather than last.
+- **The hero ends in a contents line** for the three projects, with what each one does and
+  its version, so a phone, which has no section links in its header, can still jump to each.
+  On a tall window or a phone the quasar sits in the empty band instead of behind the text.
+- **The tool strip is a list, not a marquee.** The same tools, grouped by what they do for
+  the work, and still under reduced motion instead of wrapping into rows of stray dots.
+- **"The making" leads with its numbers.** Each of the four receipts opens with its measured
+  figure — 568 → 870 tests, Approve before any write, 3 independent reviews, 15% → 100% —
+  set large, instead of burying it in small grey text.
+- **TsushimaVR is Genkō: Fallen Tsushima, and a beta.** The section, the header and the hero
+  use the mod's new name and say it was TsushimaVR. It now says what the mod's README and
+  releases say on 2026-12-22: a rolling beta, v0.4.0 Kuji on 2026-12-18, the Big Crunch
+  finished, jutsu cast with your hands and the woman samurai verified in the headset, the
+  Big Bang update next in one to two months, and 190 working hours. The "over 150
+  self-tests" figure is gone, because the README no longer states it. The footage stays the
+  alpha trailer cut and is still labelled alpha footage.
+
 - **The Librarian clip says what it is.** It was labelled an unedited take, which on this page
   means one continuous recording. It is screenshots of one real run, each held long enough to
   read, so it is now labelled "One real run" and the caption says how it was made.
@@ -22,6 +43,18 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
   three independent agent reviews, 15% vs 100% on the same 13 questions). Product facts that
   are still true, such as Rhapsode reading and translating on the device, stay. The social
   preview image is re-rendered with the new line.
+
+### Fixed
+
+- **The quasar stops drawing when the hero is off-screen.** The page measured whether the
+  hero was visible but drew the shader every frame anyway; it now spends no frames on it once
+  you have scrolled past.
+- **The reader keeps time under reduced motion.** With reduced motion on, pressing play spoke
+  the passage while the clock stayed at 0:00 and no word lit. The words and the clock now
+  follow the voice; only the waveform stays still.
+- **Opsis's link no longer touches its note,** and on a phone the Unreleased banner sits in the
+  dark foot of the still instead of across a face. The pinned stage now needs 861 px of height,
+  so a shorter window gets the still plate instead of copy running into the timeline.
 
 ### Added
 

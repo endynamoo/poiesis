@@ -234,11 +234,13 @@ class SiteTests(unittest.TestCase):
         self.assertIn("github.com/endynamoo/tsushimavr", source, "TsushimaVR link is missing")
 
     def test_the_tsushimavr_section_keeps_its_status_honest(self):
-        """The VR mod is a rolling alpha, not a finished release, and the page says so.
+        """The VR mod is a rolling beta, not a finished release, and the page says so.
 
-        The footage is the mod's own trailer cut, re-encoded small; the section must not
-        read as an official product. The version and its date travel together, because
-        the version moves daily and a bare number goes stale without saying when.
+        It is called Genkō: Fallen Tsushima now, and was TsushimaVR; the repository kept
+        the old name. The footage is the mod's own alpha trailer cut, re-encoded small,
+        and is labelled as alpha footage; the section must not read as an official
+        product. The version and its date travel together, because the version moves and
+        a bare number goes stale without saying when.
         """
         clip = ROOT / "assets" / "video" / "tsushimavr-trailer.mp4"
         poster = ROOT / "assets" / "img" / "tsushimavr-trailer-poster.webp"
@@ -256,14 +258,19 @@ class SiteTests(unittest.TestCase):
         self.assertIn('poster="assets/img/tsushimavr-trailer-poster.webp"', block)
         self.assertIn("assets/video/tsushimavr-trailer.mp4", block)
         self.assertIn("github.com/endynamoo/tsushimavr", block, "no link to the source")
-        # the status opens the caption and is stated in the copy, not only in a pill
-        self.assertRegex(block, r"<b>Alpha footage\.</b>", "alpha status not stated")
-        self.assertIn("rolling alpha", block.lower(), "the copy does not say it is an alpha")
-        self.assertRegex(block, r"v0\.1\.\d+ on 2026&#8209;\d\d&#8209;\d\d",
+        # the name it goes by now, and the one a reader may know it by
+        self.assertIn("Genkō: Fallen Tsushima", block, "the section does not use the mod's name")
+        self.assertIn("TsushimaVR", block, "the former name is not given")
+        # the footage is from the alpha, and its caption opens by saying so
+        self.assertRegex(block, r"<b>Alpha footage\.</b>", "the footage's alpha status is not stated")
+        # the status is stated in the copy, not only in a pill, and it is the current one
+        self.assertIn("rolling beta", block.lower(), "the copy does not say it is a beta")
+        self.assertNotIn("rolling alpha", block.lower(), "the old alpha status is back")
+        self.assertNotIn("pre&#8209;alpha", block, "the old pre-alpha status is back")
+        self.assertRegex(block, r"v\d+\.\d+\.\d+ on 2026&#8209;\d\d&#8209;\d\d",
                          "the version is given without the date it was true on")
         self.assertIn("not a finished release", block)
         self.assertIn("not affiliated", block, "the copy does not disclaim affiliation")
-        self.assertNotIn("pre&#8209;alpha", block, "the old pre-alpha status is back")
         video = re.search(r"<video[^>]*>", block).group(0)
         self.assertNotIn("autoplay", video)
         self.assertNotIn(" loop", video)

@@ -27,7 +27,7 @@
   const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
   const FRAG = `
 precision highp float;
-uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform vec3 uSeat;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
   vec2 i = floor(p), f = fract(p);
@@ -62,12 +62,12 @@ void main(){
   float t = uTime;
 
   // wide frames put the quasar beside the headline; portrait frames seat it,
-  // smaller, in the empty band above the scroll cue
+  // smaller, wherever the page measured an empty band (uSeat: centre, size)
   float aspect = uRes.x / uRes.y;
   float wide = smoothstep(0.85, 1.15, aspect);
-  vec2 c = mix(vec2(0.05, -0.34), vec2(0.46, 0.010), wide);
+  vec2 c = mix(uSeat.xy, vec2(0.46, 0.010), wide);
   c += vec2(uMouse.x * 0.020, uMouse.y * 0.016);
-  float size = mix(0.44, 1.0, wide);
+  float size = mix(uSeat.z, 1.0, wide);
   vec2 p = (uv - c) / size;
 
   // accretion disk: tilted, flattened, slowly turning
@@ -158,7 +158,8 @@ void main(){
     uniforms = {
       uRes: gl.getUniformLocation(program, "uRes"),
       uTime: gl.getUniformLocation(program, "uTime"),
-      uMouse: gl.getUniformLocation(program, "uMouse")
+      uMouse: gl.getUniformLocation(program, "uMouse"),
+      uSeat: gl.getUniformLocation(program, "uSeat")
     };
     resizeShader();
     canvas.classList.add("is-live");
@@ -172,6 +173,33 @@ void main(){
     canvas.height = Math.round(canvas.clientHeight * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     if (uniforms.uRes) gl.uniform2f(uniforms.uRes, canvas.width, canvas.height);
+    if (uniforms.uSeat) {
+      const seat = seatQuasar();
+      gl.uniform3f(uniforms.uSeat, seat[0], seat[1], seat[2]);
+    }
+  }
+
+  // On a tall window the headline sits low and leaves an empty band under the
+  // nav; on a phone the hero leaves one under the contents line instead. The
+  // quasar is seated in the larger band, sized to it.
+  function seatQuasar() {
+    const fallback = [0.05, -0.34, 0.44];
+    const first = document.querySelector(".hero__inner > *");
+    const last = document.querySelector(".hero__index");
+    const navEl = document.querySelector(".nav");
+    if (!first || !canvas.clientHeight) return fallback;
+    const H = canvas.clientHeight;
+    const top = canvas.getBoundingClientRect().top;
+    const bands = [
+      [(navEl ? navEl.offsetHeight : 68) + 12, first.getBoundingClientRect().top - top - 24]
+    ];
+    if (last) bands.push([last.getBoundingClientRect().bottom - top + 16, H - 16]);
+    bands.sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]));
+    const [from, to] = bands[0];
+    const band = to - from;
+    if (band < H * 0.16) return fallback;
+    const mid = (from + to) / 2;
+    return [0.05, 0.5 - mid / H, Math.min(0.44, (band / H) * 1.25)];
   }
 
   function drawShader(time) {
@@ -352,13 +380,15 @@ void main(){
     hear.setAttribute("aria-label", playing ? "Pause the voice" : "Play the voice");
   }
 
-  function updateReader(time) {
+  // still: under reduced motion the words and the clock keep pace with the
+  // voice, but the waveform stays the resting envelope instead of scrolling
+  function updateReader(time, still) {
     if (!voice) return;
     const t = voice.currentTime || 0;
     const playing = !voice.paused && !voice.ended;
     paintWords(wordAt(t));
     setClock(t);
-    drawWave(duration ? Math.min(1, t / duration) : 0, time, playing);
+    drawWave(duration ? Math.min(1, t / duration) : 0, still ? 0 : time, still ? false : playing);
   }
 
   if (voice) {
@@ -367,7 +397,10 @@ void main(){
       setClock(voice.currentTime || 0);
     });
     voice.addEventListener("play", syncButton);
-    voice.addEventListener("pause", syncButton);
+    voice.addEventListener("pause", () => {
+      syncButton();
+      if (reduced.matches) updateReader(0, true);
+    });
     voice.addEventListener("ended", () => {
       voice.currentTime = 0;
       paintWords(-1);
@@ -526,7 +559,7 @@ void main(){
 
   /* — 4 · Opsis: scroll scrub -------------------------------------------- */
   const opsis = document.querySelector(".opsis");
-  const pinned = window.matchMedia("(min-width: 901px) and (min-height: 761px)");
+  const pinned = window.matchMedia("(min-width: 901px) and (min-height: 861px)");
   const frames = Array.from(document.querySelectorAll(".opsis__frame"));
   const beatsEl = document.getElementById("beats");
   const playhead = document.getElementById("playhead");
@@ -618,8 +651,11 @@ void main(){
     updateScrollUI();
     updateOpsis();
     if (!reduced.matches) {
-      drawShader(time);
+      // the quasar only spends frames while the hero is on screen
+      if (heroVisible) drawShader(time);
       updateReader(time);
+    } else if (voice && !voice.paused) {
+      updateReader(0, true);
     }
 
     if (canLamp) {
@@ -632,6 +668,14 @@ void main(){
 
   /* — 9 · boot ----------------------------------------------------------- */
   initShader();
+  // the display face can land after first layout and move the headline, so the
+  // quasar is re-seated once it has
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      resizeShader();
+      if (reduced.matches && gl) drawShader(12.5);
+    });
+  }
 
   if (reduced.matches) {
     if (gl) drawShader(12.5);      // a single still of the beam
