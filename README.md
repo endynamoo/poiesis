@@ -1,87 +1,122 @@
 ﻿# Poiesis
 
-**Poiesis** — the making. The third of Aristotle's words, after [Rhapsode](https://github.com/endynamoo/rhapsode)
-(the reciter) and [Opsis](https://github.com/endynamoo/opsis) (the spectacle): one site
-for the software I wished existed, built end to end with Claude and Claude Code. Rhapsode,
-Opsis and the VR mod TsushimaVR, each with an unedited take of it working.
+Poiesis is the portfolio site for the software I wish existed, built with Claude as the
+crew. It is one static page that presents three projects, each with footage of it working:
 
-One page, five movements: a quasar turning over drifting dust, a reader where the spoken word
-lifts off the page, a film stage scrubbed by scroll, four receipts about how the work is made,
-and a way to get in touch.
+- **[Rhapsode](https://github.com/endynamoo/rhapsode)**, a reader that speaks books aloud,
+  paints them and answers questions about them.
+- **Opsis**, a studio that turns a book into a film you can cut. Its repository is private
+  until the public beta.
+- **[TsushimaVR](https://github.com/endynamoo/tsushimavr)**, a VR conversion of Ghost of
+  Tsushima you fight in with your own hands.
 
-Live at **https://endynamoo.github.io/poiesis/** — the repository is public and Pages deploys
-it on every push to `main`. Run it locally with the command below when you want to review a
-working tree before it ships.
+Live at **<https://endynamoo.github.io/poiesis/>**.
 
-## What it is
+The name is the Greek word for making, from Aristotle's *Poetics*. Rhapsode is the reciter
+and Opsis is the spectacle; Poiesis is the making behind both.
 
-- **Static and self-contained.** Hand-written HTML, CSS and JavaScript. No framework, no
-  build step, no CDN, no analytics, no third-party request at runtime. The display face is
-  self-hosted; the body uses whatever the visitor's system already renders best.
-- **Demos that are the product.** The page shows a real 65-second Rhapsode take, a 35-second
-  Opsis montage cut where its narration pauses (labelled alpha), the same beat animated in four
-  art styles, and translation samples produced by Rhapsode's own on-device translator - not
-  mock-ups, and not stock footage.
-- **Real stills, drawn interface.** The Opsis stage uses eight actual frames from the
-  chapter-one pipeline, not stock imagery. The Rhapsode window is drawn in CSS so it stays
-  crisp on any display instead of showing a dated screenshot.
-- **Motion with a still version.** A WebGL hero, scroll-driven reveals and a pinned film
-  stage - all of which honour `prefers-reduced-motion`, pause off-screen or behind a hidden
-  tab, and degrade to a readable page when the shader cannot start.
+## What is on the page
+
+1. **Hero.** "I build the software I wish existed — with Claude as the crew." A WebGL quasar
+   turns over drifting dust behind the headline. Below it: a version tag for each project
+   and a link to the work and to how it is built.
+2. **Stack strip.** The tools the projects are built with, from Claude Code and Claude Opus
+   5.5 to Kokoro-82M, FLUX.2 klein, Wan 2.2, OpenXR and D3D12.
+3. **01 Rhapsode.** A reader window drawn in CSS plays a passage from *Meditations* in
+   Rhapsode's own Kokoro voice, lighting each word from the real phoneme timings. Three
+   unedited takes follow: the app reading, searching and building a chapter film (1:05); a
+   Spanish voice reading an English book translated on the device (0:25), with the same
+   sentence in four languages; and the Librarian answering on Claude Opus 5.5 with
+   citations, approvals and a Reviewer (0:41).
+4. **02 Opsis.** Eight real stills from chapter one, dissolved by scroll against a beat
+   timeline. Marked unreleased, with the time to its public beta. Then 35 seconds of alpha
+   footage cut at the narration's pauses, and "One scene, four looks": one beat rendered in
+   four art styles where only the style string changes.
+5. **03 TsushimaVR.** What the mod does, its status and date, what you need to play it, and
+   the mod's own seven-second trailer cut, with a link to the full trailer.
+6. **04 The making.** Four points about how the work is made, each with a measured number:
+   Claude writes and the tests decide (14 merged pull requests in two days, 568 to 870
+   tests), agents that wait for a person's approval, a second agent reviewing the first,
+   and 15% against 100% on the same 13 questions.
+7. **Close.** "Have a piece of software you keep wishing existed?" with links to the GitHub
+   account and to open an issue here.
+
+## How the site is built
+
+- **One static page.** Hand-written HTML, CSS and JavaScript. No framework and no build
+  step: the files in the repository are the files the browser runs.
+- **No third-party origins at runtime.** No CDN, no analytics, no embeds. The display face,
+  Instrument Serif, is self-hosted in `assets/fonts/`.
+- **Every animation has a still version.** The shader, the scroll reveals, the Opsis scrub
+  and the style loops follow `prefers-reduced-motion`, pause when off-screen or when the tab
+  is hidden, and leave a readable page if WebGL cannot start.
+- **Measured numbers only.** Every figure on the page comes from a real run, test suite or
+  recording. Takes labelled unedited are single recordings with no cuts.
+- **Deployed on every push to `main`.** `.github/workflows/pages.yml` publishes the
+  repository root to GitHub Pages.
 
 ```
-index.html
-assets/css/site.css         the visual system
-assets/js/site.js           shader, reader voice, scrub, reveals, demo loops
-assets/audio/reader.mp3     Kokoro-82M speaking the passage (105 KB)
-assets/video/*.mp4          the two takes and the four style loops
-assets/img/*.webp           eight stills, posters and the social card
-assets/fonts/*.woff2        Instrument Serif (SIL OFL 1.1, licence beside it)
-tools/make_reader_audio.py  re-renders the clip and its word timings
-tools/make_opsis_demo.py    re-cuts the Opsis montage at the narration's pauses
-tools/make_style_variants.py  the four keyframes of one beat
-tools/make_style_clips.py   animates those four keyframes
-tools/make_translation_demo.py  the translation samples, via Rhapsode's translator
-tools/make_translation_clip.py  the 25-second take of a Spanish voice reading a translation
-tools/changelog_render.py   README changelog generator
+index.html                  the page
+assets/css/site.css         styles
+assets/js/site.js           shader, reader voice, Opsis scrub, reveals, demo takes
+assets/audio/               the reader clip and its word timings
+assets/video/               the demo takes, the Opsis footage, the style loops, the trailer cut
+assets/img/                 Opsis stills, posters, the social card
+assets/fonts/               Instrument Serif and its licence
+tools/                      scripts that render the page's media
 tests/                      site and changelog checks
+docs/                       design spec and the data the media scripts write
 ```
 
-The reader is not a mock-up of a voice: the clip was rendered by
-`tools/make_reader_audio.py`, which calls the Rhapsode checkout's own Kokoro engine and
-writes both the MP3 and the per-word phoneme timings into `index.html`. Change the passage
-there, re-run the tool with Rhapsode's venv (`C:\Apps\Rhapsode\.venv\Scripts\python.exe
-tools/make_reader_audio.py`), and the highlight stays in step.
+## How it is made
+
+The site is written with Claude Code, like the projects it shows. [AGENTS.md](AGENTS.md)
+holds the rules an agent follows here, and [CHANGELOG.md](CHANGELOG.md) records every
+change.
+
+The media is rendered by scripts, not drawn by hand. Each one runs against a local checkout
+of the project it shows and is run by hand, not in CI:
+
+| Script | What it writes |
+| --- | --- |
+| [`tools/make_reader_audio.py`](tools/make_reader_audio.py) | The reader clip, spoken by Rhapsode's Kokoro engine, and the per-word timings inlined in `index.html` |
+| [`tools/make_translation_demo.py`](tools/make_translation_demo.py) | The four translated sentences, from Rhapsode's on-device translator |
+| [`tools/make_translation_clip.py`](tools/make_translation_clip.py) | The 25-second take of a Spanish voice reading a translated page |
+| [`tools/make_opsis_demo.py`](tools/make_opsis_demo.py) | The Opsis montage, cut at the pauses in the narration |
+| [`tools/make_style_variants.py`](tools/make_style_variants.py) | One Opsis beat as four keyframes, one per art style |
+| [`tools/make_style_clips.py`](tools/make_style_clips.py) | Those four keyframes animated with Opsis's motion path |
+| [`tools/og-source.html`](tools/og-source.html) | The 1200×630 page the social card, `assets/img/og.png`, is rendered from |
+| [`tools/changelog_render.py`](tools/changelog_render.py) | The changelog block at the bottom of this file |
+
+Never hand-edit the reader clip or its timings: change the passage, then re-run
+`tools/make_reader_audio.py` with Rhapsode's Python environment. The docstring at the top
+of each script says what it needs.
 
 ## Run it locally
 
 ```powershell
 python -m http.server 8137
-# http://localhost:8137
 ```
 
-There is nothing to install: no `requirements.txt`, no `node_modules`.
+Then open <http://localhost:8137>. There is nothing to install.
 
-## Verify
+## Test
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-`tests/test_site.py` reads `index.html` and checks that every local `src` and `href`
-resolves, that there is exactly one `h1`, that every image carries an `alt`, that no
-resource loads from another origin, and that every in-page anchor has a target.
-`tests/test_changelog.py` checks the block at the bottom of this file.
+[`tests/test_site.py`](tests/test_site.py) checks that every local file the page loads
+exists, that nothing loads from another origin, that there is one `h1` and every image has
+`alt` text, that the reader timings match the passage, and that the page is not
+double-encoded. [`tests/test_changelog.py`](tests/test_changelog.py) checks that the block
+below matches [CHANGELOG.md](CHANGELOG.md). `.github/workflows/check.yml` runs both on every
+push and pull request.
 
-## Deploy
+## License
 
-Push to `main`. `.github/workflows/pages.yml` publishes the repository root to GitHub Pages;
-`.github/workflows/check.yml` runs the suite on every push and pull request.
-
-## Licence
-
-MIT — see [LICENSE](LICENSE). The typeface is licensed separately under the SIL Open Font
-License 1.1, in [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
+MIT, see [LICENSE](LICENSE). Instrument Serif is licensed separately under the SIL Open
+Font License 1.1, in [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
 
 <!-- CHANGELOG:BEGIN -->
 ## Changelog
@@ -92,6 +127,7 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **The README is rewritten to match the page.** It walks the page section by section, says how the site is built and how its media is rendered, and no longer links to the Opsis repository, which stays private until its beta.
 - **The page is about building the software I wish existed, with Claude.** The title, the hero, the stack strip, "The making" and the closing call no longer pitch "local-first AI": they say how the work is made, with Claude and Claude Code, and back it with measured numbers from Rhapsode's Librarian (14 merged pull requests in two days, 568 to 870 tests, three independent agent reviews, 15% vs 100% on the same 13 questions). Product facts that are still true, such as Rhapsode reading and translating on the device, stay. The social preview image is re-rendered with the new line.
 
 **Added**
