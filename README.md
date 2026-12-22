@@ -7,8 +7,8 @@ crew. It is one static page that presents three projects, each with footage of i
   paints them and answers questions about them.
 - **Opsis**, a studio that turns a book into a film you can cut. Its repository is private
   until the public beta.
-- **[TsushimaVR](https://github.com/endynamoo/tsushimavr)**, a VR conversion of Ghost of
-  Tsushima you fight in with your own hands.
+- **[Genkō: Fallen Tsushima](https://github.com/endynamoo/tsushimavr)**, formerly
+  TsushimaVR, a VR conversion of Ghost of Tsushima you fight in with your own hands.
 
 Live at **<https://endynamoo.github.io/poiesis/>**.
 
@@ -17,26 +17,34 @@ and Opsis is the spectacle; Poiesis is the making behind both.
 
 ## What is on the page
 
+Every section hangs from one grid, and every recording is set the same way: a slate that
+says what kind of take it is, the footage, and its caption and transcript beside it on a
+wide window or under it on a narrow one.
+
 1. **Hero.** "I build the software I wish existed — with Claude as the crew." A WebGL quasar
-   turns over drifting dust behind the headline. Below it: a version tag for each project
-   and a link to the work and to how it is built.
-2. **Stack strip.** The tools the projects are built with, from Claude Code and Claude Opus
-   5.5 to Kokoro-82M, FLUX.2 klein, Wan 2.2, OpenXR and D3D12.
+   turns over drifting dust beside the headline, or in the empty band above or below it on
+   a tall window or a phone. Below it, a contents line for the three projects: what each
+   one does and its version, each a link to its section.
+2. **The crew and the tools.** What the projects are built with, grouped by job: Claude
+   Code and Claude Opus 5.5, the agent stack, the models that run on the machine, the
+   shipping tools, and OpenXR and D3D12 for the headset.
 3. **01 Rhapsode.** A reader window drawn in CSS plays a passage from *Meditations* in
-   Rhapsode's own Kokoro voice, lighting each word from the real phoneme timings. Three
-   unedited takes follow: the app reading, searching and building a chapter film (1:05); a
+   Rhapsode's own Kokoro voice, lighting each word from the real phoneme timings; it stays
+   beside the copy as the copy scrolls. Then the app itself in one unedited take, reading,
+   searching and building a chapter film (1:05); the Librarian answering on Claude Opus 5.5
+   with citations, approvals and a Reviewer, as screenshots of one real run (0:41); and a
    Spanish voice reading an English book translated on the device (0:25), with the same
-   sentence in four languages; and the Librarian answering on Claude Opus 5.5 with
-   citations, approvals and a Reviewer (0:41).
+   sentence in four languages.
 4. **02 Opsis.** Eight real stills from chapter one, dissolved by scroll against a beat
    timeline. Marked unreleased, with the time to its public beta. Then 35 seconds of alpha
    footage cut at the narration's pauses, and "One scene, four looks": one beat rendered in
    four art styles where only the style string changes.
-5. **03 TsushimaVR.** What the mod does, its status and date, what you need to play it, and
-   the mod's own seven-second trailer cut, with a link to the full trailer.
-6. **04 The making.** Four points about how the work is made, each with a measured number:
-   Claude writes and the tests decide (14 merged pull requests in two days, 568 to 870
-   tests), agents that wait for a person's approval, a second agent reviewing the first,
+5. **03 Genkō: Fallen Tsushima.** Formerly TsushimaVR. What the mod does, its status as a
+   rolling beta with the version and its date, what you need to play it, and the mod's own
+   seven-second trailer cut from the alpha, with a link to the full trailer.
+6. **04 The making.** Four points about how the work is made, each led by its measured
+   figure: Claude writes and the tests decide (14 merged pull requests in two days, 568 to
+   870 tests), agents that wait for a person's Approve, a second agent reviewing the first,
    and 15% against 100% on the same 13 questions.
 7. **Close.** "Have a piece of software you keep wishing existed?" with links to the GitHub
    account and to open an issue here.
@@ -127,14 +135,11 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
-- **The Librarian clip says what it is.** It was labelled an unedited take, which on this page means one continuous recording. It is screenshots of one real run, each held long enough to read, so it is now labelled "One real run" and the caption says how it was made.
-- **The README is rewritten to match the page.** It walks the page section by section, says how the site is built and how its media is rendered, and no longer links to the Opsis repository, which stays private until its beta.
-- **The page is about building the software I wish existed, with Claude.** The title, the hero, the stack strip, "The making" and the closing call no longer pitch "local-first AI": they say how the work is made, with Claude and Claude Code, and back it with measured numbers from Rhapsode's Librarian (14 merged pull requests in two days, 568 to 870 tests, three independent agent reviews, 15% vs 100% on the same 13 questions). Product facts that are still true, such as Rhapsode reading and translating on the device, stay. The social preview image is re-rendered with the new line.
+- **The page is redesigned on one grid.** Every section and every recording now hangs from the same left edge, and every take is set the same way: its slate, the footage, and the caption and transcript beside it on a wide window. The type scale is larger and steadier, Rhapsode's reader stays beside its copy as it scrolls, and Rhapsode's takes follow in chapters, with the Librarian on Claude second rather than last.
+- **The hero ends in a contents line** for the three projects, with what each one does and its version, so a phone, which has no section links in its header, can still jump to each. On a tall window or a phone the quasar sits in the empty band instead of behind the text.
+- **The tool strip is a list, not a marquee.** The same tools, grouped by what they do for the work, and still under reduced motion instead of wrapping into rows of stray dots.
+- **"The making" leads with its numbers.** Each of the four receipts opens with its measured figure — 568 → 870 tests, Approve before any write, 3 independent reviews, 15% → 100% — set large, instead of burying it in small grey text.
 
-**Added**
-
-- **The Librarian, on Claude.** Rhapsode's section gains a paragraph, a spec row and an unedited 41-second take recorded headless with Claude Opus 5.5: a cited answer, a note saved after Approve, and a translation shown with its cost, then checked by the Reviewer.
-
-*...and 39 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 47 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->
