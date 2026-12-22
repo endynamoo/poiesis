@@ -22,8 +22,8 @@ CTA points at the account and says the source opens with the beta.
 returns early. Restore the link, the test's assertion and the `Unreleased · ETA ~2 weeks` banner
 together when Opsis ships.
 
-**The constraints are the point.** A portfolio about lean, local-first software must not ship
-a 200 KB framework or call a CDN to show four paragraphs. Before adding anything, ask whether
+**The constraints are the point.** The page is about building the software you wish existed,
+carefully: it must not ship a 200 KB framework or call a CDN to show four paragraphs. Before adding anything, ask whether
 the page is better without it.
 
 ## Verify before you claim
