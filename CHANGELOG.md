@@ -8,6 +8,20 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **The page is about building the software I wish existed, with Claude.** The title, the
+  hero, the stack strip, "The making" and the closing call no longer pitch "local-first AI":
+  they say how the work is made, with Claude and Claude Code, and back it with measured
+  numbers from Rhapsode's Librarian (14 merged pull requests in two days, 568 to 870 tests,
+  three independent agent reviews, 15% vs 100% on the same 13 questions). Product facts that
+  are still true, such as Rhapsode reading and translating on the device, stay. The social
+  preview image is re-rendered with the new line.
+
+### Added
+
+- **The Librarian, on Claude.** Rhapsode's section gains a paragraph, a spec row and an
+  unedited 41-second take recorded headless with Claude Opus 5.5: a cited answer, a note saved
+  after Approve, and a translation shown with its cost, then checked by the Reviewer.
+
 - **TsushimaVR is described as it is today.** The section was written from a checkout weeks
   behind the mod's repository, so it called a downloadable rolling alpha "pre-alpha source,
   not a release" and said combat did not work. It now says what the README says on

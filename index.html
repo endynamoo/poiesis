@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>endynamoo — Poiesis · local-first AI, built end to end</title>
-<meta name="description" content="Rhapsode reads books aloud and paints them. Opsis turns a book into a film. Two local-first AI products, built end to end — no cloud, no accounts, no per-word billing.">
+<title>endynamoo — Poiesis · dream software, built with Claude</title>
+<meta name="description" content="Rhapsode reads books aloud and paints them. Opsis turns a book into a film. TsushimaVR puts the katana in your hands. Software I wished existed, built end to end with Claude and Claude Code.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07070d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="endynamoo — Poiesis">
-<meta property="og:description" content="I develop software that reads books — and software that films them.">
+<meta property="og:description" content="I build the software I wish existed — with Claude as the crew.">
 <meta property="og:image" content="https://endynamoo.github.io/poiesis/assets/img/og.png">
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=19">
+<link rel="stylesheet" href="assets/css/site.css?v=20">
 </head>
 <body>
 <a class="skip" href="#rhapsode">Skip to the work</a>
@@ -46,13 +46,13 @@
     <div class="hero__inner">
       <p class="eyebrow reveal">Poiesis <span class="dot">·</span> the making</p>
       <h1 id="hero-title" class="display">
-        <span class="line">I&nbsp;develop software that <em>reads</em> books</span>
-        <span class="line">— and software that <em class="cold">films</em> them.</span>
+        <span class="line">I&nbsp;build the software <em>I&nbsp;wish</em> existed</span>
+        <span class="line">— with <em class="cold">Claude</em> as the crew.</span>
       </h1>
       <p class="lede reveal">
-        Two local&#8209;first AI products, built end to end: the model choice, the
-        pipeline, the interface, the installer, the tests. No cloud, no accounts,
-        no per&#8209;word billing.
+        A reader that speaks and paints books, a studio that turns them into film, a VR
+        conversion you fight in with your own hands. Built end to end with Claude and
+        Claude&nbsp;Code: the design, the agents, the interface, the installer, the tests.
       </p>
       <p class="hero__by reveal">
         <span class="hero__by-lead">To empower.</span>
@@ -74,13 +74,17 @@
     <div class="hero__foot">
       <span>Scroll</span>
       <span class="hero__foot-line" aria-hidden="true"></span>
-      <span>two products, one box</span>
+      <span>three projects, one crew</span>
     </div>
   </section>
 
   <!-- 2 · the ingredients ------------------------------------------------- -->
   <section class="strip" aria-label="Stack">
     <div class="strip__track">
+      <span>Claude&nbsp;Code</span><i>·</i>
+      <span>Claude Opus&nbsp;5.5</span><i>·</i>
+      <span>LangGraph</span><i>·</i>
+      <span>MCP</span><i>·</i>
       <span>Kokoro&#8209;82M</span><i>·</i>
       <span>FLUX.2 klein</span><i>·</i>
       <span>Wan2.2</span><i>·</i>
@@ -92,6 +96,10 @@
       <span>GitHub Actions</span><i>·</i>
       <span>OpenXR</span><i>·</i>
       <span>D3D12</span><i>·</i>
+      <span class="strip__dup" aria-hidden="true">Claude&nbsp;Code</span><i aria-hidden="true">·</i>
+      <span class="strip__dup" aria-hidden="true">Claude Opus&nbsp;5.5</span><i aria-hidden="true">·</i>
+      <span class="strip__dup" aria-hidden="true">LangGraph</span><i aria-hidden="true">·</i>
+      <span class="strip__dup" aria-hidden="true">MCP</span><i aria-hidden="true">·</i>
       <span class="strip__dup" aria-hidden="true">Kokoro&#8209;82M</span><i aria-hidden="true">·</i>
       <span class="strip__dup" aria-hidden="true">FLUX.2 klein</span><i aria-hidden="true">·</i>
       <span class="strip__dup" aria-hidden="true">Wan2.2</span><i aria-hidden="true">·</i>
@@ -127,11 +135,18 @@
           passage across the whole library by words or by meaning, and opening a book pre-reads
           the first sentences so the first press of play is instant.
         </p>
+        <p class="body reveal">
+          Ask the <em>Librarian</em> about your books and Claude answers from their text, every
+          claim cited to the sentence it came from. It saves notes and flashcards only after you
+          approve them, hands translations to a Translator and a Reviewer, and serves the library
+          to Claude Desktop and Claude&nbsp;Code over MCP. Local or cloud is the reader's choice.
+        </p>
 
         <dl class="specs reveal">
           <div><dt>Voice</dt><dd>Kokoro&#8209;82M · 54 voices · 9 languages</dd></div>
           <div><dt>Reads</dt><dd>EPUB · PDF · DOCX · RTF · MD · OCR · URL</dd></div>
           <div><dt>Search</dt><dd>Words or meaning, across the library</dd></div>
+          <div><dt>Librarian</dt><dd>LangGraph agent · cited answers · approvals · MCP</dd></div>
           <div><dt>Runs on</dt><dd>Windows · macOS · Linux · 0.75–3×</dd></div>
         </dl>
 
@@ -291,6 +306,37 @@
         on every local model we measured it looped, so Hindi is routed to a server you run rather
         than read aloud as gibberish.
       </p>
+    </figure>
+
+    <!-- the Librarian, recorded headless by Rhapsode's scripts/record_librarian_demo.py
+         with Claude on a library of one public-domain book -->
+    <figure class="demo demo--librarian reveal" aria-labelledby="librarian-title">
+      <div class="demo__slate">
+        <p class="demo__rec"><i aria-hidden="true"></i> Unedited take</p>
+        <p class="demo__meta" id="librarian-title">Rhapsode · the Librarian, on Claude · 0:41</p>
+      </div>
+
+      <div class="demo__frame">
+        <video class="demo__video" id="librarian-demo" controls preload="none" playsinline
+               width="720" height="720"
+               poster="assets/img/librarian-demo-poster.webp"
+               aria-describedby="librarian-desc">
+          <source src="assets/video/librarian-demo.mp4" type="video/mp4">
+          <p>Your browser cannot play this file. <a href="assets/video/librarian-demo.mp4">Download the take</a> (443&nbsp;KB).</p>
+        </video>
+        <span class="demo__scrim" aria-hidden="true"></span>
+        <button class="demo__play" type="button" id="librarian-demo-play">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+          <span>Watch it answer</span>
+        </button>
+      </div>
+
+      <figcaption class="demo__caption" id="librarian-desc">
+        Three real questions to Claude Opus&nbsp;5.5 about <i>The Time Machine</i>. A cited
+        answer; a note the Librarian proposes and saves only after Approve; a translation that
+        shows its cost before it runs, then comes back checked by the Reviewer. Recording this
+        take found a real bug, fixed before the take you see.
+      </figcaption>
     </figure>
   </section>
 
@@ -560,40 +606,42 @@
         <p class="index reveal"><span>04</span> The making</p>
         <h2 id="making-title" class="display h2 reveal">Four things I'd want to see<br>if someone showed me an AI product.</h2>
         <p class="body making__by reveal">
-          Started at <a href="https://github.com/endynamoo" target="_blank" rel="noopener">endynamoo</a>
-          and built in the open by everyone who shows up — issues, pull requests, reviews.
-          Both products are MIT and free forever: Rhapsode's source is public today, and
-          Opsis's opens with its beta.
+          Every project here is built with Claude and Claude&nbsp;Code, in the open at
+          <a href="https://github.com/endynamoo" target="_blank" rel="noopener">endynamoo</a>:
+          I decide what to build and what ships, Claude does most of the typing, and the tests
+          have the last word. Everything is MIT and free forever: Rhapsode's source is public
+          today, and Opsis's opens with its beta.
         </p>
       </div>
 
       <ol class="receipts">
         <li class="receipt reveal">
           <span class="receipt__n">01</span>
-          <h3>Local by construction</h3>
-          <p>Weights, audio cache, library and project folders are files on your disk.
-             Nothing is uploaded, nothing is metered, and the app still works with the
-             network cable out.</p>
+          <h3>Claude writes, the tests decide</h3>
+          <p>Rhapsode's Librarian went from a design doc to fourteen merged pull requests in two
+             days. The suite grew from 568 to 870 tests, and nothing merged without green CI on
+             Windows and Linux.</p>
         </li>
         <li class="receipt reveal">
           <span class="receipt__n">02</span>
-          <h3>One door to the GPU</h3>
-          <p>Measured, not guessed: a 10.9&nbsp;GB peak at 832×480 on this card, which is why the
-             graph runs four steps rather than six, an fp8 text encoder and a quant ladder that
-             trades quality for headroom. The painter refuses to start when the card is full.</p>
+          <h3>Agents with brakes</h3>
+          <p>A write the Librarian proposes waits for a person's click. Every citation is checked
+             against the passages it actually read, and a book that hides instructions is quoted,
+             never obeyed.</p>
         </li>
         <li class="receipt reveal">
           <span class="receipt__n">03</span>
-          <h3>Verified, not vibed</h3>
-          <p>Both suites run on <code>windows-latest</code>. A changelog that fails CI when it
-             goes stale. A licence audit that opens every weight file and refuses anything
-             without a permissive licence.</p>
+          <h3>A second agent reviews the first</h3>
+          <p>Three independent reviews by separate Claude agents, handed the code and the
+             guarantees to break. Every finding was reproduced by a failing test before it
+             was fixed.</p>
         </li>
         <li class="receipt reveal">
           <span class="receipt__n">04</span>
-          <h3>Built with agents, answered by tests</h3>
-          <p>Coding agents do most of the typing. What survives is what the suite, the CI run
-             and a silent install test agree on. The agent proposes; the test disposes.</p>
+          <h3>Measured, not vibed</h3>
+          <p>On the same 13 questions a 7B local model answered 15% correctly and Claude
+             Opus&nbsp;5.5 answered 100%, both with zero invented citations. That gap is why
+             I build with Claude.</p>
         </li>
       </ol>
     </div>
@@ -603,12 +651,13 @@
   <section class="close" aria-labelledby="close-title">
     <div class="wrap close__inner">
       <h2 id="close-title" class="display close__title reveal">
-        Working on something that<br><em>shouldn't leave the machine?</em>
+        Have a piece of software<br><em>you keep wishing existed?</em>
       </h2>
       <p class="body reveal">
-        Local&#8209;first by construction: the model choice, the pipeline, the desktop app, the
-        installer that ships it. Rhapsode's code is on GitHub now and Opsis's follows at beta —
-        take the code, open an issue, or bring a problem that looks like this.
+        That is the work: an idea taken all the way to an installer, with Claude and
+        Claude&nbsp;Code doing most of the typing and the tests deciding what ships. Rhapsode's
+        code is on GitHub now and Opsis's follows at beta — take the code, open an issue, or
+        bring the idea.
       </p>
       <div class="close__actions reveal">
         <a class="btn btn--accent" href="https://github.com/endynamoo" target="_blank" rel="noopener">github.com/endynamoo <span aria-hidden="true">↗</span></a>

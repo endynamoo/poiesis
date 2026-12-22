@@ -2,7 +2,8 @@
 
 **Poiesis** — the making. The third of Aristotle's words, after [Rhapsode](https://github.com/endynamoo/rhapsode)
 (the reciter) and [Opsis](https://github.com/endynamoo/opsis) (the spectacle): one site
-presenting both as working local-first AI products, built end to end.
+for the software I wished existed, built end to end with Claude and Claude Code. Rhapsode,
+Opsis and the VR mod TsushimaVR, each with an unedited take of it working.
 
 One page, five movements: a quasar turning over drifting dust, a reader where the spoken word
 lifts off the page, a film stage scrubbed by scroll, four receipts about how the work is made,
@@ -91,12 +92,12 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
-- **TsushimaVR is described as it is today.** The section was written from a checkout weeks behind the mod's repository, so it called a downloadable rolling alpha "pre-alpha source, not a release" and said combat did not work. It now says what the README says on 2026-12-08: v0.1.445 with a launcher, combat and weapon physics confirmed in the headset, the pre-beta on 2026-12-11 and the beta on 2026-12-18, over 150 self-tests in every build, and that it is still not a finished release. The version carries its date, because it moves daily. The footage is now the mod's own seven-second trailer cut (0.9 MB, 27 KB poster), with a link to the full trailer with sound; the old clip is removed.
+- **The page is about building the software I wish existed, with Claude.** The title, the hero, the stack strip, "The making" and the closing call no longer pitch "local-first AI": they say how the work is made, with Claude and Claude Code, and back it with measured numbers from Rhapsode's Librarian (14 merged pull requests in two days, 568 to 870 tests, three independent agent reviews, 15% vs 100% on the same 13 questions). Product facts that are still true, such as Rhapsode reading and translating on the device, stay. The social preview image is re-rendered with the new line.
 
 **Added**
 
-- **TsushimaVR, the third project.** A section for the VR conversion mod for *Ghost of Tsushima: Director's Cut* on PC, with a nav link, a line in the hero and OpenXR and D3D12 in the stack strip. It says plainly that the mod is pre-alpha source for contributors, not a release: what works on the development setup (head tracking, stereo 3D, Jin's own arms), what does not (combat, menus, packaging), and the one setup it was checked on, 2026-11-29. The footage is the author's own six-second recording from the mod's repository, re-encoded to a 305 KB mp4 with a 16 KB poster; it plays only when asked, like the other takes. The page states that the mod is unofficial and not affiliated with the game's makers, and uses none of their logos or art.
+- **The Librarian, on Claude.** Rhapsode's section gains a paragraph, a spec row and an unedited 41-second take recorded headless with Claude Opus 5.5: a cited answer, a note saved after Approve, and a translation shown with its cost, then checked by the Reviewer.
 
-*...and 37 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 39 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->

@@ -460,6 +460,10 @@ code { font-family: var(--mono); font-size: .88em; color: var(--paper-70); }
 .demo--tsushimavr .demo__caption b { color: var(--paper); font-weight: 600; }
 .demo--tsushimavr .demo__frame { border-radius: 12px; }
 
+/* the Librarian: a square take of the panel, narrower than the window takes */
+.demo--librarian { width: min(100% - var(--gutter) * 2, 40rem); }
+.demo--librarian .demo__frame { border-radius: 12px; }
+
 /* the look is a field: one scene, four styles ---------------------------- */
 .styles {
   width: min(var(--wrap), 100% - var(--gutter) * 2);
