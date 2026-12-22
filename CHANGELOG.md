@@ -8,6 +8,8 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **Rhapsode's version reads v0.4.0-beta,** the release that ships the Librarian in the
+  Windows installer and the macOS DMGs.
 - **The page is redesigned on one grid.** Every section and every recording now hangs from
   the same left edge, and every take is set the same way: its slate, the footage, and the
   caption and transcript beside it on a wide window. The type scale is larger and steadier,
