@@ -60,6 +60,16 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Added
 
+- **Rubicon Eyes, the fourth project.** A section for the VR mod for *Armored Core VI: Fires
+  of Rubicon*, after Genkō, with a link in the header and a fourth entry in the hero's
+  contents line. It says what the mod's README says on 2026-12-22: a developer preview, the
+  alpha planned for December 25, nothing to download yet, what already works in the headset,
+  offline only without Easy Anti-Cheat, built on Genkō's plumbing, and not affiliated with the
+  game's makers. Its pace is the point, so it gives the count: 42 merged pull requests and 114
+  commits in its first two days. The footage is the mod's own eight-second day-one clip of the
+  arm gun and the shoulder cannons firing, seen from the AC's head (1.0 MB, 21 KB poster),
+  labelled developer-preview footage, silent and never autoplayed.
+
 - **The Librarian, on Claude.** Rhapsode's section gains a paragraph, a spec row and an
   unedited 41-second take recorded headless with Claude Opus 5.5: a cited answer, a note saved
   after Approve, and a translation shown with its cost, then checked by the Reviewer.

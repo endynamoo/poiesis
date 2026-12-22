@@ -303,14 +303,14 @@ code { font-family: var(--mono); font-size: .88em; color: var(--paper-70); }
 }
 .hero__by a:hover, .making__by a:hover { color: var(--accent); border-color: var(--paper); }
 
-/* the contents line: three projects, where each one is, how far along */
+/* the contents line: four projects, where each one is, how far along */
 .hero__index {
   position: relative; z-index: 2;
   width: min(var(--wrap), 100%); margin-inline: auto;
 }
 .hero__index ol {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--paper-22);
 }
 .hero__index li + li { border-left: 1px solid var(--paper-10); }
@@ -565,20 +565,20 @@ figure { margin: 0; }
    column the notes sit in is the same on every take; only the footage
    column changes with the recording's shape. */
 @media (min-width: 1000px) {
-  .demo:not(.demo--tsushimavr) {
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) {
     display: grid;
     grid-template-columns: var(--plate, minmax(0, 1fr) minmax(16rem, 20rem));
     grid-template-areas: "slate slate" "frame caption" "frame transcript" "frame .";
     grid-template-rows: auto auto auto 1fr;
     column-gap: clamp(2rem, 3.6vw, 3.5rem);
   }
-  .demo:not(.demo--tsushimavr) > .demo__slate { grid-area: slate; }
-  .demo:not(.demo--tsushimavr) > .demo__frame { grid-area: frame; align-self: start; }
-  .demo:not(.demo--tsushimavr) > .demo__caption { grid-area: caption; margin-top: 1.25rem; }
-  .demo:not(.demo--tsushimavr) > .demo__transcript { grid-area: transcript; }
-  .demo:not(.demo--tsushimavr) > .translation__source,
-  .demo:not(.demo--tsushimavr) > .translation__list,
-  .demo:not(.demo--tsushimavr) > .translation__note { grid-column: 1 / -1; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__slate { grid-area: slate; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__frame { grid-area: frame; align-self: start; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__caption { grid-area: caption; margin-top: 1.25rem; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__transcript { grid-area: transcript; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .translation__source,
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .translation__list,
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .translation__note { grid-column: 1 / -1; }
   /* a square take is narrower, so its notes get the room it leaves */
   .demo--librarian { --plate: minmax(0, 34rem) minmax(16rem, 1fr); }
   .demo--librarian .demo__caption { max-width: 46ch; }
@@ -779,7 +779,28 @@ figure { margin: 0; }
 }
 .demo--tsushimavr { max-width: 44rem; }
 
-/* 6 · making ------------------------------------------------------------- */
+/* 6 · Rubicon Eyes ------------------------------------------------------- */
+/* Warm rather than cold behind it, so the fourth project reads as its own
+   room. The footage is the mod's own 540 px clip, so like Genkō's it is never
+   shown past 1.25× its size. */
+.project--rubicon {
+  background:
+    radial-gradient(60% 50% at 20% 22%, rgba(255, 140, 90, .06), transparent 66%),
+    var(--ink);
+  border-top: 1px solid var(--paper-10);
+}
+.demo--rubicon { max-width: 42rem; }
+.project__label {
+  margin: 2.4rem 0 0; font-family: var(--sans); font-weight: 500;
+  font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--paper-45);
+}
+.project__label + .facts { margin-top: .8rem; }
+/* sentences rather than labels, so one column and the dash on the first line */
+.facts--rows { grid-template-columns: 1fr; }
+.facts--rows li { align-items: baseline; line-height: 1.55; font-size: .9rem; }
+.facts--rows li::before { transform: translateY(-.3em); }
+
+/* 7 · making ------------------------------------------------------------- */
 .making {
   padding: var(--space-section) 0;
   background:
@@ -909,10 +930,12 @@ figure { margin: 0; }
   .styles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* four in a row is too tight between a phone and a wide window, so two by two */
 @media (max-width: 1100px) and (min-width: 761px) {
-  .hero__index a { grid-template-columns: auto 1fr; }
-  .hero__ver { grid-area: 3 / 2; margin-top: .35rem; }
-  .hero__what { grid-area: 2 / 2; }
+  .hero__index ol { grid-template-columns: repeat(2, 1fr); }
+  .hero__index li:nth-child(3) { border-left: 0; }
+  .hero__index li:nth-child(n+3) { border-top: 1px solid var(--paper-10); }
+  .hero__index li:nth-child(3) a { padding-left: 0; }
 }
 
 @media (max-width: 960px) {

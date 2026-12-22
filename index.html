@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>endynamoo — Poiesis · dream software, built with Claude</title>
-<meta name="description" content="Rhapsode reads books aloud and paints them. Opsis turns a book into a film. Genkō: Fallen Tsushima, formerly TsushimaVR, puts the katana in your hands. Software I wished existed, built end to end with Claude and Claude Code.">
+<meta name="description" content="Rhapsode reads books aloud and paints them. Opsis turns a book into a film. Genkō: Fallen Tsushima, formerly TsushimaVR, puts the katana in your hands. Rubicon Eyes puts you behind your AC's eyes. Software I wished existed, built end to end with Claude and Claude Code.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07070d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=21">
+<link rel="stylesheet" href="assets/css/site.css?v=22">
 </head>
 <body>
 <a class="skip" href="#rhapsode">Skip to the work</a>
@@ -30,6 +30,7 @@
     <a href="#rhapsode">Rhapsode</a>
     <a href="#opsis">Opsis</a>
     <a href="#tsushimavr">Genkō</a>
+    <a href="#rubicon">Rubicon</a>
     <a href="#making">Making</a>
   </nav>
   <a class="nav__cta" href="https://github.com/endynamoo" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
@@ -50,8 +51,8 @@
         <span class="line">— with <em class="cold">Claude</em> as the crew.</span>
       </h1>
       <p class="lede reveal">
-        A reader that speaks and paints books, a studio that turns them into film, a VR
-        conversion you fight in with your own hands. Built end to end with Claude and
+        A reader that speaks and paints books, a studio that turns them into film, two VR
+        mods you fight in with your own hands. Built end to end with Claude and
         Claude&nbsp;Code: the design, the agents, the interface, the installer, the tests.
       </p>
       <div class="hero__actions reveal">
@@ -65,7 +66,7 @@
       </p>
     </div>
 
-    <!-- the three projects, as a contents line: where each one is and how far along -->
+    <!-- the four projects, as a contents line: where each one is and how far along -->
     <nav class="hero__index" aria-label="The work">
       <ol>
         <li><a href="#rhapsode">
@@ -85,6 +86,12 @@
           <span class="hero__name">Genkō</span>
           <span class="hero__what">puts the katana in your hands</span>
           <span class="hero__ver">v0.4.0&#8209;beta</span>
+        </a></li>
+        <li><a href="#rubicon">
+          <span class="hero__n">04</span>
+          <span class="hero__name">Rubicon Eyes</span>
+          <span class="hero__what">makes your AC's arms your own</span>
+          <span class="hero__ver">dev&nbsp;preview</span>
         </a></li>
       </ol>
     </nav>
@@ -610,11 +617,103 @@
     </div>
   </section>
 
-  <!-- 6 · the making ------------------------------------------------------ -->
+  <!-- 6 · Rubicon Eyes ---------------------------------------------------- -->
+  <!-- the footage is the mod's own day-one clip (assets/weapon-firing.gif in the
+       rubiconvr repository), re-encoded to mp4. Every claim below is from that
+       repository's README as of 2026-12-22, and the counts from its GitHub history
+       on that day. A developer preview with nothing to download, so it says so,
+       with the date the alpha is planned for, because both move. -->
+  <section class="project project--rubicon" id="rubicon" aria-labelledby="rubicon-title">
+    <div class="wrap project__grid">
+
+      <div class="project__copy">
+        <p class="index reveal"><span>04</span> Rubicon Eyes</p>
+        <h2 id="rubicon-title" class="display h2 reveal">
+          See the planet<br>through your AC's own eyes.
+        </h2>
+        <p class="body body--lead reveal">
+          A VR mod for <i>Armored Core VI: Fires of Rubicon</i> on PC. It is not a
+          one&#8209;to&#8209;one conversion: features are tweaked or reinvented for VR, and you
+          perform the motion instead of pressing a button that plays an animation. You swing the
+          sword, take the magazine and seat it, and point the gun yourself.
+        </p>
+        <p class="body reveal">
+          It began on December&nbsp;21, and by its second day it was a developer preview, tested
+          in the headset every day on a Quest&nbsp;3 over Virtual Desktop at 120&nbsp;Hz. The alpha,
+          the first version you can download, is planned for Friday, December&nbsp;25. There is
+          nothing to download yet. It is built on what Genkō learned: its OpenXR and
+          DirectX&nbsp;12 plumbing, launcher, CI and self&#8209;tests carry over.
+        </p>
+
+        <h3 class="project__label reveal">Working in the headset today</h3>
+        <ul class="facts facts--rows reveal">
+          <li>True native stereo: both eyes are drawn from the same moment of the game.</li>
+          <li>The camera sits at your AC's real head, with head tracking.</li>
+          <li>Your arms are the AC's arms: the right gun shoots where you point it, and the
+              shoulder weapons hit where you look.</li>
+          <li>You swing the AC's sword yourself.</li>
+          <li>Your head steers the assault boost: look up to climb, look down to dive.</li>
+          <li>You reload by hand, with a magazine from your hip.</li>
+          <li>You walk where you face.</li>
+        </ul>
+
+        <dl class="specs reveal">
+          <div><dt>Status</dt><dd>Developer preview · alpha planned for 2026&#8209;12&#8209;25 · first commit 2026&#8209;12&#8209;21</dd></div>
+          <div><dt>You need</dt><dd>The game on PC · an OpenXR headset with motion controllers · offline play, without Easy Anti&#8209;Cheat</dd></div>
+          <div><dt>Built on</dt><dd>C++ · Direct3D&nbsp;12 · OpenXR · Genkō's plumbing</dd></div>
+          <div><dt>Pace</dt><dd>42 merged pull requests and 114 commits in its first two days</dd></div>
+        </dl>
+
+        <a class="arrow-link reveal" href="https://github.com/endynamoo/rubiconvr" target="_blank" rel="noopener">
+          Rubicon Eyes on GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <p class="project__note reveal">Offline only: it runs only when the game is started without
+           Easy Anti&#8209;Cheat. It never patches, disables or works around the anti&#8209;cheat,
+           and it refuses to load when the anti&#8209;cheat is running. MIT licensed, a fan
+           project, not affiliated with or endorsed by the game's developer or publisher. You
+           need your own copy of the game.</p>
+      </div>
+
+      <div class="project__aside">
+        <figure class="demo demo--rubicon reveal" aria-labelledby="rubicon-demo-title">
+          <div class="demo__slate">
+            <p class="demo__rec"><i aria-hidden="true"></i> Developer&#8209;preview footage</p>
+            <p class="demo__meta" id="rubicon-demo-title">Rubicon Eyes · firing from the AC's head · 0:08</p>
+          </div>
+
+          <div class="demo__frame">
+            <video class="demo__video" id="rubicon-demo" controls muted preload="none" playsinline
+                   width="540" height="304"
+                   poster="assets/img/rubicon-firing-poster.webp"
+                   aria-describedby="rubicon-demo-desc">
+              <source src="assets/video/rubicon-firing.mp4" type="video/mp4">
+              <p>Your browser cannot play this file. <a href="assets/video/rubicon-firing.mp4">Download the footage</a> (1.0&nbsp;MB).</p>
+            </video>
+            <span class="demo__scrim" aria-hidden="true"></span>
+            <button class="demo__play" type="button" id="rubicon-demo-play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+              <span>Watch the footage</span>
+            </button>
+          </div>
+
+          <figcaption class="demo__caption" id="rubicon-demo-desc">
+            <b>Developer&#8209;preview footage.</b> Firing from the AC's head on day one: the arm
+            gun, then both shoulder cannons folding forward past your head and firing. In AC test,
+            one eye's view; the flat game window, recorded on the PC. No sound here. More clips are
+            in the <a href="https://github.com/endynamoo/rubiconvr#seen-in-the-headset" target="_blank" rel="noopener">mod's
+            README</a>.
+          </figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7 · the making ------------------------------------------------------ -->
   <section class="making" id="making" aria-labelledby="making-title">
     <div class="wrap">
       <div class="making__head">
-        <p class="index reveal"><span>04</span> The making</p>
+        <p class="index reveal"><span>05</span> The making</p>
         <h2 id="making-title" class="display h2 reveal">Four things I'd want to see<br>if someone showed me an AI product.</h2>
         <p class="body making__by reveal">
           Every project here is built with Claude and Claude&nbsp;Code, in the open at
@@ -660,7 +759,7 @@
     </div>
   </section>
 
-  <!-- 7 · close ----------------------------------------------------------- -->
+  <!-- 8 · close ----------------------------------------------------------- -->
   <section class="close" aria-labelledby="close-title">
     <div class="wrap close__inner">
       <h2 id="close-title" class="display close__title reveal">
