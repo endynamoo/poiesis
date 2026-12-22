@@ -8,6 +8,9 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **The Librarian clip says what it is.** It was labelled an unedited take, which on this page
+  means one continuous recording. It is screenshots of one real run, each held long enough to
+  read, so it is now labelled "One real run" and the caption says how it was made.
 - **The README is rewritten to match the page.** It walks the page section by section, says
   how the site is built and how its media is rendered, and no longer links to the Opsis
   repository, which stays private until its beta.
