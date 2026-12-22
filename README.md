@@ -1,7 +1,7 @@
 ﻿# Poiesis
 
 Poiesis is the portfolio site for the software I wish existed, built with Claude as the
-crew. It is one static page that presents three projects, each with footage of it working:
+crew. It is one static page that presents four projects, each with footage of it working:
 
 - **[Rhapsode](https://github.com/endynamoo/rhapsode)**, a reader that speaks books aloud,
   paints them and answers questions about them.
@@ -9,6 +9,9 @@ crew. It is one static page that presents three projects, each with footage of i
   until the public beta.
 - **[Genkō: Fallen Tsushima](https://github.com/endynamoo/tsushimavr)**, formerly
   TsushimaVR, a VR conversion of Ghost of Tsushima you fight in with your own hands.
+- **[Rubicon Eyes](https://github.com/endynamoo/rubiconvr)**, a VR mod for Armored Core VI:
+  Fires of Rubicon where your AC's arms are your arms. A developer preview; the alpha is
+  planned for December 25, 2026.
 
 Live at **<https://endynamoo.github.io/poiesis/>**.
 
@@ -23,8 +26,8 @@ wide window or under it on a narrow one.
 
 1. **Hero.** "I build the software I wish existed — with Claude as the crew." A WebGL quasar
    turns over drifting dust beside the headline, or in the empty band above or below it on
-   a tall window or a phone. Below it, a contents line for the three projects: what each
-   one does and its version, each a link to its section.
+   a tall window or a phone. Below it, a contents line for the four projects: what each
+   one does and its version or status, each a link to its section.
 2. **The crew and the tools.** What the projects are built with, grouped by job: Claude
    Code and Claude Opus 5.5, the agent stack, the models that run on the machine, the
    shipping tools, and OpenXR and D3D12 for the headset.
@@ -42,11 +45,16 @@ wide window or under it on a narrow one.
 5. **03 Genkō: Fallen Tsushima.** Formerly TsushimaVR. What the mod does, its status as a
    rolling beta with the version and its date, what you need to play it, and the mod's own
    seven-second trailer cut from the alpha, with a link to the full trailer.
-6. **04 The making.** Four points about how the work is made, each led by its measured
+6. **04 Rubicon Eyes.** A VR mod for Armored Core VI: what already works in the headset,
+   its status as a developer preview with the date its alpha is planned for, what you need,
+   that it runs offline only without Easy Anti-Cheat, its pace (42 merged pull requests and
+   114 commits in its first two days), and the mod's own eight-second day-one clip of the
+   guns firing, seen from the AC's head.
+7. **05 The making.** Four points about how the work is made, each led by its measured
    figure: Claude writes and the tests decide (14 merged pull requests in two days, 568 to
    870 tests), agents that wait for a person's Approve, a second agent reviewing the first,
    and 15% against 100% on the same 13 questions.
-7. **Close.** "Have a piece of software you keep wishing existed?" with links to the GitHub
+8. **Close.** "Have a piece of software you keep wishing existed?" with links to the GitHub
    account and to open an issue here.
 
 ## How the site is built
@@ -68,7 +76,7 @@ index.html                  the page
 assets/css/site.css         styles
 assets/js/site.js           shader, reader voice, Opsis scrub, reveals, demo takes
 assets/audio/               the reader clip and its word timings
-assets/video/               the demo takes, the Opsis footage, the style loops, the trailer cut
+assets/video/               the demo takes, the Opsis footage, the style loops, the VR clips
 assets/img/                 Opsis stills, posters, the social card
 assets/fonts/               Instrument Serif and its licence
 tools/                      scripts that render the page's media
@@ -141,6 +149,6 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 - **The tool strip is a list, not a marquee.** The same tools, grouped by what they do for the work, and still under reduced motion instead of wrapping into rows of stray dots.
 - **"The making" leads with its numbers.** Each of the four receipts opens with its measured figure — 568 → 870 tests, Approve before any write, 3 independent reviews, 15% → 100% — set large, instead of burying it in small grey text.
 
-*...and 47 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 48 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->

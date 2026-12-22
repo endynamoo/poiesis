@@ -232,6 +232,7 @@ class SiteTests(unittest.TestCase):
                          "Opsis is private - that link 404s for visitors")
         self.assertIn("github.com/endynamoo/rhapsode", source, "Rhapsode link is missing")
         self.assertIn("github.com/endynamoo/tsushimavr", source, "TsushimaVR link is missing")
+        self.assertIn("github.com/endynamoo/rubiconvr", source, "Rubicon Eyes link is missing")
 
     def test_the_tsushimavr_section_keeps_its_status_honest(self):
         """The VR mod is a rolling beta, not a finished release, and the page says so.
@@ -274,6 +275,73 @@ class SiteTests(unittest.TestCase):
         video = re.search(r"<video[^>]*>", block).group(0)
         self.assertNotIn("autoplay", video)
         self.assertNotIn(" loop", video)
+
+    def test_the_rubicon_section_keeps_its_status_honest(self):
+        """The Armored Core VI mod is a developer preview with nothing to download yet.
+
+        Its alpha is planned for a date, so the page gives the date, and the section must
+        not read as a beta, a release or an official product. It runs offline only, without
+        the anti-cheat, and says so in those words. The footage is the mod's own day-one
+        clip, re-encoded small, and is labelled developer-preview footage.
+        """
+        clip = ROOT / "assets" / "video" / "rubicon-firing.mp4"
+        poster = ROOT / "assets" / "img" / "rubicon-firing-poster.webp"
+        self.assertTrue(clip.is_file(), "the Rubicon Eyes footage is missing")
+        self.assertGreater(clip.stat().st_size, 100_000, "rubicon-firing.mp4 looks truncated")
+        self.assertLess(clip.stat().st_size, 1_500_000, "an eight-second clip should stay light")
+        self.assertTrue(poster.is_file(), "the Rubicon Eyes footage has no poster")
+        self.assertLess(poster.stat().st_size, 60_000, "the poster should stay light")
+
+        source = INDEX.read_text(encoding="utf-8")
+        start = source.index('<section class="project project--rubicon"')
+        end = source.index("</section>", start)
+        block = source[start:end]
+        self.assertIn('id="rubicon"', block)
+        self.assertIn('poster="assets/img/rubicon-firing-poster.webp"', block)
+        self.assertIn("assets/video/rubicon-firing.mp4", block)
+        self.assertIn("github.com/endynamoo/rubiconvr", block, "no link to the source")
+        self.assertIn("Rubicon Eyes", block, "the section does not use the mod's name")
+        # the footage's status opens its caption
+        self.assertRegex(block, r"<b>Developer&#8209;preview footage\.</b>",
+                         "the footage's status is not stated")
+        # the status is in the copy, with the date the alpha is planned for
+        flat = re.sub(r"\s+", " ", block)
+        lowered = flat.lower()
+        self.assertIn("developer preview", lowered, "the copy does not say it is a developer preview")
+        self.assertIn("alpha", lowered, "the copy does not say what comes next")
+        self.assertRegex(block, r"alpha planned for 2026&#8209;12&#8209;25",
+                         "the alpha is given without its planned date")
+        self.assertIn("nothing to download yet", lowered)
+        self.assertIn("not affiliated with or endorsed by the game's developer or publisher",
+                      flat, "the copy does not disclaim affiliation")
+        self.assertIn("own copy of the game", flat)
+        # offline only, in the mod's own words
+        self.assertIn("runs only when the game is started without Easy Anti&#8209;Cheat",
+                      flat, "the offline-only rule is not stated")
+        self.assertIn("never patches, disables or works around the anti&#8209;cheat", flat)
+        self.assertIn("refuses to load when the anti&#8209;cheat is running", flat)
+        # the counts are the measured ones, scoped to the days they were measured over
+        self.assertIn("42 merged pull requests and 114 commits in its first two days", flat)
+        # no status it has not reached
+        for claim in ("beta", "release", "out now", "download it", "available now",
+                      "official"):
+            self.assertNotIn(claim, lowered, "the section claims %r" % claim)
+        video = re.search(r"<video[^>]*>", block).group(0)
+        self.assertNotIn("autoplay", video)
+        self.assertNotIn(" loop", video)
+        self.assertIn('preload="none"', video)
+        self.assertIn("muted", video)
+
+        # and it is reachable from the header and the hero's contents line
+        header = source[source.index('<nav class="nav__links"'):source.index("</nav>")]
+        self.assertIn('href="#rubicon"', header)
+        contents = source[source.index('<nav class="hero__index"'):]
+        contents = contents[:contents.index("</nav>")]
+        self.assertEqual(contents.count("<li>"), 4, "the contents line should list four projects")
+        entry = contents[contents.index('href="#rubicon"'):]
+        entry = entry[:entry.index("</li>")]
+        self.assertIn("dev&nbsp;preview", entry, "the contents line gives no status")
+        self.assertNotIn("beta", entry.lower())
 
     def test_html_is_utf8_and_not_double_encoded(self):
         """A PowerShell read/write cycle double-encodes every em dash in this file."""
