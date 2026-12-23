@@ -78,7 +78,7 @@ class SiteTests(unittest.TestCase):
     def test_local_resources_exist(self):
         for tag, key, path in resources(self.page):
             self.assertTrue(
-                (ROOT / path).is_file(),
+                (ROOT / path).is_file() or (ROOT / path / "index.html").is_file(),
                 "%s %s points at missing file %s" % (tag, key, path),
             )
 
@@ -272,15 +272,16 @@ class SiteTests(unittest.TestCase):
                          "the version is given without the date it was true on")
         self.assertIn("not a finished release", block)
         self.assertIn("not affiliated", block, "the copy does not disclaim affiliation")
+        self.assertIn('href="genko/"', block, "no link to the mod's own page")
         video = re.search(r"<video[^>]*>", block).group(0)
         self.assertNotIn("autoplay", video)
         self.assertNotIn(" loop", video)
 
     def test_the_rubicon_section_keeps_its_status_honest(self):
-        """The Armored Core VI mod is a developer preview with nothing to download yet.
+        """The Armored Core VI mod is out as the alpha's release candidate, and no more.
 
-        Its alpha is planned for a date, so the page gives the date, and the section must
-        not read as a beta, a release or an official product. It runs offline only, without
+        The version and its date travel together, and the section must not read as a beta,
+        a finished game or an official product. It runs offline only, without
         the anti-cheat, and says so in those words. The footage is the mod's own day-one
         clip, re-encoded small, and is labelled developer-preview footage.
         """
@@ -304,14 +305,15 @@ class SiteTests(unittest.TestCase):
         # the footage's status opens its caption
         self.assertRegex(block, r"<b>Developer&#8209;preview footage\.</b>",
                          "the footage's status is not stated")
-        # the status is in the copy, with the date the alpha is planned for
+        # the status is in the copy, with the version and the date it was true on
         flat = re.sub(r"\s+", " ", block)
         lowered = flat.lower()
-        self.assertIn("developer preview", lowered, "the copy does not say it is a developer preview")
-        self.assertIn("alpha", lowered, "the copy does not say what comes next")
-        self.assertRegex(block, r"alpha planned for 2026&#8209;12&#8209;25",
-                         "the alpha is given without its planned date")
-        self.assertIn("nothing to download yet", lowered)
+        self.assertIn("release candidate", lowered, "the copy does not say it is a release candidate")
+        self.assertRegex(block, r"v0\.1\.0&#8209;rc\d on 2026&#8209;12&#8209;\d\d",
+                         "the version is given without the date it was true on")
+        self.assertIn("expect jank", lowered)
+        self.assertNotIn("nothing to download yet", lowered, "it can be downloaded since 2026-12-22")
+        self.assertIn('href="armored-core-6-vr/"', block, "no link to the mod's own page")
         self.assertIn("not affiliated with or endorsed by the game's developer or publisher",
                       flat, "the copy does not disclaim affiliation")
         self.assertIn("own copy of the game", flat)
@@ -319,12 +321,11 @@ class SiteTests(unittest.TestCase):
         self.assertIn("runs only when the game is started without Easy Anti&#8209;Cheat",
                       flat, "the offline-only rule is not stated")
         self.assertIn("never patches, disables or works around the anti&#8209;cheat", flat)
-        self.assertIn("refuses to load when the anti&#8209;cheat is running", flat)
-        # the counts are the measured ones, scoped to the days they were measured over
-        self.assertIn("42 merged pull requests and 114 commits in its first two days", flat)
+        self.assertIn("its launcher refuses to start it when the anti&#8209;cheat is running", flat)
+        # the hours are the ones in the mod's README, scoped to its first version
+        self.assertIn("20.5 working hours, up to its first version", flat)
         # no status it has not reached
-        for claim in ("beta", "release", "out now", "download it", "available now",
-                      "official"):
+        for claim in ("beta", "finished game", "full release", "official"):
             self.assertNotIn(claim, lowered, "the section claims %r" % claim)
         video = re.search(r"<video[^>]*>", block).group(0)
         self.assertNotIn("autoplay", video)
@@ -340,7 +341,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(contents.count("<li>"), 4, "the contents line should list four projects")
         entry = contents[contents.index('href="#rubicon"'):]
         entry = entry[:entry.index("</li>")]
-        self.assertIn("dev&nbsp;preview", entry, "the contents line gives no status")
+        self.assertIn("v0.1.0&#8209;rc1", entry, "the contents line gives no status")
         self.assertNotIn("beta", entry.lower())
 
     def test_html_is_utf8_and_not_double_encoded(self):

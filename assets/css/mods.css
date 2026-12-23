@@ -1,0 +1,107 @@
+/* The mods' own pages. site.css carries the type, the buttons and the lists;
+   this file only adds what a single product page needs. Each page sets its own
+   accent on <body>, so every shared part follows it. */
+
+.page--rubicon {
+  --accent: #ff9458; --accent-soft: rgba(255, 148, 88, .16); --accent-ink: #1a0a02;
+  --glow: rgba(255, 148, 88, .5); --tint: rgba(255, 148, 88, .09);
+}
+.page--genko {
+  --accent: #ff6047; --accent-soft: rgba(255, 96, 71, .16); --accent-ink: #1b0503;
+  --glow: rgba(255, 96, 71, .55); --tint: rgba(255, 60, 40, .10);
+}
+.page--rubicon .wordmark__dot, .page--genko .wordmark__dot { box-shadow: 0 0 14px 2px var(--glow); }
+.page--rubicon .btn--accent:hover { background: #ffab7c; }
+.page--genko .btn--accent:hover { background: #ff7c67; }
+.nav--mod { background: linear-gradient(rgba(7, 7, 13, .82), rgba(7, 7, 13, 0)); }
+
+/* the first screen: one picture, the name, the two things to do ---------- */
+.mhero {
+  position: relative; display: flex; align-items: flex-end; overflow: hidden;
+  min-height: min(100svh, 62rem); padding: calc(var(--nav-h) + 5rem) 0 clamp(3rem, 8vh, 5.5rem);
+}
+.mhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mhero::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 7, 13, .86) 0%, rgba(7, 7, 13, .5) 46%, rgba(7, 7, 13, 0) 76%),
+    linear-gradient(0deg, var(--ink) 0%, rgba(7, 7, 13, .1) 46%);
+}
+.mhero .wrap { position: relative; z-index: 2; }
+.mhero h1 { font-size: var(--fs-h1); max-width: 13ch; margin-bottom: 1.5rem; text-wrap: balance; }
+.mhero h1 small { display: block; font-size: .46em; line-height: 1.15; color: var(--paper-80); margin-top: .5rem; }
+.mhero .lede { max-width: 46ch; margin-bottom: 2rem; }
+.mhero .eyebrow { color: var(--paper-80); }
+.mhero__do { display: flex; flex-wrap: wrap; gap: .8rem; }
+.mhero__ver {
+  margin: 1.5rem 0 0; font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; color: var(--paper-70);
+}
+.page--genko .mhero__img {
+  inset: 0 0 0 auto; width: min(100vw, 100svh, 62rem); height: 100%; right: 4vw;
+  object-fit: contain; object-position: 50% 45%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+}
+.page--genko .mhero { background: radial-gradient(60% 70% at 78% 40%, #3a0b07, var(--ink) 72%); }
+
+/* a room on the page ----------------------------------------------------- */
+.msec { padding: var(--space-block) 0; border-top: 1px solid var(--paper-10); }
+.msec--tint { background: radial-gradient(60% 60% at 20% 10%, var(--tint), transparent 70%), var(--ink); }
+.msec .h2 { max-width: 20ch; }
+.msplit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.msec h3 { font-size: 1.05rem; margin: 0 0 .9rem; font-weight: 600; }
+.msec .specs { margin-top: 0; }
+
+/* the clips: the first one wide, the rest beside each other -------------- */
+.clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 1.6rem; margin-top: 2.4rem; }
+.clip { margin: 0; }
+.clip--wide { grid-column: 1 / -1; }
+.clip video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 12px; background: #05050a; box-shadow: 0 0 0 1px var(--paper-10);
+}
+.clip img { width: 100%; height: auto; border-radius: 12px; }
+.clip figcaption { margin-top: .85rem; font-size: var(--fs-small); line-height: 1.55; color: var(--paper-70); max-width: 58ch; }
+.clip figcaption b { display: block; color: var(--paper); font-weight: 600; font-size: 1.02rem; }
+
+/* the film: a picture that is a link, because nothing here is an embed --- */
+.film { position: relative; display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--paper-10); }
+.film img { width: 100%; height: auto; aspect-ratio: 21 / 10; object-fit: cover; transition: transform .8s var(--ease); }
+.film:hover img { transform: scale(1.02); }
+.film__label {
+  position: absolute; left: clamp(1rem, 3vw, 2.2rem); bottom: clamp(1rem, 3vw, 2rem);
+  padding: .85rem 1.3rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; font-size: .95rem;
+}
+
+/* steps, questions, a warning -------------------------------------------- */
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1.3rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: .4rem; color: var(--paper-80); }
+.steps li::before { content: counter(s); font-family: var(--serif); font-size: 1.7rem; line-height: 1; color: var(--accent); }
+.mnote {
+  margin: 2rem 0 0; padding: 1rem 1.2rem; border-left: 2px solid var(--accent); background: var(--accent-soft);
+  font-size: var(--fs-small); color: var(--paper-80); max-width: 62ch;
+}
+.asks { border-top: 1px solid var(--paper-10); max-width: 62rem; }
+.asks > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .4rem 2.5rem; padding: 1.3rem 0; border-bottom: 1px solid var(--paper-10); }
+.asks h3 { margin: 0; }
+.asks p { margin: 0; color: var(--paper-70); }
+.asks a, .mnote a, .body a, .steps a { color: var(--paper); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.page--rubicon .close, .page--genko .close {
+  background: radial-gradient(70% 60% at 50% 0%, var(--accent-soft), transparent 62%), var(--ink);
+}
+.foot--mod p { max-width: 74ch; line-height: 1.6; }
+
+@media (max-width: 820px) {
+  .nav--mod .nav__links { display: none; }
+  .nav--mod .nav__cta { margin-left: auto; }
+  .msplit, .asks > div { grid-template-columns: 1fr; }
+  .mhero::after { background: linear-gradient(0deg, var(--ink) 12%, rgba(7, 7, 13, .72) 52%, rgba(7, 7, 13, .15) 100%); }
+  .page--genko .mhero__img { inset: 0 0 auto; width: 100%; height: 62%; }
+}
+@media (max-width: 620px) {
+  .clips { grid-template-columns: 1fr; }
+  .film img { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .film img { transition: none; } }

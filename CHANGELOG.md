@@ -6,8 +6,17 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ## [Unreleased]
 
+### Added
+
+- **Each VR mod has a page of its own.** [Armored Core 6 in VR](https://endynamoo.github.io/poiesis/armored-core-6-vr/)
+  is Rubicon Eyes' page: clips, the full mission, what has been flown, how to get in.
+  [Genkō: Fallen Tsushima](https://endynamoo.github.io/poiesis/genko/) says what a total
+  conversion is and how to know the real one. Both answer the first questions people ask.
+
 ### Changed
 
+- **Rubicon Eyes is out,** and its section says so: the alpha's release candidate, v0.1.0-rc1,
+  on 2026-12-22. Genkō's section names v0.4.1 and its mesh slicing.
 - **Rhapsode's version reads v0.4.0-beta,** the release that ships the Librarian in the
   Windows installer and the macOS DMGs.
 - **The page is redesigned on one grid.** Every section and every recording now hangs from

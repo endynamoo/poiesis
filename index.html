@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=22">
+<link rel="stylesheet" href="assets/css/site.css?v=23">
 </head>
 <body>
 <a class="skip" href="#rhapsode">Skip to the work</a>
@@ -85,13 +85,13 @@
           <span class="hero__n">03</span>
           <span class="hero__name">Genkō</span>
           <span class="hero__what">puts the katana in your hands</span>
-          <span class="hero__ver">v0.4.0&#8209;beta</span>
+          <span class="hero__ver">v0.4.1&#8209;beta</span>
         </a></li>
         <li><a href="#rubicon">
           <span class="hero__n">04</span>
           <span class="hero__name">Rubicon Eyes</span>
           <span class="hero__what">makes your AC's arms your own</span>
-          <span class="hero__ver">dev&nbsp;preview</span>
+          <span class="hero__ver">v0.1.0&#8209;rc1</span>
         </a></li>
       </ol>
     </nav>
@@ -539,7 +539,7 @@
   <!-- 5 · Genkō: Fallen Tsushima, formerly TsushimaVR --------------------- -->
   <!-- the footage is the mod's own alpha trailer cut (assets/trailer.gif in the
        tsushimavr repository), re-encoded to mp4. Every claim below is from that
-       repository's README and its v0.4.0 release as of 2026-12-22 (the build stack
+       repository's README and its v0.4.1 release as of 2026-12-22 (the build stack
        from its CONTRIBUTING.md). A rolling beta, so it says so, with the version
        and its date, because both move. The repository keeps its old name. -->
   <section class="project project--tsushimavr" id="tsushimavr" aria-labelledby="tsushimavr-title">
@@ -563,16 +563,19 @@
           <span lang="ja">九字</span> Kuji, landed on December&nbsp;18 and finished the Big Crunch:
           no story mode, an overrun island to clear and free. Jutsu cast with your hands, the
           woman samurai and enemies that defend like the game's are verified in the headset.
+          v0.4.1 <span lang="ja">試し斬り</span> Tameshigiri followed on December&nbsp;22 with mesh
+          slicing: a killing blow opens the body where your blade goes through.
           It was called TsushimaVR, and the repository still is: only the name changed.
         </p>
 
         <dl class="specs reveal">
-          <div><dt>Status</dt><dd>Rolling beta · v0.4.0 on 2026&#8209;12&#8209;18 · first open alpha 2026&#8209;12&#8209;05 · next, the Big Bang update in 1 to 2 months</dd></div>
+          <div><dt>Status</dt><dd>Rolling beta · v0.4.1 on 2026&#8209;12&#8209;22 · first open alpha 2026&#8209;12&#8209;05 · next, the Big Bang update in 1 to 2 months</dd></div>
           <div><dt>You need</dt><dd>The game on PC · an OpenXR headset with motion controllers · a GPU that can render the game twice</dd></div>
           <div><dt>Built on</dt><dd>C++23 · D3D12 hooks · OpenXR · every self&#8209;test run before a release is packaged</dd></div>
           <div><dt>Made in</dt><dd>190 working hours</dd></div>
         </dl>
 
+        <a class="btn btn--accent reveal" href="genko/">Genkō's own page <span aria-hidden="true">→</span></a>
         <a class="arrow-link reveal" href="https://github.com/endynamoo/tsushimavr" target="_blank" rel="noopener">
           Genkō on GitHub <span aria-hidden="true">↗</span>
         </a>
@@ -620,9 +623,9 @@
   <!-- 6 · Rubicon Eyes ---------------------------------------------------- -->
   <!-- the footage is the mod's own day-one clip (assets/weapon-firing.gif in the
        rubiconvr repository), re-encoded to mp4. Every claim below is from that
-       repository's README as of 2026-12-22, and the counts from its GitHub history
-       on that day. A developer preview with nothing to download, so it says so,
-       with the date the alpha is planned for, because both move. -->
+       repository's README and its v0.1.0-rc1 release as of 2026-12-23. The first
+       version anyone can download, a release candidate of the alpha, so it says so,
+       with the version and its date, because both move. -->
   <section class="project project--rubicon" id="rubicon" aria-labelledby="rubicon-title">
     <div class="wrap project__grid">
 
@@ -632,16 +635,17 @@
           See the planet<br>through your AC's own eyes.
         </h2>
         <p class="body body--lead reveal">
-          A VR mod for <i>Armored Core VI: Fires of Rubicon</i> on PC. It is not a
+          Armored Core&nbsp;6 in full VR: a free mod for <i>Armored Core VI: Fires of Rubicon</i>
+          on PC, and you can download it now. It is not a
           one&#8209;to&#8209;one conversion: features are tweaked or reinvented for VR, and you
           perform the motion instead of pressing a button that plays an animation. You swing the
           sword, take the magazine and seat it, and point the gun yourself.
         </p>
         <p class="body reveal">
-          It began on December&nbsp;21, and by its second day it was a developer preview, tested
-          in the headset every day on a Quest&nbsp;3 over Virtual Desktop at 120&nbsp;Hz. The alpha,
-          the first version you can download, is planned for Friday, December&nbsp;25. There is
-          nothing to download yet. It is built on what Genkō learned: its OpenXR and
+          It began on December&nbsp;21, and on the night of December&nbsp;22 its first version was
+          out: the alpha's release candidate, named Grid&nbsp;135 Cleanup after the first mission
+          finished in VR. Four missions out of four have been playable so far, on a Quest&nbsp;3 over
+          Virtual Desktop; expect jank. It is built on what Genkō learned: its OpenXR and
           DirectX&nbsp;12 plumbing, launcher, CI and self&#8209;tests carry over.
         </p>
 
@@ -658,18 +662,19 @@
         </ul>
 
         <dl class="specs reveal">
-          <div><dt>Status</dt><dd>Developer preview · alpha planned for 2026&#8209;12&#8209;25 · first commit 2026&#8209;12&#8209;21</dd></div>
+          <div><dt>Status</dt><dd>Alpha release candidate · v0.1.0&#8209;rc1 on 2026&#8209;12&#8209;22 · first commit 2026&#8209;12&#8209;21</dd></div>
           <div><dt>You need</dt><dd>The game on PC · an OpenXR headset with motion controllers · offline play, without Easy Anti&#8209;Cheat</dd></div>
           <div><dt>Built on</dt><dd>C++ · Direct3D&nbsp;12 · OpenXR · Genkō's plumbing</dd></div>
-          <div><dt>Pace</dt><dd>42 merged pull requests and 114 commits in its first two days</dd></div>
+          <div><dt>Made in</dt><dd>20.5 working hours, up to its first version</dd></div>
         </dl>
 
+        <a class="btn btn--accent reveal" href="armored-core-6-vr/">Armored Core&nbsp;6 in VR: its own page <span aria-hidden="true">→</span></a>
         <a class="arrow-link reveal" href="https://github.com/endynamoo/rubiconvr" target="_blank" rel="noopener">
           Rubicon Eyes on GitHub <span aria-hidden="true">↗</span>
         </a>
         <p class="project__note reveal">Offline only: it runs only when the game is started without
            Easy Anti&#8209;Cheat. It never patches, disables or works around the anti&#8209;cheat,
-           and it refuses to load when the anti&#8209;cheat is running. MIT licensed, a fan
+           and its launcher refuses to start it when the anti&#8209;cheat is running. MIT licensed, a fan
            project, not affiliated with or endorsed by the game's developer or publisher. You
            need your own copy of the game.</p>
       </div>

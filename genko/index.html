@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genkō: Fallen Tsushima | The VR-first total conversion</title>
+<meta name="description" content="Genkō: Fallen Tsushima is a VR-first total conversion for PC. No story mode: an overrun island to clear and free, your own samurai, and a katana, a bow and jutsu in your own hands. Free, formerly TsushimaVR.">
+<link rel="canonical" href="https://endynamoo.github.io/poiesis/genko/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Genkō: Fallen Tsushima. A VR-first total conversion.">
+<meta property="og:description" content="Genkō: Fallen Tsushima is a VR-first total conversion for PC. No story mode: an overrun island to clear and free, your own samurai, and a katana, a bow and jutsu in your own hands. Free, formerly TsushimaVR.">
+<meta property="og:image" content="https://endynamoo.github.io/poiesis/assets/img/genko-og.jpg">
+<meta property="og:url" content="https://endynamoo.github.io/poiesis/genko/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=22">
+<link rel="stylesheet" href="../assets/css/mods.css?v=2">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Genkō: Fallen Tsushima",
+ "alternateName": [
+  "Genko Fallen Tsushima",
+  "TsushimaVR"
+ ],
+ "applicationCategory": "GameApplication",
+ "operatingSystem": "Windows 10, Windows 11",
+ "softwareVersion": "0.4.1",
+ "dateModified": "2026-12-22",
+ "url": "https://endynamoo.github.io/poiesis/genko/",
+ "downloadUrl": "https://github.com/endynamoo/tsushimavr/releases/latest",
+ "image": "https://endynamoo.github.io/poiesis/assets/img/genko-og.jpg",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "endynamoo",
+  "url": "https://github.com/endynamoo"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Genkō: Fallen Tsushima?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A VR-first total conversion. It uses the world of Ghost of Tsushima: Director's Cut on PC and makes a different game of it: no story mode, an overrun island to clear and free, your own samurai, and combat with your own hands."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this the same as TsushimaVR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. TsushimaVR is its former name. Only the name changed: the repository, the launcher and your saves are the same."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this the VR mod that puts the original game into VR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, that is a separate project by other people. If you want the original story in VR, theirs is the one to look for. Genkō is a total conversion with its own single-player experience."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it finished?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, it is a rolling beta: new versions come out as soon as something is ready, and the launcher can keep you up to date. The known issues are listed openly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The base game on PC, an OpenXR headset with motion controllers, and a graphics card that can draw the game twice, once for each eye."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nothing. It is free and open source, and it stays free."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="page--genko">
+<a class="skip" href="#play">Skip to the clips</a>
+
+<header class="nav nav--mod">
+  <a class="wordmark" href="../" aria-label="endynamoo, to the home page">
+    <span class="wordmark__dot"></span>
+    <span>endynamoo</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#own">What it is</a>
+    <a href="#play">Clips</a>
+    <a href="#real">The real one</a>
+    <a href="#start">Get in</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="nav__cta" href="https://github.com/endynamoo/tsushimavr/releases/latest" target="_blank" rel="noopener">Download&nbsp;↗</a>
+</header>
+
+<main id="top">
+
+  <section class="mhero" aria-labelledby="t">
+    <img class="mhero__img" src="../assets/img/genko-mask.webp" width="1200" height="1200" fetchpriority="high"
+         alt="A cracked ivory onryō mask with horns and glowing red eyes, before a red eclipse">
+    <div class="wrap">
+      <p class="eyebrow"><span lang="ja">元寇</span> <span class="dot">·</span> the VR&#8209;first total conversion</p>
+      <h1 id="t" class="display">Genkō <small>Fallen Tsushima</small></h1>
+      <p class="lede">
+        The island's last samurai died on the bridge. Tsushima has fallen. What walks it now is an
+        onryō, a vengeful spirit, and its hands are yours.
+      </p>
+      <div class="mhero__do">
+        <a class="btn btn--accent" href="https://github.com/endynamoo/tsushimavr/releases/latest" target="_blank" rel="noopener">Download for PC VR <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="#play">See it played <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="mhero__ver">v0.4.1 Tameshigiri <span lang="ja">試し斬り</span> · rolling beta · December 22, 2026</p>
+    </div>
+  </section>
+
+  <section class="msec msec--tint" id="own" aria-labelledby="own-t">
+    <div class="wrap">
+      <div class="msplit">
+        <div>
+          <h2 id="own-t" class="display h2">Not a port. A game of its own.</h2>
+          <p class="body body--lead">
+            A total conversion takes the world and makes a different game in it. Genkō has no story
+            mode: the old story ends on the beach. There is an island the Mongols have overrun, and you.
+          </p>
+          <p class="body">
+            You wake on the shore, make your samurai, and take Tsushima back: camp by camp,
+            village by village, with every cut your own swing.
+          </p>
+        </div>
+        <ul class="facts facts--rows">
+          <li><span><b>Clear and free.</b> Camps, villages and fortresses fall, get restored, and get retaken.</span></li>
+          <li><span><b>Your own samurai.</b> Man or woman, with hair, armour, mask and helmet of your choice.</span></li>
+          <li><span><b>Jutsu with your hands.</b> A clap or a seal calls lightning, smoke, spirit kunai and paper talismans.</span></li>
+          <li><span><b>Blades that cut.</b> A killing blow opens the body where your katana goes through.</span></li>
+          <li><span><b>Enemies that defend.</b> They guard, parry and step aside.</span></li>
+          <li><span><b>Its own realm.</b> A spirit lobby, its own VR menu, a training yard and its own tales.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="msec" id="play" aria-labelledby="play-t">
+    <div class="wrap">
+      <h2 id="play-t" class="display h2">Every cut is your own swing.</h2>
+      <div class="clips">
+        <figure class="clip clip--wide">
+          <video controls muted loop playsinline preload="none" width="960" height="540"
+                 poster="../assets/img/genko-iai-poster.webp" aria-label="Iai Flash">
+            <source src="../assets/video/genko-iai.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Iai Flash</b> One draw from the scabbard, and the world slows while each stroke carries you to the next enemy.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls muted loop playsinline preload="none" width="960" height="540"
+                 poster="../assets/img/genko-jutsu-poster.webp" aria-label="Jutsu by hand signs">
+            <source src="../assets/video/genko-jutsu.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Jutsu by hand signs</b> Two hands, one seal: paper talismans rise around you and strike.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls muted loop playsinline preload="none" width="960" height="540"
+                 poster="../assets/img/genko-mushin-poster.webp" aria-label="Mushin">
+            <source src="../assets/video/genko-mushin.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Mushin</b> Night falls over the village while you fight.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls muted loop playsinline preload="none" width="960" height="540"
+                 poster="../assets/img/genko-woman-poster.webp" aria-label="The woman samurai">
+            <source src="../assets/video/genko-woman.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>The woman samurai</b> Pick her on the Samurai page and fight as her, finishers included.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls muted loop playsinline preload="none" width="960" height="540"
+                 poster="../assets/img/genko-slicing-poster.webp" aria-label="Mesh slicing, new in v0.4.1">
+            <source src="../assets/video/genko-slicing.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Mesh slicing, new in v0.4.1</b> Cut where you like, then cut the pieces again.</figcaption>
+        </figure>
+      </div>
+      <p class="project__note">Real play, one eye's view of the headset, silent here. The clips have blood and bright flashes.</p>
+    </div>
+  </section>
+
+  <section class="msec msec--tint" id="real" aria-labelledby="real-t">
+    <div class="wrap">
+      <div class="msplit">
+        <div>
+          <h2 id="real-t" class="display h2">How to know it is Genkō.</h2>
+          <p class="body body--lead">
+            More than one VR project uses this island, and they get mixed up. This one is Genkō:
+            its own name, its own game, its own maker.
+          </p>
+          <p class="body">
+            If a video, an article or a download does not say Genkō or TsushimaVR and does not lead
+            to the repository named here, it is a different project.
+          </p>
+        </div>
+        <dl class="specs">
+          <div><dt>Name</dt><dd>Genkō: Fallen Tsushima <span lang="ja">元寇</span></dd></div>
+          <div><dt>Before</dt><dd>TsushimaVR, until December 9, 2026</dd></div>
+          <div><dt>Kind</dt><dd>VR&#8209;first total conversion with its own single&#8209;player experience</dd></div>
+          <div><dt>Maker</dt><dd>endynamoo</dd></div>
+          <div><dt>Home</dt><dd><a href="https://github.com/endynamoo/tsushimavr" target="_blank" rel="noopener">github.com/endynamoo/tsushimavr</a></dd></div>
+          <div><dt>Download</dt><dd><a href="https://github.com/endynamoo/tsushimavr/releases/latest" target="_blank" rel="noopener">The project's own releases</a>, each with checksums to compare</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="msec" id="start" aria-labelledby="start-t">
+    <div class="wrap">
+      <h2 id="start-t" class="display h2">Wake on the shore.</h2>
+      <div class="msplit">
+        <div>
+          <ol class="steps">
+            <li><span><a href="https://github.com/endynamoo/tsushimavr/releases/latest" target="_blank" rel="noopener">Get the newest release</a> and start its launcher. It checks your game and your headset first.</span></li>
+            <li><span>Back up your save, and use a <b>fresh save slot</b> for Genkō.</span></li>
+            <li><span>Start a <b>new game</b> in VR. The beach charge ends, and you rise as the onryō.</span></li>
+          </ol>
+          <p class="mnote">
+            Genkō changes the game's own progress: it closes the story and rewrites who holds the island.
+            Never use your main playthrough. The <a href="https://github.com/endynamoo/tsushimavr/blob/main/docs/INSTALL.md" target="_blank" rel="noopener">install guide</a>
+            has the steps.
+          </p>
+        </div>
+        <figure class="clip">
+          <img src="../assets/img/genko-lobby.webp" width="1440" height="1200" loading="lazy"
+               alt="The spirit realm you start in: a lacquered torii frames the menu under the onryō mask, a pillar of red light, stone lanterns and drifting paper">
+          <figcaption><b>The spirit realm</b> No flat title screen: you start here, at your own floor height. Shown in the mod's preview tool, with a stand&#8209;in menu.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="msec msec--tint" id="questions" aria-labelledby="q-t">
+    <div class="wrap">
+      <h2 id="q-t" class="display h2">Questions, answered straight.</h2>
+      <div class="asks">
+        <div><h3>What is Genkō: Fallen Tsushima?</h3><p>A VR&#8209;first total conversion. It uses the world of Ghost of Tsushima: Director's Cut on PC and makes a different game of it: no story mode, an overrun island to clear and free, your own samurai, and combat with your own hands.</p></div>
+        <div><h3>Is this the same as TsushimaVR?</h3><p>Yes. TsushimaVR is its former name. Only the name changed: the repository, the launcher and your saves are the same.</p></div>
+        <div><h3>Is this the VR mod that puts the original game into VR?</h3><p>No, that is a separate project by other people. If you want the original story in VR, theirs is the one to look for. Genkō is a total conversion with its own single&#8209;player experience.</p></div>
+        <div><h3>Is it finished?</h3><p>No, it is a rolling beta: new versions come out as soon as something is ready, and the launcher can keep you up to date. The <a href="https://github.com/endynamoo/tsushimavr#known-issues" target="_blank" rel="noopener">known issues</a> are listed openly.</p></div>
+        <div><h3>What do I need?</h3><p>The base game on PC, an OpenXR headset with motion controllers, and a graphics card that can draw the game twice, once for each eye.</p></div>
+        <div><h3>What does it cost?</h3><p>Nothing. It is free and open source, and it stays free.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-t">
+    <div class="wrap close__inner">
+      <h2 id="close-t" class="display close__title">The island is lost. <em>Take it back.</em></h2>
+      <div class="close__actions">
+        <a class="btn btn--accent" href="https://github.com/endynamoo/tsushimavr/releases/latest" target="_blank" rel="noopener">Download Genkō <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="https://github.com/endynamoo/tsushimavr" target="_blank" rel="noopener">Star it on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot foot--mod">
+  <div class="wrap foot__inner">
+    <p>Genkō: Fallen Tsushima is an unofficial, non-commercial community project, MIT licensed, not affiliated with or endorsed by the makers of the base game. No game files are shipped: you need your own copy.</p>
+    <nav aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../armored-core-6-vr/">Rubicon Eyes</a>
+      <a href="https://github.com/endynamoo/tsushimavr" target="_blank" rel="noopener">Source</a>
+      <a href="#top">Top ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/js/mod.js?v=1" defer></script>
+</body>
+</html>
