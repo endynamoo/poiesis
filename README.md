@@ -141,14 +141,17 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 ### Unreleased
 
+**Added**
+
+- **Each VR mod has a page of its own.** [Armored Core 6 in VR](https://endynamoo.github.io/poiesis/armored-core-6-vr/) is Rubicon Eyes' page: clips, the full mission, what has been flown, how to get in. [Genkō: Fallen Tsushima](https://endynamoo.github.io/poiesis/genko/) says what a total conversion is and how to know the real one. Both answer the first questions people ask.
+
 **Changed**
 
+- **Rubicon Eyes is out,** and its section says so: the alpha's release candidate, v0.1.0-rc1, on 2026-12-22. Genkō's section names v0.4.1 and its mesh slicing.
 - **Rhapsode's version reads v0.4.0-beta,** the release that ships the Librarian in the Windows installer and the macOS DMGs.
 - **The page is redesigned on one grid.** Every section and every recording now hangs from the same left edge, and every take is set the same way: its slate, the footage, and the caption and transcript beside it on a wide window. The type scale is larger and steadier, Rhapsode's reader stays beside its copy as it scrolls, and Rhapsode's takes follow in chapters, with the Librarian on Claude second rather than last.
 - **The hero ends in a contents line** for the three projects, with what each one does and its version, so a phone, which has no section links in its header, can still jump to each. On a tall window or a phone the quasar sits in the empty band instead of behind the text.
-- **The tool strip is a list, not a marquee.** The same tools, grouped by what they do for the work, and still under reduced motion instead of wrapping into rows of stray dots.
-- **"The making" leads with its numbers.** Each of the four receipts opens with its measured figure — 568 → 870 tests, Approve before any write, 3 independent reviews, 15% → 100% — set large, instead of burying it in small grey text.
 
-*...and 48 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 50 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->

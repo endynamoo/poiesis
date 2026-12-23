@@ -790,6 +790,9 @@ figure { margin: 0; }
   border-top: 1px solid var(--paper-10);
 }
 .demo--rubicon { max-width: 42rem; }
+/* a mod's own page comes before its repository */
+.project__copy .btn--accent { margin-top: 2.2rem; }
+.project__copy .btn--accent + .arrow-link { margin-left: 1.4rem; }
 .project__label {
   margin: 2.4rem 0 0; font-family: var(--sans); font-weight: 500;
   font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--paper-45);
