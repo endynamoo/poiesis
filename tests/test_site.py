@@ -86,6 +86,8 @@ class SiteTests(unittest.TestCase):
         for tag, attr in self.page.tags:
             if tag not in RESOURCE_TAGS:
                 continue
+            if tag == "link" and attr.get("rel") == "canonical":
+                continue  # the page's own address; nothing is loaded from it
             for key in ("src", "href"):
                 value = attr.get(key, "")
                 if not value:
@@ -338,11 +340,62 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="#rubicon"', header)
         contents = source[source.index('<nav class="hero__index"'):]
         contents = contents[:contents.index("</nav>")]
-        self.assertEqual(contents.count("<li>"), 4, "the contents line should list four projects")
+        self.assertEqual(contents.count("<li>"), 5, "the contents line should list five projects")
         entry = contents[contents.index('href="#rubicon"'):]
         entry = entry[:entry.index("</li>")]
-        self.assertIn("v0.1.0&#8209;rc1", entry, "the contents line gives no status")
+        self.assertRegex(entry, r"v0\.1\.0&#8209;rc\d", "the contents line gives no status")
         self.assertNotIn("beta", entry.lower())
+
+    def test_the_night_editor_section_says_what_its_footage_is(self):
+        """The footage is a replay, and one of its videos is unlisted.
+
+        The window and its texts are real; the pointer, the camera and the captions are
+        added, and the caption says so. The unlisted video's address must not be on the page.
+        """
+        clip = ROOT / "assets" / "video" / "night-editor.mp4"
+        poster = ROOT / "assets" / "img" / "night-editor-poster.webp"
+        self.assertGreater(clip.stat().st_size, 500_000, "night-editor.mp4 looks truncated")
+        self.assertLess(clip.stat().st_size, 2_500_000, "a clip of a window should stay light")
+        self.assertLess(poster.stat().st_size, 80_000, "the poster should stay light")
+
+        source = INDEX.read_text(encoding="utf-8")
+        start = source.index('<section class="project project--night-editor"')
+        block = source[start:source.index("</section>", start)]
+        flat = re.sub(r"\s+", " ", block)
+        self.assertIn("<b>A replay of its first real changes.</b>", flat)
+        self.assertIn("The pointer, the camera and the captions are added, the waiting is cut", flat)
+        self.assertIn("github.com/endynamoo/night-editor", block, "no link to the source")
+        self.assertIn("not made or endorsed by YouTube, Google or Anthropic", flat)
+        self.assertRegex(block, r"v0\.1\.0 on 2026&#8209;12&#8209;24", "a version without its date")
+        self.assertNotIn("watch?v=", source, "an address of a video has no business here")
+        self.assertNotIn("@", re.sub(r"@\w+\.\w+", "", block), "a placeholder was left in")
+        video = re.search(r"<video[^>]*>", block).group(0)
+        self.assertNotIn("autoplay", video)
+        self.assertIn('preload="none"', video)
+
+        header = source[source.index('<nav class="nav__links"'):source.index("</nav>")]
+        self.assertIn('href="#night-editor"', header)
+
+    def test_search_engines_get_a_page_they_can_name(self):
+        """A title with the words people look for, a description that is not cut off, and the
+        five projects as data, each with a link that is on the page."""
+        source = INDEX.read_text(encoding="utf-8")
+        title = re.search(r"<title>(.*?)</title>", source).group(1)
+        self.assertLessEqual(len(title), 60)
+        for word in ("endynamoo", "AI tools", "VR mods"):
+            self.assertIn(word, title)
+        said = re.search(r'<meta name="description" content="([^"]*)"', source).group(1)
+        self.assertLessEqual(len(said), 165, "a search engine cuts this off")
+        self.assertIn('<link rel="canonical" href="https://endynamoo.github.io/poiesis/">', source)
+        data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S).group(1))
+        projects = next(x for x in data["@graph"] if x["@type"] == "ItemList")["itemListElement"]
+        self.assertEqual(len(projects), 5)
+        for entry in projects:
+            place = entry["item"]["url"].removeprefix("https://endynamoo.github.io/poiesis/")
+            if place.startswith("#"):
+                self.assertIn(f'id="{place[1:]}"', source)
+            else:
+                self.assertTrue((ROOT / place / "index.html").is_file(), place)
 
     def test_html_is_utf8_and_not_double_encoded(self):
         """A PowerShell read/write cycle double-encodes every em dash in this file."""

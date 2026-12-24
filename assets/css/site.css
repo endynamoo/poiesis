@@ -303,14 +303,14 @@ code { font-family: var(--mono); font-size: .88em; color: var(--paper-70); }
 }
 .hero__by a:hover, .making__by a:hover { color: var(--accent); border-color: var(--paper); }
 
-/* the contents line: four projects, where each one is, how far along */
+/* the contents line: five projects, where each one is, how far along */
 .hero__index {
   position: relative; z-index: 2;
   width: min(var(--wrap), 100%); margin-inline: auto;
 }
 .hero__index ol {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   border-top: 1px solid var(--paper-22);
 }
 .hero__index li + li { border-left: 1px solid var(--paper-10); }
@@ -326,7 +326,8 @@ code { font-family: var(--mono); font-size: .88em; color: var(--paper-70); }
 .hero__n { grid-area: 1 / 1; font-family: var(--serif); color: var(--accent); font-size: 1rem; }
 .hero__name { grid-area: 1 / 2; font-family: var(--serif); font-size: 1.45rem; line-height: 1.1; }
 .hero__ver {
-  grid-area: 1 / 3; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em;
+  grid-area: 3 / 2 / 4 / 4; margin-top: .35rem;
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .08em;
   color: var(--ash); white-space: nowrap;
 }
 .hero__what {
@@ -565,20 +566,20 @@ figure { margin: 0; }
    column the notes sit in is the same on every take; only the footage
    column changes with the recording's shape. */
 @media (min-width: 1000px) {
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) {
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) {
     display: grid;
     grid-template-columns: var(--plate, minmax(0, 1fr) minmax(16rem, 20rem));
     grid-template-areas: "slate slate" "frame caption" "frame transcript" "frame .";
     grid-template-rows: auto auto auto 1fr;
     column-gap: clamp(2rem, 3.6vw, 3.5rem);
   }
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__slate { grid-area: slate; }
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__frame { grid-area: frame; align-self: start; }
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__caption { grid-area: caption; margin-top: 1.25rem; }
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .demo__transcript { grid-area: transcript; }
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .translation__source,
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .translation__list,
-  .demo:not(.demo--tsushimavr):not(.demo--rubicon) > .translation__note { grid-column: 1 / -1; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) > .demo__slate { grid-area: slate; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) > .demo__frame { grid-area: frame; align-self: start; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) > .demo__caption { grid-area: caption; margin-top: 1.25rem; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) > .demo__transcript { grid-area: transcript; }
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) > .translation__source,
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) > .translation__list,
+  .demo:not(.demo--tsushimavr):not(.demo--rubicon):not(.demo--night-editor) > .translation__note { grid-column: 1 / -1; }
   /* a square take is narrower, so its notes get the room it leaves */
   .demo--librarian { --plate: minmax(0, 34rem) minmax(16rem, 1fr); }
   .demo--librarian .demo__caption { max-width: 46ch; }
@@ -790,6 +791,16 @@ figure { margin: 0; }
   border-top: 1px solid var(--paper-10);
 }
 .demo--rubicon { max-width: 42rem; }
+
+/* 7 · Night Editor ------------------------------------------------------- */
+/* A desk lamp behind it, so the fifth project reads as its own room. */
+.project--night-editor {
+  background:
+    radial-gradient(60% 50% at 80% 22%, rgba(226, 180, 90, .07), transparent 66%),
+    var(--ink);
+  border-top: 1px solid var(--paper-10);
+}
+.demo--night-editor { max-width: 46rem; }
 /* a mod's own page comes before its repository */
 .project__copy .btn--accent { margin-top: 2.2rem; }
 .project__copy .btn--accent + .arrow-link { margin-left: 1.4rem; }
@@ -933,12 +944,14 @@ figure { margin: 0; }
   .styles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* four in a row is too tight between a phone and a wide window, so two by two */
+/* five in a row are too tight between a phone and a wide window, so two by two and
+   the last one across */
 @media (max-width: 1100px) and (min-width: 761px) {
   .hero__index ol { grid-template-columns: repeat(2, 1fr); }
-  .hero__index li:nth-child(3) { border-left: 0; }
+  .hero__index li:nth-child(odd) { border-left: 0; }
   .hero__index li:nth-child(n+3) { border-top: 1px solid var(--paper-10); }
-  .hero__index li:nth-child(3) a { padding-left: 0; }
+  .hero__index li:nth-child(odd) a { padding-left: 0; }
+  .hero__index li:nth-child(5) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 960px) {
