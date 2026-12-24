@@ -3,19 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>endynamoo — Poiesis · dream software, built with Claude</title>
-<meta name="description" content="Rhapsode reads books aloud and paints them. Opsis turns a book into a film. Genkō: Fallen Tsushima, formerly TsushimaVR, puts the katana in your hands. Rubicon Eyes puts you behind your AC's eyes. Software I wished existed, built end to end with Claude and Claude Code.">
+<title>endynamoo: AI tools and VR mods built with Claude</title>
+<meta name="description" content="AI tools and VR mods by endynamoo, built with Claude: an MCP server for YouTube, an offline text-to-speech reader, a book-to-film studio, Armored Core 6 in VR.">
+<link rel="canonical" href="https://endynamoo.github.io/poiesis/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07070d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="endynamoo — Poiesis">
+<meta property="og:title" content="endynamoo: AI tools and VR mods, built with Claude">
 <meta property="og:description" content="I build the software I wish existed — with Claude as the crew.">
 <meta property="og:image" content="https://endynamoo.github.io/poiesis/assets/img/og.png">
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=23">
+<link rel="stylesheet" href="assets/css/site.css?v=24">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://endynamoo.github.io/poiesis/#site",
+   "url": "https://endynamoo.github.io/poiesis/",
+   "name": "Poiesis",
+   "alternateName": "endynamoo",
+   "description": "AI tools and VR mods built with Claude and Claude Code.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://endynamoo.github.io/poiesis/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://endynamoo.github.io/poiesis/#author",
+   "name": "endynamoo",
+   "url": "https://endynamoo.github.io/poiesis/",
+   "sameAs": [
+    "https://github.com/endynamoo",
+    "https://www.youtube.com/@sudosecretformula"
+   ],
+   "knowsAbout": [
+    "AI agents",
+    "Model Context Protocol",
+    "Claude Code",
+    "Virtual reality",
+    "OpenXR",
+    "Text-to-speech"
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "Projects",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Rhapsode",
+      "description": "Offline text-to-speech reader for books, PDF and EPUB, with read-along highlighting, translation and a librarian that cites its sources.",
+      "url": "https://endynamoo.github.io/poiesis/#rhapsode",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+       "@id": "https://endynamoo.github.io/poiesis/#author"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      },
+      "sameAs": "https://github.com/endynamoo/rhapsode"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Opsis",
+      "description": "A studio that turns a book into a film you can cut.",
+      "url": "https://endynamoo.github.io/poiesis/#opsis",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+       "@id": "https://endynamoo.github.io/poiesis/#author"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Genkō: Fallen Tsushima",
+      "description": "A VR-first total conversion for PC: katana, bow and jutsu in your own hands.",
+      "url": "https://endynamoo.github.io/poiesis/genko/",
+      "applicationCategory": "GameApplication",
+      "author": {
+       "@id": "https://endynamoo.github.io/poiesis/#author"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      },
+      "sameAs": "https://github.com/endynamoo/tsushimavr"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Rubicon Eyes",
+      "description": "Armored Core 6 in full VR: a free VR mod with stereo 3D, head tracking and motion controls.",
+      "url": "https://endynamoo.github.io/poiesis/armored-core-6-vr/",
+      "applicationCategory": "GameApplication",
+      "author": {
+       "@id": "https://endynamoo.github.io/poiesis/#author"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      },
+      "sameAs": "https://github.com/endynamoo/rubiconvr"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Night Editor",
+      "description": "An MCP server for YouTube that asks before every change: old and new text side by side, in a window the AI cannot answer.",
+      "url": "https://endynamoo.github.io/poiesis/#night-editor",
+      "applicationCategory": "DeveloperApplication",
+      "author": {
+       "@id": "https://endynamoo.github.io/poiesis/#author"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      },
+      "sameAs": "https://github.com/endynamoo/night-editor"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#rhapsode">Skip to the work</a>
@@ -31,6 +174,7 @@
     <a href="#opsis">Opsis</a>
     <a href="#tsushimavr">Genkō</a>
     <a href="#rubicon">Rubicon</a>
+    <a href="#night-editor">Night&nbsp;Editor</a>
     <a href="#making">Making</a>
   </nav>
   <a class="nav__cta" href="https://github.com/endynamoo" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
@@ -52,7 +196,8 @@
       </h1>
       <p class="lede reveal">
         A reader that speaks and paints books, a studio that turns them into film, two VR
-        mods you fight in with your own hands. Built end to end with Claude and
+        mods you fight in with your own hands, and an editor's desk between an AI and my
+        channel. Built end to end with Claude and
         Claude&nbsp;Code: the design, the agents, the interface, the installer, the tests.
       </p>
       <div class="hero__actions reveal">
@@ -66,7 +211,7 @@
       </p>
     </div>
 
-    <!-- the four projects, as a contents line: where each one is and how far along -->
+    <!-- the five projects, as a contents line: where each one is and how far along -->
     <nav class="hero__index" aria-label="The work">
       <ol>
         <li><a href="#rhapsode">
@@ -92,6 +237,12 @@
           <span class="hero__name">Rubicon Eyes</span>
           <span class="hero__what">makes your AC's arms your own</span>
           <span class="hero__ver">v0.1.0&#8209;rc2</span>
+        </a></li>
+        <li><a href="#night-editor">
+          <span class="hero__n">05</span>
+          <span class="hero__name">Night Editor</span>
+          <span class="hero__what">asks me before Claude edits my channel</span>
+          <span class="hero__ver">v0.1.0</span>
         </a></li>
       </ol>
     </nav>
@@ -714,11 +865,93 @@
     </div>
   </section>
 
-  <!-- 7 · the making ------------------------------------------------------ -->
+  <!-- 7 · Night Editor --------------------------------------------------- -->
+  <!-- the footage is the real window with the texts of the first three changes it made
+       on the author's own channel (2026-12-24). The pointer, the camera and the captions
+       are added, and the caption under it says so. One of the three videos is unlisted:
+       its address is not shown. The numbers are the repository's own test run of that day. -->
+  <section class="project project--night-editor" id="night-editor" aria-labelledby="night-editor-title">
+    <div class="wrap project__grid">
+
+      <div class="project__copy">
+        <p class="index reveal"><span>05</span> Night Editor</p>
+        <h2 id="night-editor-title" class="display h2 reveal">
+          Claude writes the copy.<br>I send it to print.
+        </h2>
+        <p class="body body--lead reveal">
+          An MCP server that lets Claude work on my YouTube channel, and asks me before every
+          change. The old text stands beside the new one, and nothing goes out until I press Yes.
+        </p>
+        <p class="body reveal">
+          Other servers have the AI ask in the chat. Here the AI does not do the asking: the
+          server opens a window of its own and lays the change out like a newspaper's proof,
+          the changed words marked, new links called out, hidden characters written out.
+          &ldquo;Yes&rdquo; wakes up only when every change has been on the screen.
+        </p>
+
+        <h3 class="project__label reveal">What it holds to</h3>
+        <ul class="facts facts--rows reveal">
+          <li>No answer is a No. So are Enter, Escape and a crash.</li>
+          <li>What was shown is what is sent. If the video changed in the meantime, nothing is.</li>
+          <li>A No stays a No: the same change is not asked again that day.</li>
+          <li>Every change is read back, and can be taken back.</li>
+          <li>It cannot delete. There is no such call in it.</li>
+        </ul>
+
+        <dl class="specs reveal">
+          <div><dt>Status</dt><dd>First version · v0.1.0 on 2026&#8209;12&#8209;24 · in use on my own channel</dd></div>
+          <div><dt>Tested</dt><dd>251 tests against a made&#8209;up YouTube, the real window among them · 64 safeguards broken on purpose, 64 noticed</dd></div>
+          <div><dt>Built on</dt><dd>Python · MCP · YouTube Data API · tkinter</dd></div>
+        </dl>
+
+        <a class="arrow-link reveal" href="https://github.com/endynamoo/night-editor" target="_blank" rel="noopener">
+          Night Editor on GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <p class="project__note reveal">MIT licensed. A project of its own, not made or endorsed by
+           YouTube, Google or Anthropic. What it cannot protect you from is written down in its
+           repository, too.</p>
+      </div>
+
+      <div class="project__aside">
+        <figure class="demo demo--night-editor reveal" aria-labelledby="night-editor-demo-title">
+          <div class="demo__slate">
+            <p class="demo__rec"><i aria-hidden="true"></i> Replay of real changes</p>
+            <p class="demo__meta" id="night-editor-demo-title">Night Editor · its first three changes · 0:21</p>
+          </div>
+
+          <div class="demo__frame">
+            <video class="demo__video" id="night-editor-demo" controls muted preload="none" playsinline
+                   width="1280" height="720"
+                   poster="assets/img/night-editor-poster.webp"
+                   aria-describedby="night-editor-demo-desc">
+              <source src="assets/video/night-editor.mp4" type="video/mp4">
+              <p>Your browser cannot play this file. <a href="assets/video/night-editor.mp4">Download the footage</a> (1.7&nbsp;MB).</p>
+            </video>
+            <span class="demo__scrim" aria-hidden="true"></span>
+            <button class="demo__play" type="button" id="night-editor-demo-play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+              <span>Watch the footage</span>
+            </button>
+          </div>
+
+          <figcaption class="demo__caption" id="night-editor-demo-desc">
+            <b>A replay of its first real changes.</b> The real window with the real texts: two
+            links for one video, taking them back, and a line that was out of date. After the
+            first one it read the video back and noticed that YouTube had added a language by
+            itself. The pointer, the camera and the captions are added, the waiting is cut. No
+            sound.
+          </figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8 · the making ------------------------------------------------------ -->
   <section class="making" id="making" aria-labelledby="making-title">
     <div class="wrap">
       <div class="making__head">
-        <p class="index reveal"><span>05</span> The making</p>
+        <p class="index reveal"><span>06</span> The making</p>
         <h2 id="making-title" class="display h2 reveal">Four things I'd want to see<br>if someone showed me an AI product.</h2>
         <p class="body making__by reveal">
           Every project here is built with Claude and Claude&nbsp;Code, in the open at

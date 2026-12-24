@@ -8,6 +8,8 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Added
 
+- **Night Editor is the fifth project:** an MCP server that lets Claude work on a YouTube channel and
+  asks before every change, with a replay of its first three real changes.
 - **Each VR mod has a page of its own.** [Armored Core 6 in VR](https://endynamoo.github.io/poiesis/armored-core-6-vr/)
   is Rubicon Eyes' page: clips, the full mission, what has been flown, how to get in.
   [Genkō: Fallen Tsushima](https://endynamoo.github.io/poiesis/genko/) says what a total
@@ -15,6 +17,8 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **The page says what it is to search engines:** a title and a description with the words people look
+  for, a canonical address, and the five projects as structured data.
 - **Rubicon Eyes is out,** and its section says so: the alpha's release candidate, v0.1.0-rc1,
   on 2026-12-22. Genkō's section names v0.4.1 and its mesh slicing.
 - **Rhapsode's version reads v0.4.0-beta,** the release that ships the Librarian in the

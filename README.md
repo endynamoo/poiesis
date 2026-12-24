@@ -1,7 +1,7 @@
 ﻿# Poiesis
 
 Poiesis is the portfolio site for the software I wish existed, built with Claude as the
-crew. It is one static page that presents four projects, each with footage of it working:
+crew. It is one static page that presents five projects, each with footage of it working:
 
 - **[Rhapsode](https://github.com/endynamoo/rhapsode)**, a reader that speaks books aloud,
   paints them and answers questions about them.
@@ -12,6 +12,8 @@ crew. It is one static page that presents four projects, each with footage of it
 - **[Rubicon Eyes](https://github.com/endynamoo/rubiconvr)**, a VR mod for Armored Core VI:
   Fires of Rubicon where your AC's arms are your arms. A developer preview; the alpha is
   planned for December 25, 2026.
+- **[Night Editor](https://github.com/endynamoo/night-editor)**, an MCP server that lets Claude
+  work on your YouTube channel and asks you before every change.
 
 Live at **<https://endynamoo.github.io/poiesis/>**.
 
@@ -26,7 +28,7 @@ wide window or under it on a narrow one.
 
 1. **Hero.** "I build the software I wish existed — with Claude as the crew." A WebGL quasar
    turns over drifting dust beside the headline, or in the empty band above or below it on
-   a tall window or a phone. Below it, a contents line for the four projects: what each
+   a tall window or a phone. Below it, a contents line for the five projects: what each
    one does and its version or status, each a link to its section.
 2. **The crew and the tools.** What the projects are built with, grouped by job: Claude
    Code and Claude Opus 5.5, the agent stack, the models that run on the machine, the
@@ -50,11 +52,13 @@ wide window or under it on a narrow one.
    that it runs offline only without Easy Anti-Cheat, its pace (42 merged pull requests and
    114 commits in its first two days), and the mod's own eight-second day-one clip of the
    guns firing, seen from the AC's head.
-7. **05 The making.** Four points about how the work is made, each led by its measured
+7. **05 Night Editor.** An MCP server that lets Claude work on a YouTube channel and asks before
+   every change, with a replay of the first three changes it made (0:21).
+8. **06 The making.** Four points about how the work is made, each led by its measured
    figure: Claude writes and the tests decide (14 merged pull requests in two days, 568 to
    870 tests), agents that wait for a person's Approve, a second agent reviewing the first,
    and 15% against 100% on the same 13 questions.
-8. **Close.** "Have a piece of software you keep wishing existed?" with links to the GitHub
+9. **Close.** "Have a piece of software you keep wishing existed?" with links to the GitHub
    account and to open an issue here.
 
 ## How the site is built
@@ -143,15 +147,16 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Added**
 
+- **Night Editor is the fifth project:** an MCP server that lets Claude work on a YouTube channel and asks before every change, with a replay of its first three real changes.
 - **Each VR mod has a page of its own.** [Armored Core 6 in VR](https://endynamoo.github.io/poiesis/armored-core-6-vr/) is Rubicon Eyes' page: clips, the full mission, what has been flown, how to get in. [Genkō: Fallen Tsushima](https://endynamoo.github.io/poiesis/genko/) says what a total conversion is and how to know the real one. Both answer the first questions people ask.
 
 **Changed**
 
+- **The page says what it is to search engines:** a title and a description with the words people look for, a canonical address, and the five projects as structured data.
 - **Rubicon Eyes is out,** and its section says so: the alpha's release candidate, v0.1.0-rc1, on 2026-12-22. Genkō's section names v0.4.1 and its mesh slicing.
 - **Rhapsode's version reads v0.4.0-beta,** the release that ships the Librarian in the Windows installer and the macOS DMGs.
 - **The page is redesigned on one grid.** Every section and every recording now hangs from the same left edge, and every take is set the same way: its slate, the footage, and the caption and transcript beside it on a wide window. The type scale is larger and steadier, Rhapsode's reader stays beside its copy as it scrolls, and Rhapsode's takes follow in chapters, with the Librarian on Claude second rather than last.
-- **The hero ends in a contents line** for the three projects, with what each one does and its version, so a phone, which has no section links in its header, can still jump to each. On a tall window or a phone the quasar sits in the empty band instead of behind the text.
 
-*...and 50 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 51 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->
