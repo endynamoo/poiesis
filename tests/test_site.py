@@ -310,7 +310,8 @@ class SiteTests(unittest.TestCase):
         # the status is in the copy, with the version and the date it was true on
         flat = re.sub(r"\s+", " ", block)
         lowered = flat.lower()
-        self.assertIn("release candidate", lowered, "the copy does not say it is a release candidate")
+        self.assertIn("<dd>alpha ·", lowered, "the copy does not say it is an alpha")
+        self.assertNotIn("release candidate", lowered, "the Alpha is out since 2026-12-24")
         self.assertRegex(block, r"v0\.\d\.\d on 2026&#8209;12&#8209;\d\d",
                          "the version is given without the date it was true on")
         self.assertIn("expect jank", lowered)
