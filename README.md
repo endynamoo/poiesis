@@ -39,10 +39,10 @@ wide window or under it on a narrow one.
    with citations, approvals and a Reviewer, as screenshots of one real run (0:41); and a
    Spanish voice reading an English book translated on the device (0:25), with the same
    sentence in four languages.
-4. **02 Opsis.** Eight real stills from chapter one, dissolved by scroll against a beat
-   timeline. Marked unreleased, with the time to its public beta. Then 35 seconds of alpha
-   footage cut at the narration's pauses, and "One scene, four looks": one beat rendered in
-   four art styles where only the style string changes.
+4. **02 Opsis.** The film first, 35 seconds of it with sound. Then the four sentences of Faraday's
+   it was made from, each beside its picture and leading to its place in the film. Then "One
+   scene, four looks", where only one line of text differs, and what works today beside what
+   is not done yet.
 5. **03 Genkō: Fallen Tsushima.** Formerly TsushimaVR. What the mod does, its status as a
    rolling beta with the version and its date, what you need to play it, and the mod's own
    seven-second trailer cut from the alpha, with a link to the full trailer.
@@ -66,8 +66,8 @@ wide window or under it on a narrow one.
   step: the files in the repository are the files the browser runs.
 - **No third-party origins at runtime.** No CDN, no analytics, no embeds. The display face,
   Instrument Serif, is self-hosted in `assets/fonts/`.
-- **Every animation has a still version.** The shader, the scroll reveals, the Opsis scrub
-  and the style loops follow `prefers-reduced-motion`, pause when off-screen or when the tab
+- **Every animation has a still version.** The shader, the scroll reveals and
+  the style loops follow `prefers-reduced-motion`, pause when off-screen or when the tab
   is hidden, and leave a readable page if WebGL cannot start.
 - **Measured numbers only.** Every figure on the page comes from a real run, test suite or
   recording. Takes labelled unedited are single recordings with no cuts.
@@ -77,7 +77,7 @@ wide window or under it on a narrow one.
 ```
 index.html                  the page
 assets/css/site.css         styles
-assets/js/site.js           shader, reader voice, Opsis scrub, reveals, demo takes
+assets/js/site.js           shader, reader voice, Opsis' shots, reveals, demo takes
 assets/audio/               the reader clip and its word timings
 assets/video/               the demo takes, the Opsis footage, the style loops, the VR clips
 assets/img/                 Opsis stills, posters, the social card
@@ -151,12 +151,12 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **Opsis' section is new from the ground up:** the film first, then Faraday's sentences beside the pictures they became, each leading to its place in the film, and openly what works and what is not done yet. The pinned scroll stage is gone.
 - **What was out of date is gone:** Opsis' source is public and linked, and its section no longer promises a date. Rubicon Eyes shows its Alpha's boss fight and links the film. Night Editor's numbers are today's. Two tests keep such things from coming back.
 - **Rubicon Eyes' page has two new clips:** the boss going down, and Hybrid mode beside its description, one to one or made for VR.
 - **Rubicon Eyes' page shows the Alpha's film:** a whole mission, boss and all; the first film is linked under it.
 - **The contents line and section 04 name Rubicon Eyes' Alpha,** v0.1.0 of 2026-12-24, with its two modes, Hybrid and Motion.
-- **Night Editor's section is that of v0.2.1:** pictures, uploads and publishing, and its research note on walling off what a program does not need.
 
-*...and 56 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 57 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->
