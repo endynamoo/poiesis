@@ -17,6 +17,8 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **Opsis' section is new from the ground up:** the film first, then Faraday's sentences beside the pictures they became,
+  each leading to its place in the film, and openly what works and what is not done yet. The pinned scroll stage is gone.
 - **What was out of date is gone:** Opsis' source is public and linked, and its section no longer promises a date. Rubicon
   Eyes shows its Alpha's boss fight and links the film. Night Editor's numbers are today's. Two tests keep such things from
   coming back.

@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=25">
+<link rel="stylesheet" href="assets/css/site.css?v=26">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -504,135 +504,89 @@
     </div>
   </section>
 
-  <!-- 4 · Opsis ----------------------------------------------------------- -->
-  <section class="opsis" id="opsis" aria-labelledby="opsis-title">
-    <div class="opsis__pin">
+  <!-- 4 · Opsis -----------------------------------------------------------
+       The film first, then the sentences it was made from, then the one line that decides
+       the look, then what is done and what is not. The facts are those of the repository's
+       README and docs/STATUS.md as of 2026-12-24. -->
+  <section class="film" id="opsis" aria-labelledby="opsis-title">
+    <div class="wrap">
 
-      <div class="opsis__media">
-        <img src="assets/img/frame-01.webp" alt="" class="opsis__frame is-on" data-frame="0" width="832" height="464">
-        <img src="assets/img/frame-02.webp" alt="" class="opsis__frame" data-frame="1" width="832" height="464" loading="lazy">
-        <img src="assets/img/frame-03.webp" alt="" class="opsis__frame" data-frame="2" width="832" height="464" loading="lazy">
-        <img src="assets/img/frame-04.webp" alt="" class="opsis__frame" data-frame="3" width="832" height="464" loading="lazy">
-        <img src="assets/img/frame-05.webp" alt="" class="opsis__frame" data-frame="4" width="832" height="464" loading="lazy">
-        <img src="assets/img/frame-06.webp" alt="" class="opsis__frame" data-frame="5" width="832" height="464" loading="lazy">
-        <img src="assets/img/frame-07.webp" alt="" class="opsis__frame" data-frame="6" width="832" height="464" loading="lazy">
-        <img src="assets/img/frame-08.webp" alt="" class="opsis__frame" data-frame="7" width="832" height="464" loading="lazy">
-        <div class="opsis__scrim" aria-hidden="true"></div>
-        <p class="opsis__slate" aria-hidden="true"><span id="slate-shot">SHOT 03 / 22</span><span id="slate-take">TAKE b2</span></p>
-
-        <p class="opsis__banner">
-          <i aria-hidden="true"></i>
-          <span>Pre&#8209;alpha</span>
-          <span class="opsis__banner-note">v0.1.1 · the source is public, an installer is still to come</span>
-        </p>
-      </div>
-
-      <div class="opsis__copy">
-        <p class="index"><span>02</span> Opsis</p>
-        <h2 id="opsis-title" class="display h2">
-          A book becomes<br>a film you can cut.
-        </h2>
-        <p class="body">
-          Ingest a PDF, an EPUB, a scan. Opsis segments it, storyboards each part into
-          shots and beats, and gives you a timeline instead of a log — picture, narration
-          and script on one clock.
-        </p>
-        <p class="body">
-          Re&#8209;renders never overwrite. A take sits beside the original,
-          <code>takes.json</code> says which one the film uses, and switching takes moves
-          a pointer rather than a file.
-        </p>
-        <ul class="facts">
-          <li>Beat&#8209;level editing</li>
-          <li>Region re&#8209;render</li>
-          <li>Worker outside the app</li>
-          <li>Honest assemble</li>
-        </ul>
-        <a class="arrow-link" href="https://github.com/endynamoo/opsis" target="_blank" rel="noopener">
-          Opsis on GitHub <span aria-hidden="true">↗</span>
-        </a>
-        <p class="opsis__note">Opsis is MIT like its sibling. It runs on one machine so far, mine;
-           what works and what does not is written down in its repository.</p>
-      </div>
-
-      <!-- the storyboard, swipeable where the stage is not pinned -->
-      <div class="opsis__strip" aria-label="Chapter one storyboard">
-        <figure><img src="assets/img/frame-01.webp" alt="A man in a waistcoat holding a glass instrument up to the lamplight" width="832" height="464" loading="lazy"><figcaption>03</figcaption></figure>
-        <figure><img src="assets/img/frame-02.webp" alt="An experiment under a glass dome, lit from within" width="832" height="464" loading="lazy"><figcaption>04</figcaption></figure>
-        <figure><img src="assets/img/frame-03.webp" alt="Two hands steadying a small apparatus over a brass base" width="832" height="464" loading="lazy"><figcaption>05</figcaption></figure>
-        <figure><img src="assets/img/frame-04.webp" alt="Close-up of a copper coil winding in warm light" width="832" height="464" loading="lazy"><figcaption>07</figcaption></figure>
-        <figure><img src="assets/img/frame-05.webp" alt="A worn wooden case of brass instruments" width="832" height="464" loading="lazy"><figcaption>12</figcaption></figure>
-        <figure><img src="assets/img/frame-06.webp" alt="Glowing blue particles cupped in a pair of hands" width="832" height="464" loading="lazy"><figcaption>17</figcaption></figure>
-        <figure><img src="assets/img/frame-07.webp" alt="A red plasma tube glowing inside a dark cabinet" width="832" height="464" loading="lazy"><figcaption>19</figcaption></figure>
-        <figure><img src="assets/img/frame-08.webp" alt="A brass clock face throwing a small spark" width="832" height="464" loading="lazy"><figcaption>21</figcaption></figure>
-      </div>
-
-      <div class="opsis__rail" aria-hidden="true">
-        <div class="opsis__beats" id="beats"></div>
-        <div class="opsis__head" id="playhead"></div>
-        <div class="opsis__hud">
-          <span id="hud-time">00:00</span>
-          <span class="opsis__hud-note">chapter 1 · 22 shots · assembled locally</span>
-          <span>12:03</span>
+      <header class="film__head">
+        <div>
+          <p class="index reveal"><span>02</span> Opsis</p>
+          <h2 id="opsis-title" class="display h2 reveal">A book becomes<br>a film you can cut.</h2>
         </div>
-      </div>
+        <p class="body body--lead reveal">
+          Give it a PDF, an EPUB or a scan. Opsis cuts the book into shots, paints a picture for
+          every beat, sets it in motion and lays it all on one timeline. You change what you don't
+          like. The rest stays as it is.
+        </p>
+      </header>
 
-      <p class="opsis__scroll" aria-hidden="true">scroll to play</p>
-    </div>
-  </section>
+      <figure class="demo demo--opsis reveal" aria-labelledby="opsis-demo-title">
+        <div class="demo__slate">
+          <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Alpha footage</p>
+          <p class="demo__meta" id="opsis-demo-title">Faraday, 1831 · four of the first chapter's 22 shots · 0:35 · with sound</p>
+        </div>
 
-  <!-- real footage from the pipeline, cut down: 4 shots out of the 22 that made
-       chapter one. Alpha, so it says so. Kept outside .opsis, whose 420vh track
-       exists to hold the pinned stage. -->
-  <div class="wrap chapters chapters--opsis">
-    <figure class="demo demo--opsis reveal" aria-labelledby="opsis-demo-title">
-      <div class="demo__slate">
-        <p class="demo__rec demo__rec--alpha"><i aria-hidden="true"></i> Alpha footage</p>
-        <p class="demo__meta" id="opsis-demo-title">Opsis · chapter one, shots 03 · 07 · 12 · 17 · 0:35</p>
-      </div>
+        <div class="demo__frame">
+          <video class="demo__video" id="opsis-demo" controls preload="none" playsinline
+                 width="1024" height="576"
+                 poster="assets/img/opsis-demo-poster.webp"
+                 aria-describedby="opsis-demo-desc">
+            <source src="assets/video/opsis-demo.mp4" type="video/mp4">
+            <p>Your browser cannot play this file. <a href="assets/video/opsis-demo.mp4">Download the footage</a> (2.7&nbsp;MB).</p>
+          </video>
+          <span class="demo__scrim" aria-hidden="true"></span>
+          <button class="demo__play" type="button" id="opsis-demo-play">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
+            <span>Watch the film</span>
+          </button>
+        </div>
 
-      <div class="demo__frame">
-        <video class="demo__video" id="opsis-demo" controls preload="none" playsinline
-               width="1024" height="576"
-               poster="assets/img/opsis-demo-poster.webp"
-               aria-describedby="opsis-demo-desc">
-          <source src="assets/video/opsis-demo.mp4" type="video/mp4">
-          <p>Your browser cannot play this file. <a href="assets/video/opsis-demo.mp4">Download the footage</a> (2.7&nbsp;MB).</p>
-        </video>
-        <span class="demo__scrim" aria-hidden="true"></span>
-        <button class="demo__play" type="button" id="opsis-demo-play">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
-          <span>Watch the footage</span>
-        </button>
-      </div>
+        <figcaption class="demo__caption" id="opsis-demo-desc">
+          <b>Alpha footage.</b> Michael Faraday's own words from 1831, read as he wrote them. Stills by
+          FLUX.2&nbsp;klein, motion by Wan&nbsp;2.2, voice by Chatterbox&nbsp;Turbo, all on one graphics
+          card at home. It was made with the scripts Opsis grew out of. Opsis itself has rendered stills
+          and motion since; the voice is still to come.
+        </figcaption>
+      </figure>
 
-      <figcaption class="demo__caption" id="opsis-demo-desc">
-        <b>Alpha footage.</b> Four shots from the twenty-two that make the first chapter —
-        rendered by this pipeline on one AMD card, not a mock-up. Keyframes painted with
-        FLUX.2&nbsp;klein, motion generated with Wan&nbsp;2.2, narration spoken by
-        Chatterbox&nbsp;Turbo: every frame and every word stayed on the machine. The source is
-        Faraday's own 1831 <i>Experimental Researches</i>, read verbatim, and each cut lands in
-        the pause between sentences so no thought is left half-spoken.
-      </figcaption>
-
-      <details class="demo__transcript">
-        <summary>What is on screen, shot by shot</summary>
-        <ol>
-          <li><b>0:00 – 0:07</b> — shot 03. A copper disc turns beside a flat spiral coil; sparks flicker along the edge. <i>“Certain effects of the induction of electrical currents have already been recognised…”</i></li>
-          <li><b>0:07 – 0:20</b> — shot 07. The coil under a glass dome, its field pulsing as a magnet slides closer. <i>“I lately arrived at positive results…”</i></li>
-          <li><b>0:20 – 0:27</b> — shot 12. A helix wired to a galvanometer and a ten-plate battery, the needle stubbornly still. <i>“Yet not the slightest sensible reflection of the galvanometer-needle could be observed.”</i></li>
-          <li><b>0:27 – 0:35</b> — shot 17. A hundred-plate battery, and the needle finally moves. <i>“One of these helices was connected with a galvanometer…”</i></li>
+      <div class="film__pages">
+        <h3 class="project__label reveal">From the page to the picture</h3>
+        <ol class="film__shots reveal">
+          <li>
+            <button class="film__shot" type="button" data-at="0">
+              <img src="assets/img/opsis-shot-03.webp" alt="Faraday looks at a copper disc that throws sparks beside a spiral coil" width="640" height="360" loading="lazy">
+              <q>Certain effects of the induction of electrical currents have already been recognised…</q>
+              <span>shot 03 · 0:00</span>
+            </button>
+          </li>
+          <li>
+            <button class="film__shot" type="button" data-at="7">
+              <img src="assets/img/opsis-shot-07.webp" alt="Faraday under a glass dome, a small coil glowing in his hand" width="640" height="360" loading="lazy">
+              <q>I lately arrived at positive results…</q>
+              <span>shot 07 · 0:07</span>
+            </button>
+          </li>
+          <li>
+            <button class="film__shot" type="button" data-at="20">
+              <img src="assets/img/opsis-shot-12.webp" alt="Faraday leans on his bench and waits; nothing moves" width="640" height="360" loading="lazy">
+              <q>Yet not the slightest sensible reflection of the galvanometer-needle could be observed.</q>
+              <span>shot 12 · 0:20</span>
+            </button>
+          </li>
+          <li>
+            <button class="film__shot" type="button" data-at="27">
+              <img src="assets/img/opsis-shot-17.webp" alt="Faraday touches a stack of copper plates, and light jumps to the needle" width="640" height="360" loading="lazy">
+              <q>One of these helices was connected with a galvanometer…</q>
+              <span>shot 17 · 0:27</span>
+            </button>
+          </li>
         </ol>
-        <p>Each shot is one continuous take from the video model, 12 to 31 seconds long; these are
-        the whole sentences at the seams, cut where the narration itself pauses, so the voice
-        finishes before the picture changes. Nothing in the frame is composited or retouched
-        afterwards — the polish pass redraws each still from itself, and the takes are kept,
-        which is why re-renders never overwrite.</p>
-      </details>
-    </figure>
+        <p class="film__hint">Each sentence is Faraday's. Choose one to see what became of it.</p>
+      </div>
 
-    <!-- the look is a field, not a model: one beat, four style strings, same
-         seed. Rendered on this machine by tools/make_style_variants.py. -->
     <figure class="styles reveal" aria-labelledby="styles-title">
       <div class="demo__slate">
         <p class="demo__rec"><i aria-hidden="true"></i> One scene, four looks</p>
@@ -675,17 +629,48 @@
       </div>
 
       <figcaption class="demo__caption">
-        The art style is not baked into the model. It is a field on the project — one line of
-        text the director writes — and every keyframe is composed as <i>identity + style +
-        scene</i>; the same line is handed to the motion model, and the director is told not to
-        invent a colour the style does not name. Change the line, re-render the part, and the
-        same beat comes back as a different film. These four are one beat of chapter one, in
-        motion: same keyframe composition, same seed, same size, four steps, same identity —
-        only the style string differs, and only the style string decides the look. Generated
-        here, on this card, by the same code path the app's motion job runs.
+        <b>The look is one line of text in the project.</b> Four times the same moment, the same seed and
+        the same size; only that line differs. Change it, render again, and the scene comes back as
+        another film.
       </figcaption>
     </figure>
-  </div>
+
+      <div class="film__state">
+        <div>
+          <h3 class="project__label reveal">Works today</h3>
+          <ul class="facts facts--rows reveal">
+            <li>Books come in as PDF, scan, EPUB, Word, web page or plain text.</li>
+            <li>Picture, voice and script lie on one timeline, on one clock.</li>
+            <li>A new take never overwrites the old one. Going back is one click.</li>
+            <li>One line of text decides the look of the whole film.</li>
+            <li>Rendering goes on when the window is closed.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="project__label reveal">Not done yet</h3>
+          <ul class="facts facts--rows film__open reveal">
+            <li>The voice: written and tested, but it has not spoken inside Opsis yet.</li>
+            <li>Long moments: a clip ends after 6 seconds, and is slowed down to fill more.</li>
+            <li>Progress for each shot while a film is put together.</li>
+            <li>An installer. So far it has run on one machine, mine.</li>
+          </ul>
+        </div>
+      </div>
+
+      <dl class="specs reveal">
+        <div><dt>Status</dt><dd>Pre&#8209;alpha · v0.1.1 on 2026&#8209;11&#8209;17 · the source is public</dd></div>
+        <div><dt>Measured</dt><dd>One chapter: 22 shots, 59 beats, 6:53 · about 7 seconds for a still, 6 minutes for a beat in motion</dd></div>
+        <div><dt>Runs on</dt><dd>Windows&nbsp;11 · one AMD RX&nbsp;9070&nbsp;XT with 16&nbsp;GB · nothing leaves the machine unless you choose Claude as the writer</dd></div>
+        <div><dt>Built on</dt><dd>Python · FLUX.2&nbsp;klein · Wan&nbsp;2.2 · Chatterbox&nbsp;Turbo · ffmpeg · 605 tests</dd></div>
+      </dl>
+
+      <a class="arrow-link reveal" href="https://github.com/endynamoo/opsis" target="_blank" rel="noopener">
+        Opsis on GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <p class="project__note reveal">MIT licensed, like its sibling Rhapsode: one reads a book aloud, the
+         other stages it.</p>
+    </div>
+  </section>
 
   <!-- 5 · Genkō: Fallen Tsushima, formerly TsushimaVR --------------------- -->
   <!-- the footage is the mod's own alpha trailer cut (assets/trailer.gif in the
@@ -1036,6 +1021,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=14" defer></script>
+<script src="assets/js/site.js?v=15" defer></script>
 </body>
 </html>

@@ -195,8 +195,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(block.count("<video"), len(looks), "a style tile is not video")
 
         # the mechanism, stated where a reader sees it
-        for claim in ("identity + style", "field on the project"):
-            self.assertIn(claim, block, "the demo does not say how style works")
+        for claim in ("one line of text in the project", "only that line differs"):
+            self.assertIn(claim, re.sub(r"\s+", " ", block), "the demo does not say how style works")
 
     def test_the_translation_block_shows_the_rendered_samples(self):
         """The four translations must be the ones the tool wrote, not retyped ones."""
@@ -231,6 +231,24 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f"github.com/endynamoo/{name}", source, f"{name}: no link to its source")
         for old in ("opens with the beta", "opens with its beta", "follows at beta"):
             self.assertNotIn(old, source)
+
+    def test_the_opsis_section_says_what_is_done_and_what_is_not(self):
+        """Opsis is a pre-alpha. The film on the page was made with the scripts it grew out of,
+        its own voice has not spoken yet, and the section says both."""
+        source = INDEX.read_text(encoding="utf-8")
+        start = source.index('<section class="film" id="opsis"')
+        block = source[start:source.index("</section>", start)]
+        flat = re.sub(r"\s+", " ", block)
+        self.assertIn("It was made with the scripts Opsis grew out of", flat)
+        self.assertIn("the voice is still to come", flat)
+        self.assertIn("Not done yet", flat)
+        self.assertRegex(block, r"<dd>Pre&#8209;alpha · v0\.\d\.\d on 2026&#8209;\d\d&#8209;\d\d")
+        shots = re.findall(r'data-at="(\d+)">\s*<img src="(assets/img/opsis-shot-\d\d\.webp)" alt="([^"]+)"', block)
+        self.assertEqual(len(shots), 4)
+        self.assertEqual([int(s[0]) for s in shots], sorted(int(s[0]) for s in shots))
+        for _, image, alt in shots:
+            self.assertLess((ROOT / image).stat().st_size, 60_000, "a still should stay light")
+            self.assertGreater(len(alt), 20, "a picture without words for those who cannot see it")
 
     def test_no_promise_that_goes_stale_by_itself(self):
         """"In about two weeks" is wrong two weeks later, and nobody notices."""

@@ -8,11 +8,6 @@
   const finePointer = window.matchMedia("(pointer: fine)");
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
-  const mmss = (s) => {
-    s = Math.max(0, Math.round(s));
-    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  };
-
   const state = { y: window.scrollY, vh: window.innerHeight, docH: 0, t0: performance.now() };
   const measure = () => {
     state.vh = window.innerHeight;
@@ -557,55 +552,25 @@ void main(){
     });
   }
 
-  /* — 4 · Opsis: scroll scrub -------------------------------------------- */
-  const opsis = document.querySelector(".opsis");
-  const pinned = window.matchMedia("(min-width: 901px) and (min-height: 861px)");
-  const frames = Array.from(document.querySelectorAll(".opsis__frame"));
-  const beatsEl = document.getElementById("beats");
-  const playhead = document.getElementById("playhead");
-  const hudTime = document.getElementById("hud-time");
-  const slateShot = document.getElementById("slate-shot");
-  const slateTake = document.getElementById("slate-take");
-  const TOTAL = 12 * 60 + 3;
-
-  const BEAT_WIDTHS = [5, 3, 6, 4, 7, 3, 5, 4, 6, 3, 5, 5, 3, 6, 4, 5, 3, 6, 4, 5, 4, 4];
-  if (beatsEl) {
-    BEAT_WIDTHS.forEach((w, i) => {
-      const b = document.createElement("i");
-      b.style.flex = w + " 1 0";
-      if (i === 8 || i === 15) b.className = "void";
-      beatsEl.appendChild(b);
+  /* — 4 · Opsis: a sentence leads to its shot ------------------------------ */
+  const film = document.getElementById("opsis-demo");
+  const shots = Array.from(document.querySelectorAll(".film__shot"));
+  shots.forEach((shot) => {
+    shot.addEventListener("click", () => {
+      if (!film) return;
+      const go = () => { film.currentTime = Number(shot.dataset.at); };
+      // before it can play, a browser does not know how far it may jump, and lands somewhere else
+      if (film.readyState > 2) go(); else film.addEventListener("canplay", go, { once: true });
+      film.play().catch(() => {});
+      film.scrollIntoView({ block: "center", behavior: reduced.matches ? "auto" : "smooth" });
     });
-  }
-  const beats = beatsEl ? Array.from(beatsEl.children) : [];
-  const SHOTS = [3, 4, 5, 7, 12, 17, 19, 21];
-  const TAKES = ["b2", "b1", "b0", "b1", "b2", "b2", "b0", "b0"];
-  let activeFrame = 0, activeBeat = 0;
-
-  function updateOpsis() {
-    if (!opsis || !frames.length) return;
-    if (reduced.matches || !pinned.matches) return;
-    const rect = opsis.getBoundingClientRect();
-    const span = opsis.offsetHeight - state.vh;
-    const progress = clamp(-rect.top / Math.max(1, span), 0, 1);
-
-    const idx = Math.min(frames.length - 1, Math.floor(progress * frames.length));
-    if (idx !== activeFrame) {
-      frames[activeFrame].classList.remove("is-on");
-      frames[idx].classList.add("is-on");
-      activeFrame = idx;
-      if (slateShot) slateShot.textContent = "SHOT " + String(SHOTS[idx]).padStart(2, "0") + " / 22";
-      if (slateTake) slateTake.textContent = "TAKE " + TAKES[idx];
-    }
-
-    const beat = Math.min(beats.length - 1, Math.floor(progress * beats.length));
-    if (beat !== activeBeat) {
-      beats.forEach((b, i) => b.classList.toggle("past", i <= beat && !b.classList.contains("void")));
-      activeBeat = beat;
-    }
-
-    if (playhead) playhead.style.left = (progress * 100).toFixed(3) + "%";
-    if (hudTime) hudTime.textContent = mmss(progress * TOTAL);
+  });
+  if (film) {
+    film.addEventListener("timeupdate", () => {
+      const now = shots.filter((s) => Number(s.dataset.at) <= film.currentTime + 0.05).pop();
+      shots.forEach((s) => s.classList.toggle("is-on", s === now && !film.paused));
+    });
+    film.addEventListener("pause", () => shots.forEach((s) => s.classList.remove("is-on")));
   }
 
   /* — 5 · nav, rail, hero parallax --------------------------------------- */
@@ -649,7 +614,6 @@ void main(){
   function tick(now) {
     const time = (now - state.t0) / 1000;
     updateScrollUI();
-    updateOpsis();
     if (!reduced.matches) {
       // the quasar only spends frames while the hero is on screen
       if (heroVisible) drawShader(time);
@@ -691,10 +655,9 @@ void main(){
   let resizeTimer;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { measure(); resizeShader(); updateOpsis(); }, 150);
+    resizeTimer = setTimeout(() => { measure(); resizeShader(); }, 150);
   }, { passive: true });
 
   updateScrollUI();
-  updateOpsis();
   requestAnimationFrame(tick);
 })();

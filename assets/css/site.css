@@ -649,64 +649,7 @@ figure { margin: 0; }
 @media (min-width: 1000px) {
   .styles > .demo__caption { columns: 2; column-gap: clamp(2rem, 4vw, 3.5rem); }
 }
-
-/* 4 · Opsis -------------------------------------------------------------- */
-.opsis { position: relative; height: 420vh; background: #07070d; }
-.opsis__pin {
-  position: sticky; top: 0; height: 100svh; overflow: hidden;
-}
-.opsis__media { position: absolute; inset: 0; }
-.opsis__frame {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0;
-  transform: scale(1.06);
-  transition: opacity .9s ease, transform 1.6s var(--ease);
-  filter: saturate(.92) contrast(1.04);
-}
-.opsis__frame.is-on { opacity: 1; transform: scale(1); }
-.opsis__scrim {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, rgba(7, 7, 13, .94) 0%, rgba(7, 7, 13, .8) 34%, rgba(7, 7, 13, .12) 68%, rgba(7, 7, 13, .5) 100%),
-    linear-gradient(180deg, rgba(7, 7, 13, .8) 0%, transparent 28%, transparent 62%, rgba(7, 7, 13, .92) 100%);
-}
-.opsis__slate {
-  position: absolute; top: calc(var(--nav-h) + 28px); right: var(--gutter);
-  display: flex; gap: 1rem;
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .16em;
-  color: var(--paper-45);
-}
-.opsis__slate span:first-child { color: var(--paper); }
-.opsis__banner {
-  position: absolute; z-index: 3; top: calc(var(--nav-h) + 56px); right: var(--gutter);
-  display: inline-flex; align-items: center; gap: .55rem;
-  margin: 0; padding: .45rem .95rem; border-radius: 999px;
-  border: 1px solid rgba(139, 123, 255, .45);
-  background: rgba(10, 7, 22, .55);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--paper);
-}
-.opsis__banner i {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 10px 2px rgba(139, 123, 255, .55);
-  animation: beacon 2.6s ease-in-out infinite;
-}
-.opsis__banner-note { color: var(--paper-70); }
 @keyframes beacon { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-.opsis__copy {
-  position: relative; z-index: 2;
-  width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto;
-  padding-top: calc(var(--nav-h) + clamp(1.5rem, 5vh, 4.5rem));
-  max-width: var(--wrap);
-}
-.opsis__copy > * { max-width: 34rem; }
-.opsis__copy .h2 { margin-bottom: 1.4rem; font-size: clamp(2.15rem, 1rem + 3.2vw, 3.6rem); }
-.opsis__copy .body { color: rgba(236, 233, 248, .78); }
-.opsis__note {
-  margin: 1rem 0 0;
-  font-size: .86rem; line-height: 1.6; color: var(--paper-45);
-}
 
 /* what the editor does, as a short list rather than pills */
 .facts {
@@ -723,51 +666,8 @@ figure { margin: 0; }
   content: ""; width: 10px; height: 1px; background: var(--accent); flex: none;
 }
 
-.opsis__rail {
-  position: absolute; inset: auto var(--gutter) 2.6rem; z-index: 3;
-  height: 46px;
-}
-.opsis__beats {
-  position: absolute; inset: 0 0 18px; display: flex; gap: 3px;
-}
-.opsis__beats i {
-  display: block; height: 100%; flex: 1 1 0; border-radius: 2px;
-  background: rgba(236, 233, 248, .16);
-  transition: background .4s;
-}
-.opsis__beats i.past { background: rgba(139, 123, 255, .40); }
-.opsis__beats i.void {
-  background: repeating-linear-gradient(135deg, rgba(236, 233, 248, .16) 0 3px, transparent 3px 7px);
-}
-.opsis__head {
-  position: absolute; top: -6px; bottom: 12px; left: 0; width: 1px;
-  background: var(--paper);
-  box-shadow: 0 0 12px 1px rgba(236, 233, 248, .5);
-}
-.opsis__head::before {
-  content: ""; position: absolute; top: -4px; left: -3px;
-  width: 7px; height: 7px; background: var(--paper); transform: rotate(45deg);
-}
-.opsis__hud {
-  position: absolute; inset: auto 0 0; display: flex; align-items: baseline; gap: 1rem;
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .14em;
-  color: var(--paper-70); font-variant-numeric: tabular-nums;
-}
-.opsis__hud-note {
-  margin-left: auto; color: var(--paper-45); letter-spacing: .12em;
-}
-.opsis__scroll {
-  position: absolute; right: var(--gutter); top: 50%;
-  transform: rotate(90deg) translateX(50%); transform-origin: right center;
-  font-size: .64rem; letter-spacing: .28em; text-transform: uppercase;
-  color: var(--paper-45);
-}
-
 /* the storyboard strip: only where the stage is not pinned -------------- */
-.opsis__strip { display: none; }
 
-/* Opsis's footage and the four looks, after the pinned stage */
-.chapters--opsis { margin-top: 0; padding: var(--space-block) 0 var(--space-section); }
 
 /* 5 · Genkō -------------------------------------------------------------- */
 /* Cold rather than violet behind it, so the third project reads as its own
@@ -975,52 +875,6 @@ figure { margin: 0; }
   .hero__name { font-size: 1.3rem; }
 }
 
-/* The pinned stage needs room in both directions. On a narrow or a short
-   window it stops being a stage and becomes a plate: still, storyboard,
-   copy, timeline, in that order. */
-@media (max-width: 900px), (max-height: 860px) {
-  .opsis { height: auto; }
-  .opsis__pin { position: static; height: auto; overflow: visible; padding: 6rem 0 5rem; }
-  .opsis__media { position: relative; inset: auto; height: 58vh; margin-bottom: -6rem; }
-  .opsis__frame { object-position: 50% 32%; }
-  .opsis__scrim {
-    background: linear-gradient(180deg, rgba(7, 7, 13, .3), rgba(7, 7, 13, .96) 76%, #07070d 100%);
-  }
-  .opsis__slate { top: 1.25rem; }
-  /* the banner sits in the dark foot of the still, not across a face */
-  .opsis__banner { top: auto; bottom: 7.5rem; left: var(--gutter); right: auto; }
-  .opsis__copy { padding-top: 0; max-width: none; }
-  .opsis__copy > * { max-width: 38rem; }
-  .opsis__rail { position: relative; inset: auto; margin: 3rem auto 0; width: min(var(--wrap), 100% - var(--gutter) * 2); }
-  .opsis__scroll { display: none; }
-  .opsis__hud-note { display: none; }
-  .opsis__hud { justify-content: space-between; }
-
-  .opsis__strip {
-    display: flex; gap: .6rem; overflow-x: auto;
-    scroll-padding-inline: var(--gutter);
-    margin: 2.6rem calc(var(--gutter) * -1) 0;
-    padding: 0 var(--gutter) 1rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .opsis__strip::-webkit-scrollbar { display: none; }
-  .opsis__strip figure {
-    flex: 0 0 auto; width: 68vw; max-width: 320px; margin: 0;
-    position: relative;
-  }
-  .opsis__strip img {
-    width: 100%; height: auto; border-radius: 6px;
-    border: 1px solid var(--paper-10);
-  }
-  .opsis__strip figcaption {
-    position: absolute; left: .5rem; bottom: .45rem;
-    font-family: var(--mono); font-size: .6rem; letter-spacing: .12em;
-    color: var(--paper-70);
-    padding: .1rem .35rem; border-radius: 3px; background: rgba(7, 7, 13, .6);
-  }
-}
-
 @media (max-width: 640px) {
   :root { --nav-h: 60px; }
   /* a phone's hero has no empty band beside the headline, so it gets one
@@ -1048,8 +902,6 @@ figure { margin: 0; }
   .receipt, .receipt:nth-child(even) { padding-left: 0; padding-right: 0; border-left: 0; }
   .receipt:nth-last-child(-n+2) { border-bottom: 1px solid var(--paper-10); }
   .receipt:last-child { border-bottom: 0; }
-  .opsis__media { height: 46vh; }
-  .opsis__beats { gap: 2px; }
   .foot__inner { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1066,22 +918,51 @@ figure { margin: 0; }
   }
   .grain { animation: none; }
   .hero__stage { opacity: 1; }
-  .opsis { height: auto; }
-  .opsis__pin { position: static; height: auto; overflow: visible; padding: 6rem 0 4rem; }
-  .opsis__media { position: relative; inset: auto; height: 56vh; margin-bottom: -5rem; }
-  .opsis__scrim {
-    background: linear-gradient(180deg, rgba(7, 7, 13, .25), rgba(7, 7, 13, .96) 78%, #07070d 100%);
-  }
-  .opsis__slate { top: 1.25rem; }
-  .opsis__banner { top: auto; bottom: 6.5rem; left: var(--gutter); right: auto; }
-  .opsis__copy { padding-top: 0; }
-  .opsis__copy > * { max-width: 40rem; }
-  .opsis__rail {
-    position: relative; inset: auto; margin: 3rem auto 0;
-    width: min(var(--wrap), 100% - var(--gutter) * 2);
-  }
-  .opsis__frame { transform: none; object-position: 50% 32%; }
-  .opsis__frame:not(.is-on) { display: none; }
-  .opsis__scroll { display: none; }
   .reader, .reader:hover { transform: none; }
+}
+
+/* — Opsis: the film, and what it was made from ------------------------------- */
+.film { padding: var(--space-section) 0; border-top: 1px solid var(--paper-10); }
+.film__head {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end;
+  gap: clamp(2rem, 5vw, 5rem); margin-bottom: clamp(2.25rem, 5vh, 3.5rem);
+}
+.film__head .h2 { margin-bottom: 0; }
+.film__head .body { margin: 0; }
+.film__pages { margin-top: var(--space-block); }
+.film__shots {
+  list-style: none; margin: 1.4rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.75rem);
+}
+.film__shot {
+  display: grid; gap: .95rem; width: 100%; height: 100%; align-content: start; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.film__shot img {
+  display: block; width: 100%; height: auto; border-radius: 10px; opacity: .84;
+  box-shadow: 0 0 0 1px var(--paper-10); transition: opacity .3s, box-shadow .3s;
+}
+.film__shot q {
+  font-family: var(--serif); font-size: 1.22rem; line-height: 1.34; color: var(--paper-80);
+  quotes: "\201c" "\201d"; text-wrap: pretty; transition: color .3s;
+}
+.film__shot span { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; color: var(--paper-45); }
+.film__shot:hover img, .film__shot.is-on img { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+.film__shot:hover q, .film__shot.is-on q { color: var(--paper); }
+.film__shot:focus-visible { outline: 2px solid var(--cold); outline-offset: 6px; border-radius: 10px; }
+.film__hint { margin: 1.5rem 0 0; font-size: .86rem; color: var(--paper-45); }
+.film .styles { margin-top: var(--space-block); }
+.film .styles > .demo__caption { columns: 1; max-width: 62ch; }
+.film__state {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem);
+  margin-top: var(--space-block);
+}
+.film__open li { color: var(--paper-70); }
+.film__open li::before { background: var(--paper-45); }
+@media (max-width: 900px) {
+  .film__head, .film__state { grid-template-columns: 1fr; }
+  .film__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .film__shots { grid-template-columns: 1fr; gap: 1.9rem; }
 }
