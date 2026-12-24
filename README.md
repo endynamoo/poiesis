@@ -151,12 +151,12 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **Night Editor 0.3.0:** it writes comments and answers now, and the section has its new numbers.
 - **Opsis' section is new from the ground up:** the film first, then Faraday's sentences beside the pictures they became, each leading to its place in the film, and openly what works and what is not done yet. The pinned scroll stage is gone.
 - **What was out of date is gone:** Opsis' source is public and linked, and its section no longer promises a date. Rubicon Eyes shows its Alpha's boss fight and links the film. Night Editor's numbers are today's. Two tests keep such things from coming back.
 - **Rubicon Eyes' page has two new clips:** the boss going down, and Hybrid mode beside its description, one to one or made for VR.
 - **Rubicon Eyes' page shows the Alpha's film:** a whole mission, boss and all; the first film is linked under it.
-- **The contents line and section 04 name Rubicon Eyes' Alpha,** v0.1.0 of 2026-12-24, with its two modes, Hybrid and Motion.
 
-*...and 57 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 58 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->
