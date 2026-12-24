@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://endynamoo.github.io/poiesis/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=24">
+<link rel="stylesheet" href="assets/css/site.css?v=25">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -236,13 +236,13 @@
           <span class="hero__n">04</span>
           <span class="hero__name">Rubicon Eyes</span>
           <span class="hero__what">makes your AC's arms your own</span>
-          <span class="hero__ver">v0.1.0&#8209;rc2</span>
+          <span class="hero__ver">v0.1.0&#8209;alpha</span>
         </a></li>
         <li><a href="#night-editor">
           <span class="hero__n">05</span>
           <span class="hero__name">Night Editor</span>
           <span class="hero__what">asks me before Claude edits my channel</span>
-          <span class="hero__ver">v0.1.0</span>
+          <span class="hero__ver">v0.2.1</span>
         </a></li>
       </ol>
     </nav>
@@ -774,7 +774,7 @@
   <!-- 6 · Rubicon Eyes ---------------------------------------------------- -->
   <!-- the footage is the mod's own day-one clip (assets/weapon-firing.gif in the
        rubiconvr repository), re-encoded to mp4. Every claim below is from that
-       repository's README and its v0.1.0-rc2 release as of 2026-12-23. The first
+       repository's README and its v0.1.0 release as of 2026-12-24. The first
        version anyone can download, a release candidate of the alpha, so it says so,
        with the version and its date, because both move. -->
   <section class="project project--rubicon" id="rubicon" aria-labelledby="rubicon-title">
@@ -813,7 +813,7 @@
         </ul>
 
         <dl class="specs reveal">
-          <div><dt>Status</dt><dd>Alpha release candidate · v0.1.0&#8209;rc2 on 2026&#8209;12&#8209;23 · first commit 2026&#8209;12&#8209;21</dd></div>
+          <div><dt>Status</dt><dd>Alpha · v0.1.0 on 2026&#8209;12&#8209;24 · first commit 2026&#8209;12&#8209;21</dd></div>
           <div><dt>You need</dt><dd>The game on PC · an OpenXR headset with motion controllers · offline play, without Easy Anti&#8209;Cheat</dd></div>
           <div><dt>Built on</dt><dd>C++ · Direct3D&nbsp;12 · OpenXR · Genkō's plumbing</dd></div>
           <div><dt>Made in</dt><dd>20.5 working hours, up to its first version</dd></div>
@@ -880,7 +880,8 @@
         </h2>
         <p class="body body--lead reveal">
           An MCP server that lets Claude work on my YouTube channel, and asks me before every
-          change. The old text stands beside the new one, and nothing goes out until I press Yes.
+          change: words, pictures, uploads, and who can see a video. The old stands beside the
+          new, a new video plays right there, and nothing goes out until I press Yes.
         </p>
         <p class="body reveal">
           Other servers have the AI ask in the chat. Here the AI does not do the asking: the
@@ -894,18 +895,22 @@
           <li>No answer is a No. So are Enter, Escape and a crash.</li>
           <li>What was shown is what is sent. If the video changed in the meantime, nothing is.</li>
           <li>A No stays a No: the same change is not asked again that day.</li>
-          <li>Every change is read back, and can be taken back.</li>
+          <li>Every change is read back, and all but an upload can be taken back.</li>
+          <li>An upload is always private. Going public is a question of its own.</li>
           <li>It cannot delete. There is no such call in it.</li>
         </ul>
 
         <dl class="specs reveal">
-          <div><dt>Status</dt><dd>First version · v0.1.0 on 2026&#8209;12&#8209;24 · in use on my own channel</dd></div>
-          <div><dt>Tested</dt><dd>251 tests against a made&#8209;up YouTube, the real window among them · 64 safeguards broken on purpose, 64 noticed</dd></div>
+          <div><dt>Status</dt><dd>v0.2.1 on 2026&#8209;12&#8209;24 · in use on my own channel</dd></div>
+          <div><dt>Tested</dt><dd>426 tests against a made&#8209;up YouTube, the real window among them · 106 safeguards broken on purpose, 106 noticed</dd></div>
           <div><dt>Built on</dt><dd>Python · MCP · YouTube Data API · tkinter</dd></div>
         </dl>
 
         <a class="arrow-link reveal" href="https://github.com/endynamoo/night-editor" target="_blank" rel="noopener">
           Night Editor on GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a class="arrow-link reveal" href="https://github.com/endynamoo/night-editor/blob/main/docs/WALLS.md" target="_blank" rel="noopener">
+          Research note: wall off what you do not need <span aria-hidden="true">↗</span>
         </a>
         <p class="project__note reveal">MIT licensed. A project of its own, not made or endorsed by
            YouTube, Google or Anthropic. What it cannot protect you from is written down in its

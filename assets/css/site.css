@@ -246,6 +246,7 @@ code { font-family: var(--mono); font-size: .88em; color: var(--paper-70); }
   color: var(--paper); border-bottom: 1px solid var(--paper-22);
   transition: border-color .3s, gap .3s var(--ease), color .3s;
 }
+.arrow-link:has(+ .arrow-link) { margin-right: 1.6rem; }
 .arrow-link:hover { border-color: var(--accent); gap: .85rem; color: var(--accent); }
 
 /* 1 · hero --------------------------------------------------------------- */
