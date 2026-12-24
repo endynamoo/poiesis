@@ -152,11 +152,11 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **Rubicon Eyes' page is the Alpha's:** the two play modes, Hybrid and Motion, version 0.1.0, and an answer for those who want no motion controls.
 - **The page says what it is to search engines:** a title and a description with the words people look for, a canonical address, and the five projects as structured data.
 - **Rubicon Eyes is out,** and its section says so: the alpha's release candidate, v0.1.0-rc1, on 2026-12-22. Genkō's section names v0.4.1 and its mesh slicing.
 - **Rhapsode's version reads v0.4.0-beta,** the release that ships the Librarian in the Windows installer and the macOS DMGs.
-- **The page is redesigned on one grid.** Every section and every recording now hangs from the same left edge, and every take is set the same way: its slate, the footage, and the caption and transcript beside it on a wide window. The type scale is larger and steadier, Rhapsode's reader stays beside its copy as it scrolls, and Rhapsode's takes follow in chapters, with the Librarian on Claude second rather than last.
 
-*...and 51 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 52 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->
