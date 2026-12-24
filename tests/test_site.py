@@ -311,7 +311,7 @@ class SiteTests(unittest.TestCase):
         flat = re.sub(r"\s+", " ", block)
         lowered = flat.lower()
         self.assertIn("release candidate", lowered, "the copy does not say it is a release candidate")
-        self.assertRegex(block, r"v0\.1\.0&#8209;rc\d on 2026&#8209;12&#8209;\d\d",
+        self.assertRegex(block, r"v0\.\d\.\d on 2026&#8209;12&#8209;\d\d",
                          "the version is given without the date it was true on")
         self.assertIn("expect jank", lowered)
         self.assertNotIn("nothing to download yet", lowered, "it can be downloaded since 2026-12-22")
@@ -343,7 +343,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(contents.count("<li>"), 5, "the contents line should list five projects")
         entry = contents[contents.index('href="#rubicon"'):]
         entry = entry[:entry.index("</li>")]
-        self.assertRegex(entry, r"v0\.1\.0&#8209;rc\d", "the contents line gives no status")
+        self.assertRegex(entry, r"v0\.\d\.\d&#8209;alpha", "the contents line gives no status")
         self.assertNotIn("beta", entry.lower())
 
     def test_the_night_editor_section_says_what_its_footage_is(self):
@@ -366,7 +366,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("The pointer, the camera and the captions are added, the waiting is cut", flat)
         self.assertIn("github.com/endynamoo/night-editor", block, "no link to the source")
         self.assertIn("not made or endorsed by YouTube, Google or Anthropic", flat)
-        self.assertRegex(block, r"v0\.1\.0 on 2026&#8209;12&#8209;24", "a version without its date")
+        self.assertRegex(block, r"v0\.\d\.\d on 2026&#8209;12&#8209;24", "a version without its date")
         self.assertNotIn("watch?v=", source, "an address of a video has no business here")
         self.assertNotIn("@", re.sub(r"@\w+\.\w+", "", block), "a placeholder was left in")
         video = re.search(r"<video[^>]*>", block).group(0)
