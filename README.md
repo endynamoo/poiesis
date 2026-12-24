@@ -152,13 +152,13 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **Rubicon Eyes' page has two new clips:** the boss going down, and Hybrid mode beside its description, one to one or made for VR.
 - **Rubicon Eyes' page shows the Alpha's film:** a whole mission, boss and all; the first film is linked under it.
 - **The contents line and section 04 name Rubicon Eyes' Alpha,** v0.1.0 of 2026-12-24, with its two modes, Hybrid and Motion.
 - **Night Editor's section is that of v0.2.1:** pictures, uploads and publishing, and its research note on walling off what a program does not need.
 - **Rubicon Eyes' page is the Alpha's:** the two play modes, Hybrid and Motion, version 0.1.0, and an answer for those who want no motion controls.
 - **The page says what it is to search engines:** a title and a description with the words people look for, a canonical address, and the five projects as structured data.
-- **Rubicon Eyes is out,** and its section says so: the alpha's release candidate, v0.1.0-rc1, on 2026-12-22. Genkō's section names v0.4.1 and its mesh slicing.
 
-*...and 53 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 54 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->
