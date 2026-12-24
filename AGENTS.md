@@ -16,11 +16,11 @@ to go private again, delete the Pages site and comment out the `push` trigger in
 or every push to `main` will fail there. `python -m http.server 8137` is still the fastest way to
 review a working tree.
 
-**Opsis's repository is private until its beta,** so nothing published may link to it: the Opsis
-CTA points at the account and says the source opens with the beta.
-`tests/test_site.py::test_no_link_points_at_a_repository_that_is_not_public` fails if the link
-returns early. Restore the link, the test's assertion and the `Unreleased · ETA ~2 weeks` banner
-together when Opsis ships.
+**All five projects are public, and each links to its source.** Until 2026-12-24 this page still said that
+Opsis was private, long after its repository had opened. So: write what is, with its version and date, and no
+promise that goes stale by itself ("in two weeks", "coming soon").
+`tests/test_site.py::test_every_project_links_to_its_public_source` and
+`::test_no_promise_that_goes_stale_by_itself` hold the page to that.
 
 **The constraints are the point.** The page is about building the software you wish existed,
 carefully: it must not ship a 200 KB framework or call a CDN to show four paragraphs. Before adding anything, ask whether
