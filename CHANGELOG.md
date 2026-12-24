@@ -17,6 +17,7 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **Rubicon Eyes' page is the Alpha's:** the two play modes, Hybrid and Motion, version 0.1.0, and an answer for those who want no motion controls.
 - **The page says what it is to search engines:** a title and a description with the words people look
   for, a canonical address, and the five projects as structured data.
 - **Rubicon Eyes is out,** and its section says so: the alpha's release candidate, v0.1.0-rc1,
