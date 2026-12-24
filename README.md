@@ -5,13 +5,12 @@ crew. It is one static page that presents five projects, each with footage of it
 
 - **[Rhapsode](https://github.com/endynamoo/rhapsode)**, a reader that speaks books aloud,
   paints them and answers questions about them.
-- **Opsis**, a studio that turns a book into a film you can cut. Its repository is private
-  until the public beta.
+- **[Opsis](https://github.com/endynamoo/opsis)**, a studio that turns a book into a film you can
+  cut. Pre-alpha.
 - **[Genkō: Fallen Tsushima](https://github.com/endynamoo/tsushimavr)**, formerly
   TsushimaVR, a VR conversion of Ghost of Tsushima you fight in with your own hands.
 - **[Rubicon Eyes](https://github.com/endynamoo/rubiconvr)**, a VR mod for Armored Core VI:
-  Fires of Rubicon where your AC's arms are your arms. A developer preview; the alpha is
-  planned for December 25, 2026.
+  Fires of Rubicon where your AC's arms are your arms. The Alpha came out on December 24, 2026.
 - **[Night Editor](https://github.com/endynamoo/night-editor)**, an MCP server that lets Claude
   work on your YouTube channel and asks you before every change.
 
@@ -152,13 +151,12 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **What was out of date is gone:** Opsis' source is public and linked, and its section no longer promises a date. Rubicon Eyes shows its Alpha's boss fight and links the film. Night Editor's numbers are today's. Two tests keep such things from coming back.
 - **Rubicon Eyes' page has two new clips:** the boss going down, and Hybrid mode beside its description, one to one or made for VR.
 - **Rubicon Eyes' page shows the Alpha's film:** a whole mission, boss and all; the first film is linked under it.
 - **The contents line and section 04 name Rubicon Eyes' Alpha,** v0.1.0 of 2026-12-24, with its two modes, Hybrid and Motion.
 - **Night Editor's section is that of v0.2.1:** pictures, uploads and publishing, and its research note on walling off what a program does not need.
-- **Rubicon Eyes' page is the Alpha's:** the two play modes, Hybrid and Motion, version 0.1.0, and an answer for those who want no motion controls.
-- **The page says what it is to search engines:** a title and a description with the words people look for, a canonical address, and the five projects as structured data.
 
-*...and 54 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 56 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->

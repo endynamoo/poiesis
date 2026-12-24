@@ -17,6 +17,9 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **What was out of date is gone:** Opsis' source is public and linked, and its section no longer promises a date. Rubicon
+  Eyes shows its Alpha's boss fight and links the film. Night Editor's numbers are today's. Two tests keep such things from
+  coming back.
 - **Rubicon Eyes' page has two new clips:** the boss going down, and Hybrid mode beside its description, one to one or made for VR.
 - **Rubicon Eyes' page shows the Alpha's film:** a whole mission, boss and all; the first film is linked under it.
 - **The contents line and section 04 name Rubicon Eyes' Alpha,** v0.1.0 of 2026-12-24, with its two modes, Hybrid and

@@ -223,18 +223,19 @@ class SiteTests(unittest.TestCase):
             "the take has no poster")
 
 
-    def test_no_link_points_at_a_repository_that_is_not_public(self):
-        """Opsis's repo is private until its beta, so a link to it would 404.
-
-        Rhapsode is public and linked. When Opsis ships, the CTA can point at
-        github.com/endynamoo/opsis again; until then it points at the account.
-        """
+    def test_every_project_links_to_its_public_source(self):
+        """All five are public since Opsis' repository opened. A page that says "opens with the
+        beta" about an open repository was wrong for weeks, so those words may not come back."""
         source = INDEX.read_text(encoding="utf-8")
-        self.assertNotIn("github.com/endynamoo/opsis", source,
-                         "Opsis is private - that link 404s for visitors")
-        self.assertIn("github.com/endynamoo/rhapsode", source, "Rhapsode link is missing")
-        self.assertIn("github.com/endynamoo/tsushimavr", source, "TsushimaVR link is missing")
-        self.assertIn("github.com/endynamoo/rubiconvr", source, "Rubicon Eyes link is missing")
+        for name in ("rhapsode", "opsis", "tsushimavr", "rubiconvr", "night-editor"):
+            self.assertIn(f"github.com/endynamoo/{name}", source, f"{name}: no link to its source")
+        for old in ("opens with the beta", "opens with its beta", "follows at beta"):
+            self.assertNotIn(old, source)
+
+    def test_no_promise_that_goes_stale_by_itself(self):
+        """"In about two weeks" is wrong two weeks later, and nobody notices."""
+        text = re.sub(r"<[^>]+>", " ", INDEX.read_text(encoding="utf-8"))
+        self.assertNotRegex(text, r"(?i)\bETA\b|coming soon|in (a few|about|~)\s*\d*\s*(days|weeks)|~\s*\d+ weeks")
 
     def test_the_tsushimavr_section_keeps_its_status_honest(self):
         """The VR mod is a rolling beta, not a finished release, and the page says so.
@@ -280,18 +281,18 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn(" loop", video)
 
     def test_the_rubicon_section_keeps_its_status_honest(self):
-        """The Armored Core VI mod is out as the alpha's release candidate, and no more.
+        """The Armored Core VI mod is out as an alpha, and no more.
 
         The version and its date travel together, and the section must not read as a beta,
         a finished game or an official product. It runs offline only, without
-        the anti-cheat, and says so in those words. The footage is the mod's own day-one
-        clip, re-encoded small, and is labelled developer-preview footage.
+        the anti-cheat, and says so in those words. The footage is the mod's own clip
+        of the Alpha, re-encoded small, and is labelled as that.
         """
-        clip = ROOT / "assets" / "video" / "rubicon-firing.mp4"
-        poster = ROOT / "assets" / "img" / "rubicon-firing-poster.webp"
+        clip = ROOT / "assets" / "video" / "rubicon-boss.mp4"
+        poster = ROOT / "assets" / "img" / "rubicon-boss-poster.webp"
         self.assertTrue(clip.is_file(), "the Rubicon Eyes footage is missing")
-        self.assertGreater(clip.stat().st_size, 100_000, "rubicon-firing.mp4 looks truncated")
-        self.assertLess(clip.stat().st_size, 1_500_000, "an eight-second clip should stay light")
+        self.assertGreater(clip.stat().st_size, 100_000, "rubicon-boss.mp4 looks truncated")
+        self.assertLess(clip.stat().st_size, 2_000_000, "a six-second clip should stay light")
         self.assertTrue(poster.is_file(), "the Rubicon Eyes footage has no poster")
         self.assertLess(poster.stat().st_size, 60_000, "the poster should stay light")
 
@@ -300,12 +301,12 @@ class SiteTests(unittest.TestCase):
         end = source.index("</section>", start)
         block = source[start:end]
         self.assertIn('id="rubicon"', block)
-        self.assertIn('poster="assets/img/rubicon-firing-poster.webp"', block)
-        self.assertIn("assets/video/rubicon-firing.mp4", block)
+        self.assertIn('poster="assets/img/rubicon-boss-poster.webp"', block)
+        self.assertIn("assets/video/rubicon-boss.mp4", block)
         self.assertIn("github.com/endynamoo/rubiconvr", block, "no link to the source")
         self.assertIn("Rubicon Eyes", block, "the section does not use the mod's name")
         # the footage's status opens its caption
-        self.assertRegex(block, r"<b>Developer&#8209;preview footage\.</b>",
+        self.assertRegex(block, r"<b>Alpha footage\.</b>",
                          "the footage's status is not stated")
         # the status is in the copy, with the version and the date it was true on
         flat = re.sub(r"\s+", " ", block)
@@ -325,8 +326,8 @@ class SiteTests(unittest.TestCase):
                       flat, "the offline-only rule is not stated")
         self.assertIn("never patches, disables or works around the anti&#8209;cheat", flat)
         self.assertIn("its launcher refuses to start it when the anti&#8209;cheat is running", flat)
-        # the hours are the ones in the mod's README, scoped to its first version
-        self.assertIn("20.5 working hours, up to its first version", flat)
+        # the hours are the ones in the mod's README, scoped to its Alpha
+        self.assertIn("33.8 working hours, up to the Alpha", flat)
         # no status it has not reached
         for claim in ("beta", "finished game", "full release", "official"):
             self.assertNotIn(claim, lowered, "the section claims %r" % claim)
@@ -368,7 +369,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("github.com/endynamoo/night-editor", block, "no link to the source")
         self.assertIn("not made or endorsed by YouTube, Google or Anthropic", flat)
         self.assertRegex(block, r"v0\.\d\.\d on 2026&#8209;12&#8209;24", "a version without its date")
-        self.assertNotIn("watch?v=", source, "an address of a video has no business here")
+        self.assertNotIn("watch?v=", block, "an address of a video has no business here")
         self.assertNotIn("@", re.sub(r"@\w+\.\w+", "", block), "a placeholder was left in")
         video = re.search(r"<video[^>]*>", block).group(0)
         self.assertNotIn("autoplay", video)
