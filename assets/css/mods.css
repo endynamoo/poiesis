@@ -105,3 +105,6 @@
   .film img { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) { .film img { transition: none; } }
+
+/* two columns that follow a clip */
+.msplit--after { margin-top: clamp(2rem, 4vw, 3.25rem); }

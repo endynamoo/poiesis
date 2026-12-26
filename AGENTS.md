@@ -5,7 +5,7 @@ were given is the other half.
 
 ## What this is
 
-The portfolio site for **Rhapsode**, **Opsis**, **TsushimaVR** (Genkō), **Rubicon Eyes** and **Night Editor**:
+The portfolio site for **Rhapsode**, **Opsis**, **TsushimaVR** (Genkō), **Coral Eyes** and **Night Editor**:
 one static page, no framework, no build step, no runtime dependency. It is served straight
 from the repository root by GitHub Pages.
 
