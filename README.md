@@ -9,7 +9,7 @@ crew. It is one static page that presents five projects, each with footage of it
   cut. Pre-alpha.
 - **[Genkō: Fallen Tsushima](https://github.com/endynamoo/tsushimavr)**, formerly
   TsushimaVR, a VR conversion of Ghost of Tsushima you fight in with your own hands.
-- **[Rubicon Eyes](https://github.com/endynamoo/rubiconvr)**, a VR mod for Armored Core VI:
+- **[Coral Eyes](https://github.com/endynamoo/rubiconvr)**, a VR mod for Armored Core VI:
   Fires of Rubicon where your AC's arms are your arms. The Alpha came out on December 24, 2026.
 - **[Night Editor](https://github.com/endynamoo/night-editor)**, an MCP server that lets Claude
   work on your YouTube channel and asks you before every change.
@@ -46,7 +46,7 @@ wide window or under it on a narrow one.
 5. **03 Genkō: Fallen Tsushima.** Formerly TsushimaVR. What the mod does, its status as a
    rolling beta with the version and its date, what you need to play it, and the mod's own
    seven-second trailer cut from the alpha, with a link to the full trailer.
-6. **04 Rubicon Eyes.** A VR mod for Armored Core VI: what already works in the headset,
+6. **04 Coral Eyes.** A VR mod for Armored Core VI: what already works in the headset,
    its status as a developer preview with the date its alpha is planned for, what you need,
    that it runs offline only without Easy Anti-Cheat, its pace (42 merged pull requests and
    114 commits in its first two days), and the mod's own eight-second day-one clip of the
@@ -151,12 +151,11 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **Rubicon Eyes is Coral Eyes now,** on both pages, with v0.1.2: the boss cut open by hand as its new clip, what is new, the missions flown, and Coral Vision, which it works side by side with.
 - **Night Editor 0.3.0:** it writes comments and answers now, and the section has its new numbers.
 - **Opsis' section is new from the ground up:** the film first, then Faraday's sentences beside the pictures they became, each leading to its place in the film, and openly what works and what is not done yet. The pinned scroll stage is gone.
 - **What was out of date is gone:** Opsis' source is public and linked, and its section no longer promises a date. Rubicon Eyes shows its Alpha's boss fight and links the film. Night Editor's numbers are today's. Two tests keep such things from coming back.
-- **Rubicon Eyes' page has two new clips:** the boss going down, and Hybrid mode beside its description, one to one or made for VR.
-- **Rubicon Eyes' page shows the Alpha's film:** a whole mission, boss and all; the first film is linked under it.
 
-*...and 58 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 60 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->

@@ -308,10 +308,10 @@ class SiteTests(unittest.TestCase):
         """
         clip = ROOT / "assets" / "video" / "rubicon-boss.mp4"
         poster = ROOT / "assets" / "img" / "rubicon-boss-poster.webp"
-        self.assertTrue(clip.is_file(), "the Rubicon Eyes footage is missing")
+        self.assertTrue(clip.is_file(), "the Coral Eyes footage is missing")
         self.assertGreater(clip.stat().st_size, 100_000, "rubicon-boss.mp4 looks truncated")
         self.assertLess(clip.stat().st_size, 2_000_000, "a six-second clip should stay light")
-        self.assertTrue(poster.is_file(), "the Rubicon Eyes footage has no poster")
+        self.assertTrue(poster.is_file(), "the Coral Eyes footage has no poster")
         self.assertLess(poster.stat().st_size, 60_000, "the poster should stay light")
 
         source = INDEX.read_text(encoding="utf-8")
@@ -322,7 +322,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('poster="assets/img/rubicon-boss-poster.webp"', block)
         self.assertIn("assets/video/rubicon-boss.mp4", block)
         self.assertIn("github.com/endynamoo/rubiconvr", block, "no link to the source")
-        self.assertIn("Rubicon Eyes", block, "the section does not use the mod's name")
+        self.assertIn("Coral Eyes", block, "the section does not use the mod's name")
         # the footage's status opens its caption
         self.assertRegex(block, r"<b>Alpha footage\.</b>",
                          "the footage's status is not stated")

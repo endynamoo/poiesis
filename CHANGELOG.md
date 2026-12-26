@@ -17,6 +17,8 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **Rubicon Eyes is Coral Eyes now,** on both pages, with v0.1.2: the boss cut open by hand as its new clip, what is new, the
+  missions flown, and Coral Vision, which it works side by side with.
 - **Night Editor 0.3.0:** it writes comments and answers now, and the section has its new numbers.
 - **Opsis' section is new from the ground up:** the film first, then Faraday's sentences beside the pictures they became,
   each leading to its place in the film, and openly what works and what is not done yet. The pinned scroll stage is gone.
