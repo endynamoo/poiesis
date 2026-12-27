@@ -242,7 +242,7 @@
           <span class="hero__n">05</span>
           <span class="hero__name">Night Editor</span>
           <span class="hero__what">asks me before Claude edits my channel</span>
-          <span class="hero__ver">v0.3.0</span>
+          <span class="hero__ver">v0.4.0</span>
         </a></li>
       </ol>
     </nav>
@@ -860,7 +860,8 @@
   <!-- the footage is the real window with the texts of the first three changes it made
        on the author's own channel (2026-12-24). The pointer, the camera and the captions
        are added, and the caption under it says so. One of the three videos is unlisted:
-       its address is not shown. The numbers are the repository's own test run of that day. -->
+       its address is not shown. The numbers are the repository's own: its tests at v0.4.0, and the
+       safeguards broken for v0.3.0 (164) and for the memory that came with v0.4.0 (68). -->
   <section class="project project--night-editor" id="night-editor" aria-labelledby="night-editor-title">
     <div class="wrap project__grid">
 
@@ -880,6 +881,11 @@
           the changed words marked, new links called out, hidden characters written out.
           &ldquo;Yes&rdquo; wakes up only when every change has been on the screen.
         </p>
+        <p class="body reveal">
+          It also remembers which comments are dealt with. A conversation that ends in
+          &ldquo;thanks&rdquo; used to come up every time, with an answer nobody needed. Now
+          Claude sees only what is new or still open, and an answer I wrote on my phone counts, too.
+        </p>
 
         <h3 class="project__label reveal">What it holds to</h3>
         <ul class="facts facts--rows reveal">
@@ -889,13 +895,14 @@
           <li>Every change is read back, and all but an upload or a comment can be taken back.</li>
           <li>An upload is always private. Going public is a question of its own.</li>
           <li>It comments only under my own videos, and shows me what it answers.</li>
+          <li>Its memory of comments stays on my computer: ids and times, no texts, no names.</li>
           <li>It cannot delete. There is no such call in it.</li>
         </ul>
 
         <dl class="specs reveal">
-          <div><dt>Status</dt><dd>v0.3.0 on 2026&#8209;12&#8209;24 · in use on my own channel</dd></div>
+          <div><dt>Status</dt><dd>v0.4.0 on 2026&#8209;12&#8209;27 · in use on my own channel</dd></div>
           <div><dt>First day</dt><dd>5 videos uploaded and published, 24 put into the right category with one question, 5 comments written · without my Yes: nothing</dd></div>
-          <div><dt>Tested</dt><dd>487 tests against a made&#8209;up YouTube, the real window among them · 164 safeguards broken on purpose, 164 noticed</dd></div>
+          <div><dt>Tested</dt><dd>598 tests against a made&#8209;up YouTube, the real window among them · 232 safeguards broken on purpose, 232 noticed</dd></div>
           <div><dt>Built on</dt><dd>Python · MCP · YouTube Data API · tkinter</dd></div>
         </dl>
 

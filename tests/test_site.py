@@ -386,7 +386,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("The pointer, the camera and the captions are added, the waiting is cut", flat)
         self.assertIn("github.com/endynamoo/night-editor", block, "no link to the source")
         self.assertIn("not made or endorsed by YouTube, Google or Anthropic", flat)
-        self.assertRegex(block, r"v0\.\d\.\d on 2026&#8209;12&#8209;24", "a version without its date")
+        self.assertRegex(block, r"v0\.\d\.\d on 2026&#8209;\d\d&#8209;\d\d", "a version without its date")
         self.assertNotIn("watch?v=", block, "an address of a video has no business here")
         self.assertNotIn("@", re.sub(r"@\w+\.\w+", "", block), "a placeholder was left in")
         video = re.search(r"<video[^>]*>", block).group(0)
