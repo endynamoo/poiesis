@@ -17,6 +17,7 @@ of this file into the README; `tests/test_changelog.py` fails when that copy is 
 
 ### Changed
 
+- **Coral Eyes is at v0.1.3,** on both pages: restarts come back in VR, and B dodges in Hybrid mode.
 - **Rubicon Eyes is Coral Eyes now,** on both pages, with v0.1.2: the boss cut open by hand as its new clip, what is new, the
   missions flown, and Coral Vision, which it works side by side with.
 - **Night Editor 0.4.0:** it remembers which comments are dealt with, and the section says so, with its new numbers.
