@@ -151,12 +151,12 @@ Newest first. The full history is in [CHANGELOG.md](CHANGELOG.md); this block is
 
 **Changed**
 
+- **Coral Eyes is at v0.1.3,** on both pages: restarts come back in VR, and B dodges in Hybrid mode.
 - **Rubicon Eyes is Coral Eyes now,** on both pages, with v0.1.2: the boss cut open by hand as its new clip, what is new, the missions flown, and Coral Vision, which it works side by side with.
 - **Night Editor 0.4.0:** it remembers which comments are dealt with, and the section says so, with its new numbers.
 - **Night Editor 0.3.0:** it writes comments and answers now, and the section has its new numbers.
 - **Opsis' section is new from the ground up:** the film first, then Faraday's sentences beside the pictures they became, each leading to its place in the film, and openly what works and what is not done yet. The pinned scroll stage is gone.
-- **What was out of date is gone:** Opsis' source is public and linked, and its section no longer promises a date. Rubicon Eyes shows its Alpha's boss fight and links the film. Night Editor's numbers are today's. Two tests keep such things from coming back.
 
-*...and 60 more entries in [CHANGELOG.md](CHANGELOG.md).*
+*...and 61 more entries in [CHANGELOG.md](CHANGELOG.md).*
 
 <!-- CHANGELOG:END -->
